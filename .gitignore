@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+**/build/
+*.fc.txt
+.rec-*/
+# rendered / recorded media stays out of git (deliver via SendUserFile or Dropbox)
+tutorial-studio/projects/*/out/*.mp4
+tutorial-studio/projects/*/rec/*.mp4
+tutorial-studio/projects/*/rec/*.webm
+tutorial-studio/projects/*/assets/*.mp4
+tutorial-studio/projects/*/voice/*.wav
+aitrends-2d-studio/projects/*/out/
+whatif-3d-studio/projects/*/out/

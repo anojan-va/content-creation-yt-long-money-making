@@ -1,0 +1,21 @@
+# YouTube "make money with AI" tutorial channel: production repo
+
+Goal: long-form (5–20 min) 16:9 tutorials in the style of @aiTrends-channel, @aiGoretksa, @MIRFANStudios and @preparemytech.
+Example: "How I Make Viral 3D Shorts with Claude for FREE (Free Skill File)".
+
+## Layout
+- `tutorial-studio/`: the tutorial pipeline (research, script, voice, screen recording, editor, thumbnails).
+  Workflow: `.claude/skills/make-tutorial/SKILL.md`. Format research: `tutorial-studio/references/format-playbook.md`.
+- `aitrends-2d-studio/`: the installed kit of the aitrends-2d-studio plugin (2D stickman explainers, cartoon skits).
+- `whatif-3d-studio/`: the installed kit of the whatif-3d-studio plugin (3D "What if" reels, HyperFrames finisher, Kokoro TTS).
+  The two studios make the *showcase* videos that each tutorial teaches.
+
+## Environment notes
+- Run `./setup.sh` in a fresh container (pip, npm, espeak-ng). Then `export CHROME_PATH=/opt/pw-browsers/chromium`.
+  Both kits' `render.mjs` were patched to honour CHROME_PATH (the kits pin Playwright 1.56, but the container ships Chromium for 1.63),
+  so `verify_kit.py` reports render.mjs as modified, and doctor's "Chromium for Playwright" line shows MISSING. Both are expected.
+  Re-apply the one-line patch after a plugin kit update.
+- `faster-whisper` needs `av<16`. Kokoro runs via `npx hyperframes tts` (inside whatif-3d-studio) + the pip package `kokoro-onnx`.
+- yt-dlp flat listings work for research. Full video pages hit YouTube's bot check, so use oEmbed for single-video titles.
+- Pollinations (gen.pollinations.ai) is a connected image generator: `tools/thumbnail.py` → `gen_image()`.
+- Media (mp4/wav) is git-ignored. Commit scripts, edit.json, thumb.json and descriptions only.

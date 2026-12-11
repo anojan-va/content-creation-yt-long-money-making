@@ -1,0 +1,6 @@
+# Reference channels (one handle per line)
+@aiTrends-channel
+@aiGoretksa
+@MIRFANStudios
+@preparemytech
+@incomeaipro
