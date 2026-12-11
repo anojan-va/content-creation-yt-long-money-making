@@ -56,6 +56,19 @@ def words_of(wav, prompt=None):
     return out
 
 
+def best_words(wav, text):
+    """Whisper without a prompt first (a prompt can make it drop whole sentences); retry with one if words are missing."""
+    expect = len(text.split())
+    ws = words_of(wav)
+    if len(ws) < 0.85 * expect:
+        alt = words_of(wav, prompt=text[:200])
+        if len(alt) > len(ws):
+            ws = alt
+    if len(ws) < 0.85 * expect:
+        print(f"  ! only {len(ws)}/{expect} words timed; word-synced callouts in this section may be off")
+    return ws
+
+
 def tts(provider, text, voice, speed, out):
     if provider == "kokoro":
         r = subprocess.run(["npx", "hyperframes", "tts", text, "-v", voice, "-s", str(speed), "-o", out],
@@ -147,7 +160,7 @@ def main():
             tts(provider, s["text"], vc.get("voice", "am_michael"), vc.get("speed", 1.0), out)
             s["source"] = provider
         s["dur"] = round(ffprobe_duration(out), 3)
-        s["words"] = words_of(out, prompt=s["text"][:200])
+        s["words"] = best_words(out, s["text"])
     t = 0.0
     for s in sections:
         s["wav"] = f"voice/{s['id']}.wav"

@@ -107,6 +107,7 @@ def zoom_chain(zooms, label_in, label_out):
             f":d=1:s={W}x{H}:fps={FPS},setsar=1[{label_out}]")
 
 
+CAPTIONS_ON = False  # set in main(); lifts bottom callouts above the caption line
 POS = {"top": (0.5, 0.11), "bottom": (0.5, 0.86), "center": (0.5, 0.5), "top-left": (0.05, 0.08),
        "top-right": (0.95, 0.08), "bottom-left": (0.05, 0.86), "bottom-right": (0.95, 0.86)}
 
@@ -121,8 +122,10 @@ def callout_inputs(callouts, accent, words, vstart, D, bdir, sfx_out, abs_t0):
         pos = c.get("pos", "top")
         if isinstance(pos, str):
             fx, fy = POS[pos]
+            if CAPTIONS_ON and fy > 0.8:
+                fy = 0.70
             x = fx * W - img.width * (0.5 if fx == 0.5 else (0 if fx < 0.5 else 1))
-            y = fy * H - img.height * (0.5 if fy in (0.5, 0.11, 0.86) else (0 if fy < 0.5 else 1))
+            y = fy * H - img.height * (0.5 if fy in (0.5, 0.11, 0.86, 0.70) else (0 if fy < 0.5 else 1))
         else:
             x, y = pos
         if c.get("arrow_to"):
@@ -397,6 +400,8 @@ def main():
     slug = os.path.basename(P)
     cfg = load_json(os.path.join(P, "edit.json"))
     brand = cfg.get("brand", {})
+    global CAPTIONS_ON
+    CAPTIONS_ON = bool(cfg.get("captions", {}).get("enabled"))
     secs = {}
     sj = os.path.join(P, "voice", "sections.json")
     if os.path.exists(sj):
@@ -451,7 +456,7 @@ def main():
                 if s and os.path.exists(os.path.join(P, s)):
                     key_src.append(os.path.getmtime(os.path.join(P, s)))
             key = hashlib.md5(json.dumps([v, round(d, 3), vst, pe["words"] if "callouts" in v or "zooms" in v or "highlights" in v else 0,
-                                          brand, key_src, 5], sort_keys=True, default=str).encode()).hexdigest()[:12]
+                                          brand, key_src, CAPTIONS_ON, 6], sort_keys=True, default=str).encode()).hexdigest()[:12]
             out = os.path.join(bdir, f"seg_{pi:03d}_{vi:02d}_{key}.mp4")
             segs.append(out)
             local_sfx = []
