@@ -7,4 +7,5 @@ python3 -m pip install -q --break-system-packages numpy scipy faster-whisper "av
   || python3 -m pip install -q numpy scipy faster-whisper "av<16" soundfile pillow kokoro-onnx yt-dlp
 (cd aitrends-2d-studio && npm install --no-audit --no-fund --silent)
 (cd whatif-3d-studio && npm install --no-audit --no-fund --silent)
+(cd tutorial-studio && npm install --no-audit --no-fund --silent)
 echo "setup done. In cloud sessions: export CHROME_PATH=/opt/pw-browsers/chromium"

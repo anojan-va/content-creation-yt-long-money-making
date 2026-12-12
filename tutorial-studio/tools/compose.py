@@ -18,7 +18,9 @@ Visual types (all coordinates are in a 1920x1080 frame):
             "highlights": [{"t": 1, "dur": 2, "rect": [x, y, w, h]}],
             "callouts": [{"t": 1.2 | "w:paste", "dur": 2.5, "text": "Paste the *skill* here",
                           "pos": [x, y] | "top|bottom|center|top-left|top-right|bottom-left|bottom-right",
-                          "style": "box|dark|big", "arrow_to": [x, y]}]}
+                          "style": "box|dark|big", "arrow_to": [x, y]}
+                         | {"anim": "assets/anim/x.svg|x.json|x.mov", "t": "w:free", "dur": 3, "pos": ..., "w": 500,
+                            "loop": false, "sfx": "pop"}]}      # animated SVG / Lottie, auto-rendered with alpha
   image    {"src": "assets/x.png", "kenburns": true, "fit": "blur", "callouts": [...]}
   grid     {"title": "These channels get *millions*", "card_aspect": "9:16|16:9|1:1",
             "items": [{"src": "assets/a.mp4", "label": "Zelva", "views": "903K"}, ...], "callouts": [...]}
@@ -34,7 +36,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import FONTS, FPS, H, MUSIC_PY, SFX_DIR, W, ffprobe_duration, ffprobe_size, has_audio, load_json, run, save_json, ts  # noqa: E402
+from common import ROOT as ROOT_DIR, FONTS, FPS, H, MUSIC_PY, SFX_DIR, W, ffprobe_duration, ffprobe_size, has_audio, load_json, run, save_json, ts  # noqa: E402
 import gfx  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 
@@ -116,8 +118,25 @@ def callout_inputs(callouts, accent, words, vstart, D, bdir, sfx_out, abs_t0):
     """Render callout PNGs; return list of (png, x, y, t0, t1)."""
     res = []
     for i, c in enumerate(callouts or []):
-        img = gfx.callout_png(c["text"], c.get("style", "box"), accent)
         t0 = tval(c.get("t", 0), words, vstart)
+        if c.get("anim"):
+            mov, aw, ah = anim_video(c["anim"], os.path.dirname(bdir), bdir)
+            w = int(c.get("w", aw)) // 2 * 2
+            h = int(round(ah * w / aw)) // 2 * 2
+            t1 = min(D, t0 + float(c.get("dur", 3.0)))
+            pos = c.get("pos", "center")
+            if isinstance(pos, str):
+                fx, fy = POS[pos]
+                if CAPTIONS_ON and fy > 0.8:
+                    fy = 0.70
+                x = fx * W - w * (0.5 if fx == 0.5 else (0 if fx < 0.5 else 1))
+                y = fy * H - h * (0.5 if fy in (0.5, 0.11, 0.86, 0.70) else (0 if fy < 0.5 else 1))
+            else:
+                x, y = pos
+            res.append((mov, int(x), int(y), t0, t1, "anim", w, bool(c.get("loop"))))
+            sfx_out.append((abs_t0 + t0, c.get("sfx", "pop"), -10))
+            continue
+        img = gfx.callout_png(c["text"], c.get("style", "box"), accent)
         t1 = min(D, t0 + float(c.get("dur", 2.5)))
         pos = c.get("pos", "top")
         if isinstance(pos, str):
@@ -138,15 +157,42 @@ def callout_inputs(callouts, accent, words, vstart, D, bdir, sfx_out, abs_t0):
             img, x, y = full, 0, 0
         p = os.path.join(bdir, f"co_{hashlib.md5(json.dumps(c, sort_keys=True).encode()).hexdigest()[:10]}.png")
         img.save(p)
-        res.append((p, int(x), int(y), t0, t1))
+        res.append((p, int(x), int(y), t0, t1, "png", 0, False))
         sfx_out.append((abs_t0 + t0, "pop", -10))
     return res
 
 
+def anim_video(src, P, bdir):
+    """An .svg/.json (Lottie) animation -> cached transparent .mov via tools/anim_render.mjs; also accepts .mov/.webm."""
+    path = src if os.path.isabs(src) else next((c for c in (os.path.join(P, src), os.path.join(ROOT_DIR, src)) if os.path.exists(c)), None)
+    if not path:
+        sys.exit(f"animation not found: {src}")
+    if path.endswith((".svg", ".json")):
+        key = hashlib.md5((path + str(os.path.getmtime(path))).encode()).hexdigest()[:10]
+        out = os.path.join(bdir, "anim", f"{os.path.splitext(os.path.basename(path))[0]}_{key}")
+        if not os.path.exists(out + ".mov"):
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            run(["node", os.path.join(ROOT_DIR, "tools", "anim_render.mjs"), "--in", path, "--out", out + ".mov"])
+        path = out + ".mov"
+    w, h = ffprobe_size(path)
+    return path, w, h
+
+
+def callout_input_args(co, D):
+    p, kind, loop = co[0], co[5], co[7]
+    if kind == "anim":
+        return (["-stream_loop", "-1"] if loop else []) + ["-i", p]
+    return ["-loop", "1", "-framerate", str(FPS), "-t", f"{D + 0.5:.3f}", "-i", p]
+
+
 def overlay_callouts(fc, base, cos, first_input_idx):
-    for k, (p, x, y, t0, t1) in enumerate(cos):
+    for k, (p, x, y, t0, t1, kind, w, loop) in enumerate(cos):
         ii = first_input_idx + k
-        fc.append(f"[{ii}:v]format=rgba,fade=in:st={t0:.3f}:d=0.18:alpha=1,fade=out:st={max(t0, t1 - 0.18):.3f}:d=0.18:alpha=1[co{k}]")
+        if kind == "anim":
+            fc.append(f"[{ii}:v]format=rgba,scale={w}:-2:flags=lanczos,setpts=PTS-STARTPTS+{t0:.3f}/TB,"
+                      f"fade=out:st={max(t0, t1 - 0.2):.3f}:d=0.2:alpha=1[co{k}]")
+        else:
+            fc.append(f"[{ii}:v]format=rgba,fade=in:st={t0:.3f}:d=0.18:alpha=1,fade=out:st={max(t0, t1 - 0.18):.3f}:d=0.18:alpha=1[co{k}]")
         fc.append(f"[{base}][co{k}]overlay={x}:{y}:enable='between(t,{t0:.3f},{t1:.3f})'[cb{k}]")
         base = f"cb{k}"
     return base
@@ -200,8 +246,8 @@ def render_card(v, D, brand, out, bdir, sfx, t_abs, words, vstart):
     inputs = ["-loop", "1", "-framerate", str(FPS), "-t", f"{D + 0.5:.3f}", "-i", png]
     fc = [f"[0:v]scale={W * 2}:{H * 2},zoompan=z='1.0+0.035*min(it/{max(D, 0.5):.3f},1)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS},"
           f"fade=in:st=0:d=0.12,setsar=1[v0]"]
-    for p, *_ in cos:
-        inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{D + 0.5:.3f}", "-i", p]
+    for co in cos:
+        inputs += callout_input_args(co, D)
     base = overlay_callouts(fc, "v0", cos, 1)
     inputs += ["-f", "lavfi", "-t", f"{D:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
     encode(inputs, fc, base, f"{1 + len(cos)}:a", D, out)
@@ -264,8 +310,8 @@ def render_clip(v, D, brand, out, bdir, sfx, t_abs, words, vstart, P, is_image=F
         fc.append(f"[{base}]scale={W * 2}:{H * 2},zoompan=z='1.0+0.07*min(it/{max(D, 0.5):.3f},1)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS},setsar=1[kb]")
         base = "kb"
     cos = callout_inputs(v.get("callouts"), brand.get("accent", "#FFD400"), words, vstart, D, bdir, sfx, t_abs)
-    for p, *_ in cos:
-        inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{D + 0.5:.3f}", "-i", p]
+    for co in cos:
+        inputs += callout_input_args(co, D)
     base = overlay_callouts(fc, base, cos, 1)
     if a_in:
         vol = float(v.get("volume", 1.0))
@@ -340,8 +386,8 @@ def render_grid(v, D, brand, out, bdir, sfx, t_abs, words, vstart, P):
     base = "gr"
     cos = callout_inputs(v.get("callouts"), acc, words, vstart, D, bdir, sfx, t_abs)
     first = sum(1 for x in inputs if x == "-i")
-    for p, *_ in cos:
-        inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{D + 0.5:.3f}", "-i", p]
+    for co in cos:
+        inputs += callout_input_args(co, D)
     base = overlay_callouts(fc, base, cos, first)
     nin = sum(1 for x in inputs if x == "-i")
     inputs += ["-f", "lavfi", "-t", f"{D:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
@@ -456,7 +502,7 @@ def main():
                 if s and os.path.exists(os.path.join(P, s)):
                     key_src.append(os.path.getmtime(os.path.join(P, s)))
             key = hashlib.md5(json.dumps([v, round(d, 3), vst, pe["words"] if "callouts" in v or "zooms" in v or "highlights" in v else 0,
-                                          brand, key_src, CAPTIONS_ON, 6], sort_keys=True, default=str).encode()).hexdigest()[:12]
+                                          brand, key_src, CAPTIONS_ON, 7], sort_keys=True, default=str).encode()).hexdigest()[:12]
             out = os.path.join(bdir, f"seg_{pi:03d}_{vi:02d}_{key}.mp4")
             segs.append(out)
             local_sfx = []
@@ -602,7 +648,7 @@ def _collect_sfx(v, d, t_abs, words, vst, out):
         for i in range(len(v["items"])):
             out.append((t_abs + i * float(v.get("stagger", 0.3)), "pop", -12))
     for c in v.get("callouts") or []:
-        out.append((t_abs + tval(c.get("t", 0), words, vst), "pop", -10))
+        out.append((t_abs + tval(c.get("t", 0), words, vst), c.get("sfx", "pop") if c.get("anim") else "pop", -10))
 
 
 if __name__ == "__main__":

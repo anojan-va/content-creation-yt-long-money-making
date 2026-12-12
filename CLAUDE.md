@@ -18,4 +18,6 @@ Example: "How I Make Viral 3D Shorts with Claude for FREE (Free Skill File)".
 - `faster-whisper` needs `av<16`. Kokoro runs via `npx hyperframes tts` (inside whatif-3d-studio) + the pip package `kokoro-onnx`.
 - yt-dlp flat listings work for research. Full video pages hit YouTube's bot check, so use oEmbed for single-video titles.
 - Pollinations (gen.pollinations.ai) is a connected image generator: `tools/thumbnail.py` → `gen_image()`.
+- SVG / Lottie animations: `tutorial-studio/tools/anim_render.mjs` (lottie-web in tutorial-studio/node_modules; `npm install` there) renders them
+  to ProRes 4444 / VP9 with alpha; compose.py callouts take `"anim": "<file>"`.
 - Media (mp4/wav) is git-ignored. Commit scripts, edit.json, thumb.json and descriptions only.

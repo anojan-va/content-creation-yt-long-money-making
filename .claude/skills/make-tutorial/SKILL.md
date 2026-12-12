@@ -31,7 +31,10 @@ anatomy, thumbnail styles and guardrails. Run commands from `tutorial-studio/`. 
    Kokoro voices: am_michael, am_adam, af_heart, af_nova, af_sky, bm_george, bf_emma, bf_isabella.
 7. **Edit:** fill `edit.json` → `timeline` (one entry per section; visual types are documented at the top of `tools/compose.py`):
    card (title/chapter/stat/cta), clip (zooms, highlights, callouts, auto_zoom), image (Ken Burns), grid (showcase cards with views).
-   Sync callouts to speech with `"t": "w:<word>"`. Change the visual at least every 4–6 s during the hook and proof.
+   Sync callouts to speech with `"t": "w:<word>"`. A callout can also be an **animation**: `{"anim": "assets/anim/x.svg"}`
+   (an animated SVG with CSS/SMIL, or a Lottie .json). It is rendered with transparency by `tools/anim_render.mjs` and cached.
+   Ready-made: `assets/anim/free_skill_badge.svg`, `assets/anim/success_check.json`. Write new ones as code (SVG + CSS keyframes,
+   or Lottie JSON generated in Python) and check them with `node tools/anim_render.mjs --in <file>` → `_preview.mp4`. Change the visual at least every 4–6 s during the hook and proof.
 8. **QC:** `python tools/compose.py --project projects/<slug> --stills`. Open `build/stills_sheet.png` and fix
    cropping, legibility and empty frames. Preview single sections with `--only hook,step1`.
 9. **Render:** `python tools/compose.py --project projects/<slug>` → `out/<slug>.mp4` (1080p30, −14 LUFS,

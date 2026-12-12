@@ -30,10 +30,11 @@
           "dur": 7.5,
           "callouts": [
             {
+              "anim": "assets/anim/free_skill_badge.svg",
               "t": "w:free",
-              "dur": 1.6,
-              "text": "Free *Claude* skill",
-              "pos": "top"
+              "dur": 3.4,
+              "pos": "top-right",
+              "w": 560
             },
             {
               "t": "w:no",
@@ -194,6 +195,17 @@
                 110,
                 520
               ]
+            },
+            {
+              "anim": "assets/anim/success_check.json",
+              "t": "w:exports",
+              "dur": 4.5,
+              "pos": [
+                1420,
+                380
+              ],
+              "w": 340,
+              "sfx": "ding"
             }
           ]
         }
