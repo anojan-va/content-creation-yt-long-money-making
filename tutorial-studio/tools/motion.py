@@ -119,6 +119,7 @@ class Scene:
     def rich(self, text, cls="tok"):
         """'Big *accent* words\\nline 2' -> spans. Returns (html, [(id, word, is_acc)])."""
         out, toks = [], []
+        text = re.sub(r"\*([^*]+)\*([,.?!:;…]+)", r"*\1\2*", text)
         for li, line in enumerate(text.split("\n")):
             parts = re.split(r"(\*[^*]+\*)", line)
             spans = []
@@ -249,9 +250,10 @@ class Scene:
             st = c.get("style", "pill")
             i = self.id("co")
             body, toks = self.rich(c["text"], "ctok")
-            self.html.append(f'<div id="{i}" class="co co-{st}" style="left:{fx * 100:.2f}%;top:{fy * 100:.2f}%;--ax:{ax};--ay:{ay}">{body}</div>')
+            self.html.append(f'<div id="{i}" class="co co-{st}" style="left:{fx * 100:.2f}%;top:{fy * 100:.2f}%">{body}</div>')
             rot = -2.5 if st != "big" else -3
-            self.js.append(f"tl.fromTo('#{i}',{{scale:0,rotation:{rot * 4},opacity:0}},{{scale:1,rotation:{rot},opacity:1,duration:.42,ease:'back.out(2.4)'}},{n3(t0)});")
+            xp = ax.rstrip("%")
+            self.js.append(f"tl.fromTo('#{i}',{{xPercent:{xp},yPercent:-50,scale:0,rotation:{rot * 4},opacity:0}},{{xPercent:{xp},yPercent:-50,scale:1,rotation:{rot},opacity:1,duration:.42,ease:'back.out(2.4)'}},{n3(t0)});")
             for k, (ti, w, acc) in enumerate(toks):
                 if acc:
                     self.js.append(f"tl.fromTo('#{ti}b',{{scaleX:0}},{{scaleX:1,duration:.3,ease:'power2.inOut'}},{n3(t0 + 0.25)});")
@@ -510,7 +512,7 @@ class Scene:
             asp = float(a) / float(b)
         top = 210 if v.get("title") else 80
         ov = 0.86 if n > 1 else 1.0
-        cw = min((W - 160) / (1 + (n - 1) * ov), (H - top - 130) * asp)
+        cw = min((W - 360) / (1 + (n - 1) * ov), (H - top - 150) * asp)
         ch = cw / asp
         self.html.append(f'<div id="fan" class="abs full fan">')
         cyc = top + (H - top - 60) / 2
@@ -541,7 +543,7 @@ class Scene:
                          '</span><span class="dnote">' + esc(v.get("note", "")) + '</span></div><div class="dname">'
                          + (f'<span id="dfrom" class="dfrom">{esc(v["from"])}<i id="dstrike"></i></span>' if v.get("from") else "")
                          + (f'<span id="dto" class="dto">{esc(v["to"])}</span>' if v.get("to") else "") + '</div><div class="dlines">')
-        self.js.append("tl.fromTo('#doc',{y:900,rotation:6},{y:0,rotation:-1.5,duration:.7,ease:'power3.out'},0.05);")
+        self.js.append("tl.fromTo('#doc',{yPercent:-50,y:900,rotation:6},{yPercent:-50,y:0,rotation:-1.5,duration:.7,ease:'power3.out'},0.05);")
         self.js.append(f"tl.to('#doc',{{rotation:0.5,y:-10,duration:{n3(self.T - 0.8)},ease:'sine.inOut'}},0.75);")
         self.sfx.append((0.05, "slide_up", -10))
         if v.get("from"):
@@ -665,10 +667,10 @@ html,body{margin:0;background:#000}
 .itx{line-height:1.15}
 .vs{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;background:#fff;color:#000;font:64px/150px Anton;text-align:center;z-index:3;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .cpanel{position:absolute;top:130px;width:780px;height:820px;border-radius:36px;border:4px solid;background:rgba(10,10,20,.72);overflow:hidden}
-.cphead{display:flex;align-items:center;gap:24px;padding:26px 34px;font:64px/1 Anton;color:#fff;text-transform:uppercase}
+.cphead{display:flex;align-items:center;gap:24px;padding:30px 38px;font:76px/1 Anton;color:#fff;text-transform:uppercase}
 .cphead .icon{flex:none;background:#fff;border-radius:50%}
-.cpbody{padding:36px 44px}
-.crow{display:flex;align-items:center;gap:22px;font:42px/1.2 PopX;margin:0 0 34px}
+.cpbody{padding:56px 50px}
+.crow{display:flex;align-items:center;gap:26px;font:58px/1.15 PopX;margin:0 0 46px}
 .cdot{flex:none;width:20px;height:20px;border-radius:50%}
 .mwrap img,.mwrap video,.fill{width:100%;height:100%;object-fit:cover;display:block}
 .shade{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.7) 100%)}
@@ -685,7 +687,7 @@ html,body{margin:0;background:#000}
 .fan{perspective:1800px}
 .fcard{position:absolute;border-radius:28px;overflow:hidden;border:6px solid #fff;box-shadow:0 40px 90px rgba(0,0,0,.65);background:#111;transform-style:preserve-3d}
 .flabel{position:absolute;left:18px;top:18px;padding:10px 20px;border-radius:999px;background:#fff;color:#000;font:28px/1 PopX}
-.doc{position:absolute;left:50%;top:50%;width:1380px;margin-left:-690px;translate:0 -50%;padding-bottom:40px;border-radius:26px;background:#fbfbf7;color:#111;box-shadow:0 50px 120px rgba(0,0,0,.6);overflow:hidden}
+.doc{position:absolute;left:50%;top:50%;width:1380px;margin-left:-690px;padding-bottom:40px;border-radius:26px;background:#fbfbf7;color:#111;box-shadow:0 50px 120px rgba(0,0,0,.6);overflow:hidden}
 .dhead{display:flex;align-items:center;gap:20px;padding:30px 50px;background:#111;color:#fff;font:40px/1 PopX;letter-spacing:3px}
 .dlogo{width:60px;height:42px;border-radius:12px;background:#ff0033;position:relative}
 .dlogo:after{content:"";position:absolute;left:24px;top:11px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
@@ -698,7 +700,7 @@ html,body{margin:0;background:#000}
 .dline{position:relative;font:52px/1.25 PopX;margin:0 0 26px;display:inline-block;clear:both;float:left}
 .dhl{position:absolute;left:-10px;right:-10px;top:12%;bottom:4%;background:#fde047;transform-origin:0 50%;border-radius:6px;z-index:0}
 .dtx{position:relative;z-index:1}
-.co{position:absolute;translate:var(--ax) var(--ay);z-index:8;white-space:nowrap}
+.co{position:absolute;z-index:8;white-space:nowrap}
 .co-pill{padding:16px 34px 18px;border-radius:999px;background:#fff;color:#111;font:44px/1 PopX;box-shadow:0 16px 40px rgba(0,0,0,.45)}
 .co-tag{padding:14px 26px;border-radius:14px;background:#111;color:#fff;font:38px/1 PopX;border:3px solid $ACC;box-shadow:0 16px 40px rgba(0,0,0,.45)}
 .co-big{font:120px/1 Anton;text-transform:uppercase;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 12px 40px rgba(0,0,0,.6)}
