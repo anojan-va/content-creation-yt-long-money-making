@@ -689,7 +689,7 @@ def main():
 
     final = os.path.join(P, "out", f"{slug}{'_' + '-'.join(sorted(only)) if only else ''}.mp4")
     cap = cfg.get("captions", {})
-    grade = cfg.get("grade", {"grain": 5, "vignette": True})
+    grade = cfg.get("grade", {"grain": 3, "vignette": True})
     vf = []
     if grade.get("vignette"):
         vf.append("vignette=angle=PI/5.5")
@@ -705,7 +705,8 @@ def main():
                 entries.append((pe["start"], ws))
         ass_captions(entries, brand.get("accent", "#FFD400"), assp)
         vf.append(f"subtitles={assp}:fontsdir={FONTS}")
-    vcodec = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p"] if vf else ["-c:v", "copy"]
+    vcodec = (["-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p"]
+              if vf else ["-c:v", "copy"])  # 12 Mbit/s cap: grain is incompressible, YouTube 1080p30 target
     run(["ffmpeg", "-y", "-v", "error", "-i", timeline, "-i", mixed, "-map", "0:v", "-map", "1:a"] + (["-vf", ",".join(vf)] if vf else []) + vcodec +
         ["-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{total:.3f}", final])
 

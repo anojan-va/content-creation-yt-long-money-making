@@ -600,7 +600,7 @@
     }
   ],
   "grade": {
-    "grain": 5,
+    "grain": 3,
     "vignette": true
   }
 }
