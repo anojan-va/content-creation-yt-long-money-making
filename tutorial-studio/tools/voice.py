@@ -69,6 +69,30 @@ def best_words(wav, text):
     return ws
 
 
+def align_to_script(ws, text):
+    """TTS read the script verbatim, so keep Whisper's timings but the script's spelling (names Whisper mishears:
+    Claude -> 'clawed', repo names, numbers). Equal runs map 1:1; mismatched runs spread the script words over the
+    time span Whisper heard there."""
+    import difflib
+    sw = text.split()
+    if not ws or not sw:
+        return ws
+    a, b = [norm(w["w"]) for w in ws], [norm(w) for w in sw]
+    out = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == "equal":
+            out += [{**ws[i1 + k], "w": sw[j1 + k]} for k in range(i2 - i1)]
+        elif op in ("replace", "insert") and j2 > j1:
+            if i2 > i1:
+                t0, t1 = ws[i1]["s"], ws[i2 - 1]["e"]
+            else:  # words Whisper dropped: squeeze them between the neighbours
+                t0 = ws[i1 - 1]["e"] if i1 > 0 else 0.0
+                t1 = ws[i1]["s"] if i1 < len(ws) else t0 + 0.3 * (j2 - j1)
+            n = j2 - j1; step = max(0.05, (t1 - t0) / n)
+            out += [{"w": sw[j1 + k], "s": round(t0 + k * step, 3), "e": round(t0 + (k + 1) * step, 3)} for k in range(n)]
+    return out
+
+
 def tts(provider, text, voice, speed, out):
     if provider == "kokoro":
         r = subprocess.run(["npx", "hyperframes", "tts", text, "-v", voice, "-s", str(speed), "-o", out],
@@ -161,6 +185,8 @@ def main():
             s["source"] = provider
         s["dur"] = round(ffprobe_duration(out), 3)
         s["words"] = best_words(out, s["text"])
+        if s.get("source") not in ("rec_file", "recorded") and not a.recorded:
+            s["words"] = align_to_script(s["words"], s["text"])
     t = 0.0
     for s in sections:
         s["wav"] = f"voice/{s['id']}.wav"

@@ -51,7 +51,9 @@ POS = {"top": (0.5, 0.12), "bottom": (0.5, 0.80), "center": (0.5, 0.5), "top-lef
        "top-right": (0.94, 0.12), "bottom-left": (0.06, 0.80), "bottom-right": (0.94, 0.80),
        "left": (0.06, 0.5), "right": (0.94, 0.5)}
 CAPTION_DEFAULT = {"media": True, "wall": True, "fan": True, "kinetic": False, "stat": False, "list": False,
-                   "compare": False, "doc": False, "question": False, "cta": False}
+                   "compare": False, "doc": False, "question": False, "cta": False,
+                   "repo": False, "term": False}
+GH_SVG = ('<svg class="gh" viewBox="0 0 16 16"><path fill="#fff" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>')
 ICONS = {
     "x": '<svg viewBox="0 0 100 100"><circle class="ic-c" cx="50" cy="50" r="44" fill="#E11D48"/><path class="ic-p" d="M33 33L67 67M67 33L33 67" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/></svg>',
     "check": '<svg viewBox="0 0 100 100"><circle class="ic-c" cx="50" cy="50" r="44" fill="#16A34A"/><path class="ic-p" d="M30 52L44 66L71 36" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
@@ -593,6 +595,84 @@ class Scene:
             self.html.append(f'<div id="sub" class="sub ctasub">{esc(v["sub"])}</div>')
             self.js.append(f"tl.fromTo('#sub',{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},{n3(0.9)});")
 
+    # ---------- repo listicle layouts ("N GitHub repos that ...")
+    def bg_media(self, src, media_in=0.0, blur=18, dim=0.55):
+        """Blurred, darkened showcase clip behind a card (falls back to the gradient background)."""
+        if not src:
+            self.background()
+            return
+        el = self.media_el(src, 0, self.T, float(media_in), "fill", f"filter:blur({blur}px) saturate(1.2);transform:scale(1.12)")
+        self.html.insert(0, f'<div id="bgm" class="abs full">{el}<div class="abs full" style="background:rgba(4,4,12,{dim})"></div></div>')
+        self.js.append(f"tl.fromTo('#bgm',{{scale:1.04}},{{scale:1.14,duration:{n3(self.T)},ease:'sine.inOut'}},0);")
+
+    def typer(self, text, t0, cps=26):
+        """Typewriter spans + blinking caret. Returns (html, end_time)."""
+        spans = []
+        for k, ch in enumerate(text):
+            i = self.id("ch")
+            spans.append(f'<span id="{i}" style="opacity:0">{esc(ch) if ch != " " else "&nbsp;"}</span>')
+            self.js.append(f"tl.set('#{i}',{{opacity:1}},{n3(t0 + k / cps)});")
+        ci = self.id("cr")
+        t1 = t0 + len(text) / cps
+        reps = max(1, int((self.T - t1) / 0.5))
+        self.js.append(f"tl.fromTo('#{ci}',{{opacity:1}},{{immediateRender:false,opacity:0,duration:.01,repeat:{reps},yoyo:true,repeatDelay:.5,ease:'none'}},{n3(t1)});")
+        self.sfx.append((t0, "tick", -15))
+        return "".join(spans) + f'<span id="{ci}" class="caret"></span>', t1
+
+    def L_repo(self):
+        v = self.v
+        self.bg_media(v.get("bg"), v.get("bg_in", 0))
+        n = str(v.get("n", ""))
+        if n:
+            self.html.append(f'<div id="rnum" class="rnum">{esc(n)}</div>')
+        chips = "".join(f'<span class="rchip"><i style="background:{c.get("color", self.acc)}"></i>{esc(c["text"])}</span>'
+                        for c in v.get("chips", []))
+        cmd_html = ""
+        if v.get("cmd"):
+            tt = self.t(v.get("t_cmd"), 1.6)
+            body, _ = self.typer(v["cmd"], tt + 0.35)
+            cmd_html = f'<div id="rcmd" class="rcmd"><span class="pr">$</span>{body}</div>'
+            self.js.append(f"tl.fromTo('#rcmd',{{opacity:0,y:30}},{{opacity:1,y:0,duration:.35,ease:'power3.out'}},{n3(tt)});")
+        self.html.append('<div id="rcard" class="rcard"><div class="rhead">' + GH_SVG +
+                         f'<span class="rown">{esc(v.get("owner", ""))} /</span></div><div id="rname" class="rname">{esc(v["repo"])}</div>'
+                         f'<div id="rdesc" class="rdesc">{esc(v.get("desc", ""))}</div><div id="rchips" class="rchips">{chips}</div>{cmd_html}</div>')
+        if n:
+            self.js.append("tl.fromTo('#rnum',{scale:2.6,opacity:0,rotation:-12},{scale:1,opacity:1,rotation:-4,duration:.38,ease:'power4.in'},0.05);")
+            self.js.append("tl.fromTo('#shk',{x:-16,y:10},{immediateRender:false,x:16,y:-10,duration:.04,repeat:7,yoyo:true,ease:'none'},0.43);tl.set('#shk',{x:0,y:0},0.75);")
+            self.sfx.append((0.35, "impact", -6))
+        self.js.append("tl.fromTo('#rcard',{opacity:0,x:260,rotationY:-28},{opacity:1,x:0,rotationY:-6,duration:.75,ease:'power3.out'},0.3);")
+        self.js.append(f"tl.to('#rcard',{{rotationY:4,y:-14,duration:{n3(max(1, self.T - 1.05))},ease:'sine.inOut'}},1.05);")
+        self.js.append("tl.fromTo('#rname',{opacity:0,y:40},{opacity:1,y:0,duration:.45,ease:'power3.out'},0.55);")
+        self.js.append("tl.fromTo('#rdesc',{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:'power3.out'},0.8);")
+        self.js.append("tl.fromTo('#rchips .rchip',{opacity:0,scale:.6},{opacity:1,scale:1,duration:.35,stagger:.12,ease:'back.out(2.4)'},1.05);")
+        self.sfx.append((0.3, "whoosh", -10))
+
+    def L_term(self):
+        v = self.v
+        self.bg_media(v.get("bg"), v.get("bg_in", 0), blur=v.get("blur", 22))
+        if v.get("title"):
+            body, toks = self.rich(v["title"])
+            self.html.append(f'<div id="ttitle" class="ltitle wt">{body}</div>')
+            self.reveal(toks, 0.1, 0.05)
+        lines = v.get("lines") or [{"cmd": v["cmd"], "t": v.get("t_cmd")}]
+        rows = []
+        for k, ln in enumerate(lines):
+            tt = self.t(ln.get("t"), 0.5 + k * 1.6)
+            if "cmd" in ln:
+                body, t1 = self.typer(ln["cmd"], tt, ln.get("cps", 24))
+                ri = self.id("tr")
+                rows.append(f'<div id="{ri}" class="trow"><span class="pr">$</span>{body}</div>')
+                self.js.append(f"tl.fromTo('#{ri}',{{opacity:0}},{{opacity:1,duration:.12}},{n3(max(0, tt - 0.15))});")
+            else:
+                i = self.id("to")
+                rows.append(f'<div id="{i}" class="trow tout">{esc(ln["out"])}</div>')
+                self.js.append(f"tl.fromTo('#{i}',{{opacity:0,x:-20}},{{opacity:1,x:0,duration:.25}},{n3(tt)});")
+        self.html.append(f'<div id="term" class="term"><div class="tbar"><i></i><i></i><i></i><span>{esc(v.get("bar", "terminal"))}</span></div>'
+                         f'<div class="tbody" style="font-size:{int(v.get("size", 52))}px">{"".join(rows)}</div></div>')
+        self.js.append("tl.fromTo('#term',{opacity:0,y:80,scale:.92,rotationX:18},{opacity:1,y:0,scale:1,rotationX:0,duration:.6,ease:'power3.out'},0.05);")
+        self.js.append(f"tl.to('#term',{{scale:1.04,duration:{n3(max(1, self.T - 0.65))},ease:'sine.inOut'}},0.65);")
+        self.sfx.append((0.05, "whoosh", -12))
+
     # ---------- build
     def build(self):
         self.pre_js = []
@@ -711,6 +791,26 @@ html,body{margin:0;background:#000}
 .bell{position:absolute;left:calc(50% + 330px);top:68%;width:110px;height:110px;margin-top:-55px;transform-origin:50% 10%}
 .cursor{position:absolute;left:calc(50% + 120px);top:calc(68% + 10px);width:80px;height:80px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
 .ctasub{position:absolute;left:0;right:0;top:82%;text-align:center}
+.rnum{position:absolute;left:90px;top:50%;margin-top:-330px;font:560px/1 Anton;color:transparent;-webkit-text-stroke:8px $ACC;text-shadow:0 30px 80px rgba(0,0,0,.5);z-index:2}
+.rcard{position:absolute;left:640px;top:50%;width:1120px;margin-top:-300px;padding:56px 64px 60px;box-sizing:border-box;border-radius:34px;
+ background:linear-gradient(160deg,rgba(22,27,34,.96),rgba(13,17,23,.96));border:2px solid rgba(255,255,255,.14);box-shadow:0 60px 140px rgba(0,0,0,.7);transform:perspective(1600px);z-index:3}
+.rhead{display:flex;align-items:center;gap:22px;font:44px/1 PopS;color:#8b949e}
+.gh{width:64px;height:64px}
+.rname{font:110px/1.05 PopX;color:#fff;margin:18px 0 22px;letter-spacing:-2px;white-space:nowrap}
+.rdesc{font:46px/1.3 PopS;color:#c9d1d9}
+.rchips{display:flex;flex-wrap:wrap;gap:18px;margin-top:36px}
+.rchip{display:inline-flex;align-items:center;gap:14px;padding:12px 26px;border-radius:999px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);font:34px/1 PopS;color:#e6edf3}
+.rchip i{width:20px;height:20px;border-radius:50%}
+.rcmd{margin-top:40px;padding:24px 30px;border-radius:18px;background:#010409;border:2px solid rgba(255,255,255,.12);font:42px/1.2 "DejaVu Sans Mono",monospace;color:#e6edf3;white-space:nowrap}
+.pr{color:$ACC;margin-right:22px}
+.caret{display:inline-block;width:.55em;height:1em;vertical-align:-.15em;background:$ACC;margin-left:4px}
+.term{position:absolute;left:50%;top:56%;width:1480px;margin-left:-740px;margin-top:-170px;border-radius:26px;overflow:hidden;background:rgba(1,4,9,.94);
+ border:2px solid rgba(255,255,255,.16);box-shadow:0 60px 140px rgba(0,0,0,.75);transform:perspective(1600px)}
+.tbar{display:flex;align-items:center;gap:14px;padding:22px 28px;background:rgba(255,255,255,.06);font:28px/1 PopS;color:#8b949e}
+.tbar i{width:22px;height:22px;border-radius:50%;background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+.tbar span{margin-left:18px}
+.tbody{padding:40px 48px 50px;font:52px/1.5 "DejaVu Sans Mono",monospace;color:#e6edf3}
+.trow{white-space:nowrap}.tout{color:#7ee787;font-size:42px}
 """
 
 
