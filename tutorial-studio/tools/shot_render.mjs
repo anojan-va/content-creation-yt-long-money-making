@@ -2,7 +2,7 @@
 // Render one video-shotcraft demo shot (a tuned Remotion component) to a clip for compose.py / motion.py.
 //
 //   node tools/shot_render.mjs --demo typography/flying-words/FlyingWords.tsx --out assets/anim/flying.mov
-//        [--export FlyingWords] [--frames 180] [--props '{"...":...}'] [--size 1920x1080] [--fps 30]
+//        [--export FlyingWords] [--frames 180] [--props '{"...":...}'] [--size 1920x1080] [--fps 30] [--gl angle]
 //
 // --demo is relative to .claude/skills/video-shotcraft/demos (read the shot card first: it names the exact file),
 // or custom/<Name>.tsx = an adapted copy in tutorial-studio/shotlab/src/custom/ (import shared parts from '../demos/_fixtures/...').
@@ -66,6 +66,8 @@ const codec = ext === '.mov' ? ['--codec', 'prores', '--prores-profile', '4444',
 const chrome = process.env.CHROME_PATH || '/opt/pw-browsers/chromium';
 execFileSync(path.join(LAB, 'node_modules', '.bin', 'remotion'),
   ['render', 'src/entry.tsx', 'Shot', out, ...codec, '--browser-executable', chrome, '--chrome-mode', 'chrome-for-testing',
-   '--concurrency', String(args.concurrency || 2), '--log', 'error'],
+   // concurrency > 1 in software GL (cloud containers) randomly captures frames as a tiled mosaic of the top-left
+   // corner (3D-transformed / filtered layers). Keep 1 unless the machine has a GPU.
+   '--gl', args.gl || 'angle', '--concurrency', String(args.concurrency || 1), '--log', 'error'],
   { cwd: LAB, stdio: 'inherit' });
 console.log(`${exp} (${args.demo}) -> ${out}`);

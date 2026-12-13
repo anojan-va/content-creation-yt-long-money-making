@@ -9,4 +9,5 @@ python3 -m pip install -q --break-system-packages numpy scipy faster-whisper "av
 (cd whatif-3d-studio && npm install --no-audit --no-fund --silent)
 (cd tutorial-studio && npm install --no-audit --no-fund --silent)
 (cd tutorial-studio/shotlab && npm install --no-audit --no-fund --silent)   # Remotion for video-shotcraft demo shots
+# optional, for "GitHub repos" showcase clips: tutorial-studio/showcase/install_engines.sh
 echo "setup done. In cloud sessions: export CHROME_PATH=/opt/pw-browsers/chromium"

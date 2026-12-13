@@ -20,6 +20,9 @@ anatomy, thumbnail styles and guardrails. Run commands from `tutorial-studio/`. 
 4. **Showcase example:** make the viral example the video teaches, using the existing studios:
    - 2D stickman or cartoon story video → the `aitrends-2d-studio` skills (`make-2d-video`, `new-reel`, `twist-skit`)
    - 3D "What if" reels → the `whatif-3d-studio` skills (`make-whatif-reel`)
+   - "N GitHub repos that make Claude insane at <X>" listicles → `tutorial-studio/showcase/` (README there): each repo's own
+     showcase clip, rendered here (Lemo-Opuscar tilt-shift film, Manim, pixelfx, librosa beat-cut, video-shotcraft, Rapier physics).
+     Run `showcase/install_engines.sh` first; 3D engines are slow on software WebGL, so start those renders early in the background.
    Copy the MP4 into `projects/<slug>/assets/`.
 5. **Screen recordings:**
    - Logged-in apps (Claude desktop, claude.ai, Antigravity, ChatGPT): the user records them with OBS on their own computer
@@ -57,7 +60,8 @@ anatomy, thumbnail styles and guardrails. Run commands from `tutorial-studio/`. 
       point its imports at `../demos/_fixtures/...`, swap the text/colours/images for the video's (our fonts, accent).
    3. Render it: `node tools/shot_render.mjs --demo custom/<Name>.tsx --out projects/<slug>/assets/shots/<name>.webm`
       (`.webm`/`.mov` keep alpha → callout `{"anim": ...}` overlays; `.mp4` → `media`/`fan` sources or a `clip` visual).
-      Uses the pinned Remotion in `tutorial-studio/shotlab`; about 25 s per 2 s shot.
+      Uses the pinned Remotion in `tutorial-studio/shotlab` at concurrency 1 (higher concurrency tiles frames in software GL);
+      about 25 s per 2 s shot. Check a contact sheet for mosaic frames before using a render.
    4. Or port the card's motion grammar (easing, timing ratios, parameters) into a `tools/motion.py` layout when it should
       sync to word cues; that keeps one GSAP timeline per scene.
    Its `references/sound-design.md` and `sfx-sourcing.md` are useful for SFX choices; its BGM files are not vendored.

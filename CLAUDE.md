@@ -25,4 +25,7 @@ Example: "How I Make Viral 3D Shorts with Claude for FREE (Free Skill File)".
   to ProRes 4444 / VP9 with alpha; compose.py callouts take `"anim": "<file>"`.
 - Motion graphics: `tutorial-studio/tools/motion.py` builds HyperFrames (npm `hyperframes` + `gsap` in tutorial-studio) scenes; about 20 s render per scene.
   In GSAP, any `fromTo` that starts later than 0 on an element visible earlier needs `immediateRender:false`.
+- Showcase engines for "GitHub repos" listicles: `tutorial-studio/showcase/` (`install_engines.sh` clones Lemo-Opuscar, pixelfx,
+  react-three-rapier, mcp-for-blender into `showcase/ext/`, plus a Manim venv and librosa). Lemo-Opuscar is cloned, not vendored
+  (docs CC BY-NC). Its tilt-shift film takes about an hour on SwiftShader. Remotion renders must stay at concurrency 1.
 - Media (mp4/wav) is git-ignored. Commit scripts, edit.json, thumb.json and descriptions only.
