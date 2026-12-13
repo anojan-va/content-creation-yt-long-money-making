@@ -14,3 +14,9 @@ whatif-3d-studio/projects/*/out/
 tutorial-studio/assets/anim/*.mov
 tutorial-studio/assets/anim/*.webm
 tutorial-studio/assets/anim/*_preview.mp4
+# shotlab: demos/libs/textures are synced from .claude/skills/video-shotcraft by tools/shot_render.mjs
+tutorial-studio/shotlab/src/demos/
+tutorial-studio/shotlab/src/lib/
+tutorial-studio/shotlab/src/entry.tsx
+tutorial-studio/shotlab/src/.synced
+tutorial-studio/shotlab/public/

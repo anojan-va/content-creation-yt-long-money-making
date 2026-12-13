@@ -9,6 +9,9 @@ Example: "How I Make Viral 3D Shorts with Claude for FREE (Free Skill File)".
 - `aitrends-2d-studio/`: the installed kit of the aitrends-2d-studio plugin (2D stickman explainers, cartoon skits).
 - `whatif-3d-studio/`: the installed kit of the whatif-3d-studio plugin (3D "What if" reels, HyperFrames finisher, Kokoro TTS).
   The two studios make the *showcase* videos that each tutorial teaches.
+- `.claude/skills/video-shotcraft/`: vendored video-shotcraft skill (Apache-2.0, upstream commit in UPSTREAM_COMMIT; BGM mp3s,
+  readme images and translated READMEs left out). Use its shot cards for animations; render demos with `tutorial-studio/tools/shot_render.mjs`
+  (Remotion 4.0.484 in `tutorial-studio/shotlab`). Catalog: `tutorial-studio/references/shotcraft-catalog.md`.
 
 ## Environment notes
 - Run `./setup.sh` in a fresh container (pip, npm, espeak-ng). Then `export CHROME_PATH=/opt/pw-browsers/chromium`.

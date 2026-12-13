@@ -46,6 +46,21 @@ anatomy, thumbnail styles and guardrails. Run commands from `tutorial-studio/`. 
    Captions only show over media scenes by default (text scenes already say the words). Keep text scenes ≤ ~5 s, cue every list item
    to the word that introduces it, and alternate layouts/palettes so no two neighbours look alike. QC with several frames per segment
    (`build/segs.json` lists the current segments), not one still.
+   **Animations: use the video-shotcraft skill (`.claude/skills/video-shotcraft`) whenever a shot needs more than our motion
+   layouts give.** It is a library of tuned Remotion shot cards (typography, openings, transitions, camera moves, data, UI
+   entrances, effects, outros). Workflow (its "单镜头/单动效" single-shot mode; skip its promo-film modes, workbench and
+   wrap-up promotion unless the user asks for a product promo):
+   1. Pick a card from `tutorial-studio/references/shotcraft-catalog.md` (category, one-liner, length, energy), confirm the
+      name in `.claude/skills/video-shotcraft/gallery/api/library.json`, read the whole card and its "参考实现" section to
+      find the exact demo file, plus `references/aesthetic-rules.md` once per video. Keep any "已知坑/命门" parameters.
+   2. The demos hard-code the shotcraft brand and copy: copy the demo to `tutorial-studio/shotlab/src/custom/<Name>.tsx`,
+      point its imports at `../demos/_fixtures/...`, swap the text/colours/images for the video's (our fonts, accent).
+   3. Render it: `node tools/shot_render.mjs --demo custom/<Name>.tsx --out projects/<slug>/assets/shots/<name>.webm`
+      (`.webm`/`.mov` keep alpha → callout `{"anim": ...}` overlays; `.mp4` → `media`/`fan` sources or a `clip` visual).
+      Uses the pinned Remotion in `tutorial-studio/shotlab`; about 25 s per 2 s shot.
+   4. Or port the card's motion grammar (easing, timing ratios, parameters) into a `tools/motion.py` layout when it should
+      sync to word cues; that keeps one GSAP timeline per scene.
+   Its `references/sound-design.md` and `sfx-sourcing.md` are useful for SFX choices; its BGM files are not vendored.
 8. **QC:** `python tools/compose.py --project projects/<slug> --stills`. Open `build/stills_sheet.png` and fix
    cropping, legibility and empty frames. Preview single sections with `--only hook,step1`.
 9. **Render:** `python tools/compose.py --project projects/<slug>` → `out/<slug>.mp4` (1080p30, −14 LUFS,
