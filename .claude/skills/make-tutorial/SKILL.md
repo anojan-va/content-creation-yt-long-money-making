@@ -35,6 +35,17 @@ anatomy, thumbnail styles and guardrails. Run commands from `tutorial-studio/`. 
    (an animated SVG with CSS/SMIL, or a Lottie .json). It is rendered with transparency by `tools/anim_render.mjs` and cached.
    Ready-made: `assets/anim/free_skill_badge.svg`, `assets/anim/success_check.json`. Write new ones as code (SVG + CSS keyframes,
    or Lottie JSON generated in Python) and check them with `node tools/anim_render.mjs --in <file>` → `_preview.mp4`. Change the visual at least every 4–6 s during the hook and proof.
+   **Default to motion scenes, not static cards** (static text cards read as AI slop). `{"type": "motion", "layout": ...}`
+   builds a HyperFrames page (HTML + GSAP, frame-exact) per visual (`tools/motion.py`). Layouts: `kinetic` (headline words fly in,
+   accent highlight wipes, emph words pulse when spoken), `stat` (rolling counter + ring), `list` (items + drawn icons on word cues),
+   `compare` (two panels, VS), `media` (image/video push/pan, lower-third, `stamp` slam with shake, `scan` laser), `wall` (one tile clones
+   into a grid, `odd` tile pops out), `fan` (3D card fan of images/videos), `doc` (policy card, strike-through rename, highlighter swipes),
+   `question`, `cta` (subscribe click + bell). Every visual takes `callouts` (animated pills/tags/big text, arrows, Lottie/SVG anims),
+   `fx` (`punch`/`shake`/`flash` at word cues), `palette`, `tr` (ffmpeg xfade transition INTO it; auto otherwise), `captions`.
+   Segments are rendered with a tail so transitions overlap without shifting sync; the final pass adds vignette + grain (`"grade"`).
+   Captions only show over media scenes by default (text scenes already say the words). Keep text scenes ≤ ~5 s, cue every list item
+   to the word that introduces it, and alternate layouts/palettes so no two neighbours look alike. QC with several frames per segment
+   (`build/segs.json` lists the current segments), not one still.
 8. **QC:** `python tools/compose.py --project projects/<slug> --stills`. Open `build/stills_sheet.png` and fix
    cropping, legibility and empty frames. Preview single sections with `--only hook,step1`.
 9. **Render:** `python tools/compose.py --project projects/<slug>` → `out/<slug>.mp4` (1080p30, −14 LUFS,

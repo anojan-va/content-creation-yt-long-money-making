@@ -24,56 +24,61 @@
       "section": "hook",
       "visuals": [
         {
-          "type": "image",
+          "type": "motion",
+          "layout": "media",
           "src": "assets/money.jpg",
-          "dur": 5.0,
-          "callouts": [
-            {
-              "anim": "assets/anim/demonetized_stamp.svg",
-              "t": "w:money",
-              "dur": 3.2,
-              "pos": "center",
-              "w": 1000,
-              "sfx": "pop"
-            }
-          ]
+          "move": "push",
+          "stamp": {
+            "text": "DEMONETIZED",
+            "t": "w:money"
+          },
+          "dur": 5.0
         },
         {
-          "type": "grid",
-          "title": "Stick figures. AI cartoons. *Hand-drawn.*",
-          "card_aspect": "16:9",
+          "type": "motion",
+          "layout": "fan",
+          "title": "Every *style* is getting hit",
+          "aspect": "16:9",
           "items": [
             {
-              "src": "assets/stickman.mp4",
-              "label": "Stick figure"
+              "src": "assets/styles/rt1.png",
+              "label": "Stick figures",
+              "t": "w:Stick"
             },
             {
-              "src": "assets/styles/rt1.png",
-              "label": "2D cartoon"
+              "src": "assets/stickman.mp4",
+              "label": "AI cartoons",
+              "t": "w:AI",
+              "in": 4
             },
             {
               "src": "assets/styles/rt2.png",
-              "label": "Explainer"
+              "label": "Hand-animated",
+              "t": "w:animate"
             }
           ],
-          "stagger": 0.9,
           "dur": 6.0
         },
         {
-          "type": "card",
-          "style": "stat",
-          "text": "*60K+* VIEWS",
-          "sub": "One explainer about it, in its first week",
-          "bg1": "#1a0505",
-          "bg2": "#3d0b0b",
-          "glow": "#7a1010",
+          "type": "motion",
+          "layout": "stat",
+          "value": 60000,
+          "suffix": "+",
+          "unit": "VIEWS",
+          "label": "One explainer video",
+          "sub": "…in a single week",
+          "palette": "red",
           "dur": 5.2
         },
         {
-          "type": "card",
-          "style": "title",
-          "text": "What actually gets *flagged?*",
-          "sub": "AND HOW TO STAY SAFE"
+          "type": "motion",
+          "layout": "kinetic",
+          "text": "What actually\ngets *flagged?*",
+          "sub": "…and how to keep your channel safe",
+          "icon": "q",
+          "emph": [
+            "flagged"
+          ]
         }
       ]
     },
@@ -81,95 +86,71 @@
       "section": "rule",
       "visuals": [
         {
-          "type": "card",
-          "style": "chapter",
-          "text": "Repetitious → *Inauthentic* content",
-          "label": "YOUTUBE POLICY · PARAPHRASED",
-          "callouts": [
+          "type": "motion",
+          "layout": "doc",
+          "title": "YOUTUBE POLICY",
+          "note": "paraphrased",
+          "from": "Repetitious content",
+          "to": "Inauthentic content",
+          "t_to": "w:inauthentic",
+          "lines": [
             {
-              "t": 0.1,
-              "text": "Renamed *July 2025*",
-              "dur": 3.0,
-              "pos": "top-right"
+              "text": "Renamed July 2025",
+              "t": 1.0,
+              "hl": false
             }
           ],
-          "dur": 6.8
+          "dur": 8.0
         },
         {
-          "type": "image",
-          "src": "assets/factory.jpg",
-          "dur": 3.8,
-          "callouts": [
-            {
-              "t": "w:mass-produced,",
-              "text": "*Mass-produced*",
-              "dur": 3.2,
-              "pos": "bottom",
-              "style": "big"
-            }
-          ]
-        },
-        {
-          "type": "grid",
-          "title": "Template, *little variation*",
-          "card_aspect": "16:9",
+          "type": "motion",
+          "layout": "list",
+          "palette": "red",
+          "title": "What it *targets*",
+          "icon": "warn",
           "items": [
             {
-              "src": "assets/stock.jpg",
-              "label": "Upload 1"
+              "text": "*Mass-produced* videos",
+              "t": "w:mass-produced,"
             },
             {
-              "src": "assets/stock.jpg",
-              "label": "Upload 2"
+              "text": "Template look, *no variation*",
+              "t": "w:template"
             },
             {
-              "src": "assets/stock.jpg",
-              "label": "Upload 3"
+              "text": "Easy to *copy at scale*",
+              "t": "w:copy"
             }
           ],
-          "stagger": 0.4,
-          "dur": 4.4
+          "dur": 10.0
         },
         {
-          "type": "card",
-          "style": "chapter",
-          "text": "Easy to *copy at scale*",
-          "label": "RED FLAG #3",
-          "dur": 3.2
-        },
-        {
-          "type": "card",
-          "style": "chapter",
-          "text": "The rule is about *sameness*",
-          "label": "WHAT'S MISSING?",
-          "callouts": [
+          "type": "motion",
+          "layout": "list",
+          "palette": "dark",
+          "title": "What it never says",
+          "items": [
             {
+              "text": "“AI”",
               "t": "w:AI.",
-              "text": "Not \"AI\"",
-              "dur": 1.8,
-              "pos": "top-left"
+              "icon": "x"
             },
             {
-              "anim": "assets/anim/red_x.svg",
-              "t": "w:AI.",
-              "dur": 1.8,
-              "pos": "top-right",
-              "w": 260
-            },
-            {
+              "text": "“Animation”",
               "t": "w:animation.",
-              "text": "Not \"animation\"",
-              "dur": 1.8,
-              "pos": "top-left"
+              "icon": "x"
             },
             {
-              "anim": "assets/anim/red_x.svg",
-              "t": "w:animation.",
-              "dur": 1.8,
-              "pos": "top-right",
-              "w": 260
+              "text": "It’s about *sameness*",
+              "t": "w:sameness.",
+              "icon": "check"
             }
-          ]
+          ],
+          "fx": {
+            "punch": [
+              "w:sameness."
+            ]
+          }
         }
       ]
     },
@@ -177,105 +158,85 @@
       "section": "why",
       "visuals": [
         {
-          "type": "card",
-          "style": "chapter",
-          "text": "*4* reasons animation gets hit",
-          "label": "WHY ANIMATION?",
+          "type": "motion",
+          "layout": "kinetic",
+          "text": "Why animation gets\nhit *hardest*",
+          "label": "4 reasons",
+          "icon": "warn",
+          "palette": "red",
+          "emph": [
+            "hard"
+          ],
           "dur": 4.6
         },
         {
-          "type": "clip",
-          "src": "assets/stickman.mp4",
-          "dur": 7.1,
+          "type": "motion",
+          "layout": "wall",
+          "src": "assets/styles/rt1.png",
+          "cols": 5,
+          "rows": 3,
+          "t_clone": 0.6,
+          "title": "1 · A fixed style looks like a *template*",
           "callouts": [
-            {
-              "t": 0.2,
-              "text": "1 · A fixed style looks like a *template*",
-              "dur": 6.5,
-              "pos": "top"
-            },
             {
               "t": "w:characters,",
               "text": "Same characters",
-              "dur": 0.9,
-              "pos": "bottom"
+              "pos": "bottom-left",
+              "dur": 1.2,
+              "style": "tag"
             },
             {
               "t": "w:background,",
               "text": "Same background",
-              "dur": 0.8,
-              "pos": "bottom"
+              "pos": "bottom",
+              "dur": 1.0,
+              "style": "tag"
             },
             {
               "t": "w:pacing,",
               "text": "Same pacing",
-              "dur": 1.4,
-              "pos": "bottom"
+              "pos": "bottom-right",
+              "dur": 1.6,
+              "style": "tag"
             }
           ],
-          "in": 4.0
+          "dur": 7.1
         },
         {
-          "type": "image",
+          "type": "motion",
+          "layout": "media",
           "src": "assets/scanner.jpg",
-          "dur": 5.4,
+          "scan": true,
+          "move": "pan-left",
+          "title": "2 · Systems flag *patterns*",
           "callouts": [
             {
-              "t": 0.2,
-              "text": "2 · Systems flag *patterns*",
-              "dur": 5.0,
-              "pos": "top"
-            },
-            {
               "t": "w:effort.",
-              "text": "…not effort",
-              "dur": 1.0,
-              "pos": "bottom",
+              "text": "…not *effort*",
+              "pos": "top-right",
+              "dur": 1.3,
               "style": "big"
             }
-          ]
+          ],
+          "dur": 5.4
         },
         {
-          "type": "grid",
+          "type": "motion",
+          "layout": "wall",
+          "src": "assets/stock.jpg",
+          "cols": 7,
+          "rows": 4,
+          "t_clone": "w:flood",
           "title": "3 · One goes viral → *clones*",
-          "card_aspect": "16:9",
-          "items": [
-            {
-              "src": "assets/stock.jpg",
-              "label": "Upload 1"
-            },
-            {
-              "src": "assets/stock.jpg",
-              "label": "Upload 2"
-            },
-            {
-              "src": "assets/stock.jpg",
-              "label": "Upload 3"
-            },
-            {
-              "src": "assets/stock.jpg",
-              "label": "Upload 4"
-            },
-            {
-              "src": "assets/stock.jpg",
-              "label": "Upload 5"
-            },
-            {
-              "src": "assets/stock.jpg",
-              "label": "Upload 6"
-            }
-          ],
-          "stagger": 0.25,
           "dur": 6.2
         },
         {
-          "type": "card",
-          "style": "chapter",
-          "text": "Similar channels can be *reviewed together*",
-          "label": "REASON 4",
-          "bg1": "#1a0505",
-          "bg2": "#3d0b0b",
-          "glow": "#7a1010"
+          "type": "motion",
+          "layout": "kinetic",
+          "text": "Similar channels get\n*reviewed together*",
+          "label": "Reason 4",
+          "palette": "red",
+          "icon": "warn"
         }
       ]
     },
@@ -283,81 +244,48 @@
       "section": "flood",
       "visuals": [
         {
-          "type": "image",
+          "type": "motion",
+          "layout": "media",
           "src": "assets/flood.jpg",
-          "dur": 10.1,
+          "move": "pull",
+          "title": "When a niche *floods*",
           "callouts": [
-            {
-              "t": 0.2,
-              "text": "When a niche *floods*",
-              "dur": 4.0,
-              "pos": "top"
-            },
             {
               "t": "w:tools",
               "text": "Same tools",
-              "dur": 1.2,
-              "pos": "bottom"
+              "pos": "top-left",
+              "dur": 2.6,
+              "style": "tag"
             },
             {
               "t": "w:prompts.",
               "text": "Same prompts",
-              "dur": 1.3,
-              "pos": "bottom"
-            }
-          ]
-        },
-        {
-          "type": "grid",
-          "title": "One big *template*",
-          "card_aspect": "16:9",
-          "items": [
-            {
-              "src": "assets/stock.jpg",
-              "label": "Upload 1"
-            },
-            {
-              "src": "assets/stock.jpg",
-              "label": "Upload 2"
-            },
-            {
-              "src": "assets/stock.jpg",
-              "label": "Upload 3"
-            },
-            {
-              "src": "assets/stock.jpg",
-              "label": "Upload 4"
-            },
-            {
-              "src": "assets/stock.jpg",
-              "label": "Upload 5"
-            },
-            {
-              "src": "assets/stock.jpg",
-              "label": "Upload 6"
+              "pos": "top-right",
+              "dur": 2.0,
+              "style": "tag"
             }
           ],
-          "stagger": 0.2,
-          "dur": 6.9,
+          "dur": 10.0
+        },
+        {
+          "type": "motion",
+          "layout": "wall",
+          "src": "assets/stock.jpg",
+          "cols": 6,
+          "rows": 4,
+          "t_clone": 0.4,
+          "title": "One big *template*",
+          "odd": {
+            "src": "assets/voice.jpg",
+            "t": "w:stand"
+          },
           "callouts": [
             {
               "t": "w:bored",
               "text": "Viewers get *bored*",
-              "dur": 2.2,
-              "pos": "bottom"
-            }
-          ]
-        },
-        {
-          "type": "image",
-          "src": "assets/voice.jpg",
-          "callouts": [
-            {
-              "t": "w:human",
-              "text": "A *human voice* stands out",
-              "dur": 3.0,
               "pos": "bottom",
-              "style": "big"
+              "dur": 2.6,
+              "style": "pill"
             }
           ]
         }
@@ -367,42 +295,59 @@
       "section": "levels",
       "visuals": [
         {
-          "type": "card",
-          "style": "chapter",
-          "text": "Demonetized is *not* a ban",
-          "label": "GOOD NEWS",
-          "bg1": "#04140a",
-          "bg2": "#0b3a1e",
-          "glow": "#127a3a",
+          "type": "motion",
+          "layout": "kinetic",
+          "text": "Demonetized is\n*NOT* a ban",
+          "label": "Good news",
+          "icon": "check",
+          "palette": "green",
+          "emph": [
+            "not"
+          ],
           "dur": 4.0
         },
         {
-          "type": "card",
-          "style": "chapter",
-          "text": "No ads. Videos *stay up.* Fixable.",
-          "label": "DEMONETIZED",
-          "bg1": "#04140a",
-          "bg2": "#0b3a1e",
-          "glow": "#127a3a",
-          "callouts": [
-            {
-              "anim": "assets/anim/success_check.json",
-              "t": "w:fix",
-              "dur": 3.0,
-              "pos": "top-right",
-              "w": 300
-            }
-          ],
-          "dur": 5.4
-        },
-        {
-          "type": "card",
-          "style": "chapter",
-          "text": "Channel *removal*: spam, scams, misleading content",
-          "label": "A DIFFERENT POLICY",
-          "bg1": "#1a0505",
-          "bg2": "#3d0b0b",
-          "glow": "#7a1010"
+          "type": "motion",
+          "layout": "compare",
+          "palette": "dark",
+          "left": {
+            "title": "Demonetized",
+            "tone": "amber",
+            "icon": "warn",
+            "items": [
+              {
+                "text": "No ad money",
+                "t": "w:ad"
+              },
+              {
+                "text": "Videos stay up",
+                "t": "w:stay"
+              },
+              {
+                "text": "You can fix it",
+                "t": "w:fix"
+              }
+            ]
+          },
+          "right": {
+            "title": "Removed",
+            "tone": "red",
+            "icon": "x",
+            "items": [
+              {
+                "text": "Spam",
+                "t": "w:spam,"
+              },
+              {
+                "text": "Scams",
+                "t": "w:scams,"
+              },
+              {
+                "text": "Misleading content",
+                "t": "w:misleading"
+              }
+            ]
+          }
         }
       ]
     },
@@ -410,69 +355,96 @@
       "section": "protect",
       "visuals": [
         {
-          "type": "card",
-          "style": "chapter",
-          "text": "*5* ways to protect your channel",
-          "label": "PROTECT IT",
+          "type": "motion",
+          "layout": "kinetic",
+          "text": "*5 ways* to protect\nyour channel",
+          "palette": "green",
           "dur": 1.8
         },
         {
-          "type": "image",
+          "type": "motion",
+          "layout": "media",
           "src": "assets/appeal.jpg",
-          "dur": 4.0,
-          "callouts": [
-            {
-              "t": 0.15,
-              "text": "1 · *Your* script, your point of view",
-              "dur": 3.8,
-              "pos": "top"
-            }
-          ]
+          "move": "push",
+          "label": "Step 1",
+          "title": "Write *every script*\nyourself",
+          "dur": 4.0
         },
         {
-          "type": "grid",
+          "type": "motion",
+          "layout": "fan",
           "title": "2 · New scenes, sets, *characters*",
-          "card_aspect": "9:16",
+          "aspect": "9:16",
           "items": [
             {
-              "src": "assets/styles/fp.png"
+              "src": "assets/styles/fp.png",
+              "t": "w:scenes,"
             },
             {
-              "src": "assets/styles/hc.png"
+              "src": "assets/styles/hc.png",
+              "t": "w:sets,"
             },
             {
               "src": "assets/whatif.mp4",
-              "in": 4.0
+              "t": "w:characters",
+              "in": 4
             }
           ],
-          "stagger": 0.4,
           "dur": 4.2
         },
         {
-          "type": "image",
+          "type": "motion",
+          "layout": "media",
           "src": "assets/voice.jpg",
-          "dur": 5.3,
+          "move": "pan-right",
+          "label": "Step 3",
+          "title": "Add what only\n*you* can bring",
           "callouts": [
             {
-              "t": 0.2,
-              "text": "3 · Commentary, research, *a story*",
-              "dur": 5.0,
-              "pos": "top"
+              "t": "w:commentary,",
+              "text": "Commentary",
+              "pos": "top-right",
+              "dur": 3.4,
+              "style": "tag"
+            },
+            {
+              "t": "w:research,",
+              "text": "Research",
+              "pos": "right",
+              "dur": 2.6,
+              "style": "tag"
+            },
+            {
+              "t": "w:running",
+              "text": "A running story",
+              "pos": "bottom-right",
+              "dur": 1.8,
+              "style": "tag"
             }
-          ]
+          ],
+          "dur": 5.3
         },
         {
-          "type": "card",
-          "style": "chapter",
-          "text": "Fewer, *better* uploads",
-          "label": "4 · SLOW DOWN",
+          "type": "motion",
+          "layout": "kinetic",
+          "text": "*Fewer*, better\nuploads",
+          "label": "Step 4 · slow down",
+          "palette": "blue",
+          "emph": [
+            "fewer",
+            "better"
+          ],
           "dur": 4.9
         },
         {
-          "type": "card",
-          "style": "chapter",
-          "text": "Realistic AI? Use the *disclosure* setting",
-          "label": "5 · DISCLOSE"
+          "type": "motion",
+          "layout": "kinetic",
+          "text": "Realistic AI?\nUse the *disclosure*",
+          "label": "Step 5 · disclose",
+          "icon": "warn",
+          "emph": [
+            "disclosure"
+          ]
         }
       ]
     },
@@ -480,61 +452,59 @@
       "section": "appeal",
       "visuals": [
         {
-          "type": "card",
-          "style": "chapter",
-          "text": "*Appeal* in YouTube Studio",
-          "label": "ALREADY DEMONETIZED?",
+          "type": "motion",
+          "layout": "kinetic",
+          "text": "Already hit?\n*Appeal* it",
+          "label": "YouTube Studio",
+          "palette": "red",
+          "emph": [
+            "appeal"
+          ],
           "dur": 3.5
         },
         {
-          "type": "image",
-          "src": "assets/appeal.jpg",
-          "dur": 7.9,
-          "callouts": [
+          "type": "motion",
+          "layout": "list",
+          "title": "Record a short *process video*",
+          "icon": "check",
+          "palette": "blue",
+          "items": [
             {
-              "t": "w:record",
-              "text": "Record a short *process video*",
-              "dur": 3.6,
-              "pos": "top"
+              "text": "Your *scripts*",
+              "t": "w:scripts,"
             },
             {
-              "t": "w:scripts,",
-              "text": "Scripts",
-              "dur": 1.0,
-              "pos": "bottom"
+              "text": "Your *project files*",
+              "t": "w:project"
             },
             {
-              "t": "w:project",
-              "text": "Project files",
-              "dur": 1.1,
-              "pos": "bottom"
-            },
-            {
-              "t": "w:process.",
-              "text": "Your process",
-              "dur": 1.1,
-              "pos": "bottom"
+              "text": "Your *process*",
+              "t": "w:process."
             }
-          ]
+          ],
+          "dur": 7.9
         },
         {
-          "type": "card",
-          "style": "stat",
-          "text": "*PROOF*",
-          "sub": "of real, original work is your strongest argument",
-          "bg1": "#04140a",
-          "bg2": "#0b3a1e",
-          "glow": "#127a3a",
+          "type": "motion",
+          "layout": "kinetic",
+          "text": "*Proof* of original\nwork",
+          "sub": "your strongest argument",
+          "palette": "green",
+          "icon": "check",
           "dur": 4.1
         },
         {
-          "type": "card",
-          "style": "chapter",
-          "text": "Appeals have a *deadline*",
-          "label": "DON'T WAIT",
-          "bg1": "#1a0505",
-          "bg2": "#3d0b0b",
-          "glow": "#7a1010"
+          "type": "motion",
+          "layout": "kinetic",
+          "text": "Appeals have\na *deadline*",
+          "label": "Don't wait",
+          "palette": "red",
+          "icon": "warn",
+          "fx": {
+            "shake": [
+              "w:deadline."
+            ]
+          }
         }
       ]
     },
@@ -542,46 +512,39 @@
       "section": "test",
       "visuals": [
         {
-          "type": "card",
-          "style": "chapter",
-          "text": "Is your channel *original?*",
-          "label": "QUICK TEST",
-          "dur": 2.6
+          "type": "motion",
+          "layout": "question",
+          "n": "1",
+          "text": "Can viewers tell you\napart from a *copycat*?",
+          "palette": "purple",
+          "dur": 5.9
         },
         {
-          "type": "grid",
-          "title": "Can viewers *tell you apart?*",
-          "card_aspect": "16:9",
-          "items": [
-            {
-              "src": "assets/stickman.mp4",
-              "label": "You"
-            },
-            {
-              "src": "assets/stock.jpg",
-              "label": "Copycat"
-            }
-          ],
-          "dur": 3.3
-        },
-        {
-          "type": "card",
-          "style": "chapter",
-          "text": "Does it work *without the trend?*",
-          "label": "QUESTION 2",
+          "type": "motion",
+          "layout": "question",
+          "n": "2",
+          "text": "Does it work without\nthe *trend*?",
+          "palette": "blue",
           "dur": 3.5
         },
         {
-          "type": "card",
-          "style": "chapter",
-          "text": "Could you *show how* you made it?",
-          "label": "QUESTION 3",
+          "type": "motion",
+          "layout": "question",
+          "n": "3",
+          "text": "Could you *show*\nhow you made it?",
+          "palette": "purple",
           "dur": 3.4
         },
         {
-          "type": "card",
-          "style": "title",
-          "text": "Any *no?* Start there."
+          "type": "motion",
+          "layout": "kinetic",
+          "text": "Any *no*?\nStart there.",
+          "palette": "gold",
+          "fx": {
+            "punch": [
+              "w:no,"
+            ]
+          }
         }
       ]
     },
@@ -589,39 +552,55 @@
       "section": "cta",
       "visuals": [
         {
-          "type": "grid",
-          "title": "Build an *original* style",
-          "card_aspect": "16:9",
+          "type": "motion",
+          "layout": "fan",
+          "title": "Your *own* style · free Claude skills",
+          "aspect": "16:9",
           "items": [
             {
+              "src": "assets/styles/rt1.png",
+              "label": "2D"
+            },
+            {
               "src": "assets/stickman.mp4",
-              "label": "2D stick figure",
+              "label": "Stick figure",
               "in": 6.8
             },
             {
-              "src": "assets/whatif.mp4",
-              "label": "3D What If",
-              "in": 4.0
+              "src": "assets/styles/wi.png",
+              "label": "3D What If"
             }
           ],
-          "dur": 5.6,
           "callouts": [
             {
               "anim": "assets/anim/free_skill_badge.svg",
               "t": "w:free",
-              "dur": 3.5,
+              "dur": 3.0,
               "pos": "bottom-right",
-              "w": 520
+              "w": 460
             }
-          ]
+          ],
+          "dur": 5.6
         },
         {
-          "type": "card",
-          "style": "cta",
-          "text": "SUBSCRIBE FOR *PART 2*",
-          "sub": "FREE CLAUDE SKILLS"
+          "type": "motion",
+          "layout": "cta",
+          "text": "Subscribe for\n*part 2*",
+          "t_click": "w:Subscribe",
+          "items": [
+            {
+              "src": "assets/styles/rt1.png"
+            },
+            {
+              "src": "assets/styles/wi.png"
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "grade": {
+    "grain": 5,
+    "vignette": true
+  }
 }

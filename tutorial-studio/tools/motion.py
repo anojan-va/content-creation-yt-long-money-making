@@ -1,0 +1,781 @@
+"""Motion-graphics scenes for compose.py, rendered with HyperFrames (HTML + one paused GSAP timeline, frame-exact).
+
+A visual {"type": "motion", "layout": "...", ...} becomes build/hf/<key>/index.html and is rendered to an mp4 segment.
+Times ("t") are seconds from the visual's start or "w:<word>[#n]" (when the narration says it).
+
+Common fields (every layout):
+  "palette": purple|red|green|blue|dark|gold     background colours (animated gradient, light blobs, grid, dust)
+  "label":   small pill above the headline
+  "callouts": [{"t", "dur", "text": "with *accent*", "pos": "top|bottom|top-left|..|[x,y]", "style": "pill|big|tag",
+                "arrow_to": [x, y]} | {"anim": "assets/anim/x.svg|x.json|x.webm", "t", "dur", "pos", "w"}]
+  "fx": {"punch": [t..], "shake": [t..], "flash": [t..]}     camera zoom punch / screen shake / white flash
+  "captions": true|false                                    word captions under this visual (default per layout)
+
+Layouts:
+  kinetic   {"text": "Line one\\n*accent* line", "sub": "...", "icon": "x|check|warn|q|lottie path", "align": "center|left",
+             "emph": ["word", ...]}           headline words fly in; accent words get a wiping highlight; emph words pulse when spoken
+  stat      {"value": 60000, "suffix": "+", "prefix": "", "unit": "VIEWS", "sub": "..."}   rolling counter + ring
+  list      {"title": "...", "items": [{"text": "...", "t": "w:word", "icon": "x|check|num|dot"}], "cols": 1|2}
+  compare   {"left": {"title", "tone": "red|green|amber", "icon", "items": [{"text", "t"}]}, "right": {...}}
+  media     {"src": "assets/x.jpg|x.mp4", "in": 0, "move": "push|pull|pan-left|pan-right", "title": "...",
+             "stamp": {"text": "DEMONETIZED", "t": "w:money"}, "scan": true}
+  wall      {"src": "assets/tile.jpg", "cols": 6, "rows": 4, "t_clone": 0.8, "odd": {"src": "...", "t": "w:human"},
+             "title": "..."}          one tile, then identical clones fill the screen
+  fan       {"title": "...", "items": [{"src": "...", "label": "...", "in": 0}]}   3D card fan
+  doc       {"title": "YOUTUBE POLICY", "from": "Repetitious content", "to": "Inauthentic content", "t_to": "w:inauthentic",
+             "lines": [{"text": "...", "t": "w:mass", "hl": true}], "note": "Paraphrased"}
+  question  {"n": "1", "text": "Could a viewer tell your videos *apart*?"}
+  cta       {"text": "...", "sub": "...", "t_click": 2.0, "items": [{"src": ...}]}
+"""
+import hashlib
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+
+from common import FONTS, ROOT, W, H, FPS, ffprobe_duration
+
+NODE_BIN = os.path.join(ROOT, "node_modules", ".bin", "hyperframes")
+PALETTES = {
+    "purple": ("#07061a", "#1f0f4d", "#7c3aed", "#22d3ee"),
+    "red": ("#120305", "#3f0a10", "#dc2626", "#f59e0b"),
+    "green": ("#03120a", "#093a22", "#16a34a", "#a3e635"),
+    "blue": ("#020a1a", "#0b2557", "#2563eb", "#22d3ee"),
+    "dark": ("#080809", "#1b1b21", "#52525b", "#FFD400"),
+    "gold": ("#120d02", "#3d2a05", "#d97706", "#FFD400"),
+}
+TONES = {"red": "#ef4444", "green": "#22c55e", "amber": "#f59e0b", "blue": "#3b82f6", "white": "#ffffff"}
+POS = {"top": (0.5, 0.12), "bottom": (0.5, 0.80), "center": (0.5, 0.5), "top-left": (0.06, 0.12),
+       "top-right": (0.94, 0.12), "bottom-left": (0.06, 0.80), "bottom-right": (0.94, 0.80),
+       "left": (0.06, 0.5), "right": (0.94, 0.5)}
+CAPTION_DEFAULT = {"media": True, "wall": True, "fan": True, "kinetic": False, "stat": False, "list": False,
+                   "compare": False, "doc": False, "question": False, "cta": False}
+ICONS = {
+    "x": '<svg viewBox="0 0 100 100"><circle class="ic-c" cx="50" cy="50" r="44" fill="#E11D48"/><path class="ic-p" d="M33 33L67 67M67 33L33 67" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/></svg>',
+    "check": '<svg viewBox="0 0 100 100"><circle class="ic-c" cx="50" cy="50" r="44" fill="#16A34A"/><path class="ic-p" d="M30 52L44 66L71 36" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+    "warn": '<svg viewBox="0 0 100 100"><path class="ic-c" d="M50 8L94 88H6Z" fill="#F59E0B" stroke="#F59E0B" stroke-width="6" stroke-linejoin="round"/><path class="ic-p" d="M50 36V60M50 72V74" stroke="#111" stroke-width="10" stroke-linecap="round" fill="none"/></svg>',
+    "q": '<svg viewBox="0 0 100 100"><circle class="ic-c" cx="50" cy="50" r="44" fill="#7C3AED"/><path class="ic-p" d="M38 38a12 12 0 1 1 18 10c-5 3-6 6-6 10M50 70V72" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/></svg>',
+    "dot": '<svg viewBox="0 0 100 100"><circle class="ic-c" cx="50" cy="50" r="22" fill="#FFD400"/><path class="ic-p" d="M50 50" fill="none"/></svg>',
+}
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def n3(x):
+    return f"{float(x):.3f}"
+
+
+def norm(w):
+    return re.sub(r"[^a-z0-9]", "", w.lower())
+
+
+class Scene:
+    def __init__(self, v, D, tail, words, brand, P, bdir, tval):
+        self.v, self.D, self.tail, self.T = v, D, tail, D + tail
+        self.words = [dict(w, s=w["s"], e=w["e"]) for w in words]  # already relative to the visual start
+        self.brand, self.P, self.bdir, self.tval_fn = brand, P, bdir, tval
+        self.acc = brand.get("accent", "#FFD400")
+        pal = PALETTES.get(v.get("palette", "purple"), PALETTES["purple"])
+        self.bg1, self.bg2, self.glow, self.glow2 = pal
+        self.html, self.css, self.js, self.sfx, self.assets = [], [], [], [], {}
+        self.uid = 0
+        self.track = 0
+
+    # ---------- helpers
+    def t(self, spec, default=0.0):
+        if spec is None:
+            return default
+        return max(0.0, min(self.D - 0.2, self.tval_fn(spec)))
+
+    def id(self, p="e"):
+        self.uid += 1
+        return f"{p}{self.uid}"
+
+    def asset(self, path):
+        """Copy a project/kit file into the scene's assets dir; returns the relative URL."""
+        src = path if os.path.isabs(path) else next(
+            (c for c in (os.path.join(self.P, path), os.path.join(ROOT, path)) if os.path.exists(c)), None)
+        if not src:
+            raise FileNotFoundError(path)
+        ext = os.path.splitext(src)[1].lower()
+        if ext in (".mp4", ".mov", ".mkv"):
+            src = dense_keyframes(src, self.bdir)
+            ext = ".mp4"
+        key = hashlib.md5(src.encode()).hexdigest()[:8] + ext
+        self.assets[key] = src
+        return "assets/" + key
+
+    def spoken(self, word, after=0.0):
+        k = norm(word)
+        for w in self.words:
+            if norm(w["w"]) == k and w["s"] >= after - 0.01 and w["s"] < self.D:
+                return w["s"]
+        return None
+
+    def rich(self, text, cls="tok"):
+        """'Big *accent* words\\nline 2' -> spans. Returns (html, [(id, word, is_acc)])."""
+        out, toks = [], []
+        for li, line in enumerate(text.split("\n")):
+            parts = re.split(r"(\*[^*]+\*)", line)
+            spans = []
+            for p in parts:
+                if not p:
+                    continue
+                acc = p.startswith("*") and p.endswith("*")
+                p = p.strip("*") if acc else p
+                for w in p.split():
+                    i = self.id("w")
+                    toks.append((i, w, acc))
+                    if acc:
+                        spans.append(f'<span id="{i}" class="{cls} acc"><span class="bar" id="{i}b"></span><span class="tx">{esc(w)}</span></span>')
+                    else:
+                        spans.append(f'<span id="{i}" class="{cls}">{esc(w)}</span>')
+            out.append('<div class="ln">' + " ".join(spans) + "</div>")
+        return "".join(out), toks
+
+    def reveal(self, toks, t0, step=0.055, style="up"):
+        for k, (i, w, acc) in enumerate(toks):
+            tt = t0 + k * step
+            if style == "up":
+                self.js.append(f"tl.fromTo('#{i}',{{y:70,opacity:0,rotation:4,filter:'blur(10px)'}},{{y:0,opacity:1,rotation:0,filter:'blur(0px)',duration:.45,ease:'power3.out'}},{n3(tt)});")
+            else:
+                self.js.append(f"tl.fromTo('#{i}',{{scale:2.2,opacity:0}},{{scale:1,opacity:1,duration:.35,ease:'back.out(2)'}},{n3(tt)});")
+            if acc:
+                self.js.append(f"tl.fromTo('#{i}b',{{scaleX:0}},{{scaleX:1,duration:.32,ease:'power2.inOut'}},{n3(tt + 0.2)});")
+        return t0 + len(toks) * step + 0.45
+
+    def emph(self, toks, words):
+        """Pulse the given (or accent) words when the narrator says them."""
+        targets = {norm(w) for w in words} if words else None
+        for i, w, acc in toks:
+            if (targets is not None and norm(w) in targets) or (targets is None and acc):
+                ts = self.spoken(w)
+                if ts is not None and ts > 0.5:
+                    self.js.append(f"tl.to('#{i}',{{scale:1.16,duration:.12,ease:'power2.out',yoyo:true,repeat:1}},{n3(ts)});")
+
+    def pill_label(self, text, t0, x=None, y=None, center=True):
+        if not text:
+            return
+        i = self.id("lb")
+        style = f"left:{x}px;top:{y}px;" if x is not None else ""
+        self.html.append(f'<div id="{i}" class="label{" lc" if center else ""}" style="{style}"><span class="ldot"></span>{esc(text)}</div>')
+        self.js.append(f"tl.fromTo('#{i}',{{opacity:0,y:-30,scale:.8}},{{opacity:1,y:0,scale:1,duration:.4,ease:'back.out(2)'}},{n3(t0)});")
+
+    def icon_html(self, name, size, iid):
+        if name in ICONS:
+            return f'<div id="{iid}" class="icon" style="width:{size}px;height:{size}px">{ICONS[name]}</div>'
+        return ""
+
+    def icon_anim(self, iid, t0, name):
+        self.js.append(f"tl.fromTo('#{iid} .ic-c',{{scale:0,transformOrigin:'50% 50%'}},{{scale:1,duration:.35,ease:'back.out(2.6)'}},{n3(t0)});")
+        self.js.append(f"tl.fromTo('#{iid} .ic-p',{{strokeDasharray:200,strokeDashoffset:200}},{{strokeDashoffset:0,duration:.35,ease:'power2.out'}},{n3(t0 + 0.18)});")
+
+    def lottie(self, path, x, y, w, t0, dur=None):
+        i = self.id("lt")
+        data = open(path if os.path.isabs(path) else (os.path.join(self.P, path) if os.path.exists(os.path.join(self.P, path)) else os.path.join(ROOT, path))).read()
+        meta = json.loads(data)
+        frames = meta.get("op", 60) - meta.get("ip", 0)
+        fr = meta.get("fr", 30)
+        dur = dur or frames / fr
+        h = w * meta.get("h", 512) / meta.get("w", 512)
+        self.html.append(f'<div id="{i}" class="abs" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"></div>')
+        self.pre_js.append(f"const {i}A=lottie.loadAnimation({{container:document.getElementById('{i}'),renderer:'svg',loop:false,autoplay:false,animationData:{data}}});")
+        self.js.append(f"(()=>{{const p={{f:0}};tl.to(p,{{f:{frames - 1},duration:{n3(min(dur, frames / fr))},ease:'none',onUpdate:()=>{i}A.goToAndStop(p.f,true)}},{n3(t0)});}})();")
+        self.js.append(f"tl.set('#{i}',{{opacity:0}},0);tl.set('#{i}',{{opacity:1}},{n3(t0)});")
+        self.need_lottie = True
+        return i
+
+    def video_el(self, src, t0, dur, media_in=0.0, cls="fill", style=""):
+        i = self.id("vd")
+        self.track += 1
+        self.html_media = True
+        return (f'<video id="{i}" class="{cls}" style="{style}" src="{self.asset(src)}" data-start="{n3(t0)}" data-duration="{n3(dur)}" '
+                f'data-media-start="{n3(media_in)}" data-track-index="{self.track}" muted playsinline></video>')
+
+    def media_el(self, src, t0, dur, media_in=0.0, cls="fill", style=""):
+        if src.lower().endswith((".mp4", ".mov", ".webm", ".mkv")):
+            return self.video_el(src, t0, dur, media_in, cls, style)
+        i = self.id("im")
+        return f'<img id="{i}" class="{cls}" style="{style}" src="{self.asset(src)}">'
+
+    # ---------- background
+    def background(self, kind="grad"):
+        b = (f'<div id="bg" class="abs full" style="background:radial-gradient(120% 90% at 50% 40%,{self.bg2} 0%,{self.bg1} 70%)">'
+             f'<div id="blob1" class="blob" style="background:radial-gradient(circle,{self.glow}aa 0%,{self.glow}00 65%);left:-10%;top:-30%"></div>'
+             f'<div id="blob2" class="blob" style="background:radial-gradient(circle,{self.glow2}55 0%,{self.glow2}00 65%);left:55%;top:40%"></div>'
+             f'<div id="grid" class="grid"></div><div id="dust" class="abs full">')
+        import random
+        rnd = random.Random(hash(json.dumps(self.v, sort_keys=True, default=str)) & 0xffff)
+        for k in range(26):
+            x, y, s = rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(2, 6)
+            b += f'<i id="d{k}" class="dust" style="left:{x:.0f}px;top:{y:.0f}px;width:{s:.1f}px;height:{s:.1f}px;opacity:{rnd.uniform(.15, .5):.2f}"></i>'
+            self.js.append(f"tl.fromTo('#d{k}',{{y:0,x:0}},{{y:{-rnd.uniform(40, 160):.0f},x:{rnd.uniform(-60, 60):.0f},duration:{n3(self.T)},ease:'none'}},0);")
+        b += "</div></div>"
+        self.html.insert(0, b)
+        self.js.append(f"tl.fromTo('#blob1',{{x:0,y:0,scale:1}},{{x:260,y:120,scale:1.25,duration:{n3(self.T)},ease:'sine.inOut'}},0);")
+        self.js.append(f"tl.fromTo('#blob2',{{x:0,y:0}},{{x:-300,y:-160,duration:{n3(self.T)},ease:'sine.inOut'}},0);")
+        self.js.append(f"tl.fromTo('#grid',{{backgroundPositionY:'0px'}},{{backgroundPositionY:'{int(90 * self.T)}px',duration:{n3(self.T)},ease:'none'}},0);")
+
+    # ---------- callouts + fx
+    def callouts(self):
+        for c in self.v.get("callouts") or []:
+            t0 = self.t(c.get("t", 0))
+            t1 = min(self.T, t0 + float(c.get("dur", 2.5)))
+            pos = c.get("pos", "top")
+            fx, fy = POS[pos] if isinstance(pos, str) else (pos[0] / W, pos[1] / H)
+            ax = "-50%" if 0.2 < fx < 0.8 else ("0%" if fx <= 0.2 else "-100%")
+            ay = "-50%"
+            if c.get("anim"):
+                a = c["anim"]
+                w = int(c.get("w", 400))
+                if a.endswith(".json"):
+                    h = w
+                    x = fx * W - (w / 2 if ax == "-50%" else (0 if ax == "0%" else w))
+                    y = fy * H - h / 2
+                    i = self.lottie(a, x, y, w, t0, t1 - t0)
+                    self.js.append(f"tl.to('#{i}',{{opacity:0,duration:.2}},{n3(t1 - 0.2)});")
+                else:
+                    webm = anim_webm(a, self.P, self.bdir)
+                    i = self.id("av")
+                    self.track += 1
+                    self.html.append(f'<video id="{i}" class="abs" style="left:{fx * 100:.2f}%;top:{fy * 100:.2f}%;width:{w}px;transform:translate({ax},{ay})" '
+                                     f'src="{self.asset(webm)}" data-start="{n3(t0)}" data-duration="{n3(t1 - t0)}" data-track-index="{self.track}" muted playsinline></video>')
+                self.sfx.append((t0, c.get("sfx", "pop"), -9))
+                continue
+            st = c.get("style", "pill")
+            i = self.id("co")
+            body, toks = self.rich(c["text"], "ctok")
+            self.html.append(f'<div id="{i}" class="co co-{st}" style="left:{fx * 100:.2f}%;top:{fy * 100:.2f}%;--ax:{ax};--ay:{ay}">{body}</div>')
+            rot = -2.5 if st != "big" else -3
+            self.js.append(f"tl.fromTo('#{i}',{{scale:0,rotation:{rot * 4},opacity:0}},{{scale:1,rotation:{rot},opacity:1,duration:.42,ease:'back.out(2.4)'}},{n3(t0)});")
+            for k, (ti, w, acc) in enumerate(toks):
+                if acc:
+                    self.js.append(f"tl.fromTo('#{ti}b',{{scaleX:0}},{{scaleX:1,duration:.3,ease:'power2.inOut'}},{n3(t0 + 0.25)});")
+            self.js.append(f"tl.to('#{i}',{{scale:.6,opacity:0,duration:.22,ease:'power2.in'}},{n3(max(t0 + 0.4, t1 - 0.22))});")
+            if c.get("arrow_to"):
+                tx, ty = c["arrow_to"]
+                sx, sy = fx * W, fy * H + (60 if ty > fy * H else -60)
+                mx, my = (sx + tx) / 2 + 120, (sy + ty) / 2
+                ai = self.id("ar")
+                self.html.append(f'<svg id="{ai}" class="abs full" viewBox="0 0 {W} {H}"><path d="M{sx:.0f} {sy:.0f} Q{mx:.0f} {my:.0f} {tx:.0f} {ty:.0f}" stroke="{self.acc}" stroke-width="12" fill="none" stroke-linecap="round" class="arp"/>'
+                                 f'<circle cx="{tx}" cy="{ty}" r="16" fill="{self.acc}" class="arh"/></svg>')
+                self.js.append(f"tl.fromTo('#{ai} .arp',{{strokeDasharray:1600,strokeDashoffset:1600}},{{strokeDashoffset:0,duration:.45,ease:'power2.out'}},{n3(t0 + 0.2)});")
+                self.js.append(f"tl.fromTo('#{ai} .arh',{{scale:0,transformOrigin:'50% 50%'}},{{scale:1,duration:.25,ease:'back.out(3)'}},{n3(t0 + 0.6)});")
+                self.js.append(f"tl.to('#{ai}',{{opacity:0,duration:.2}},{n3(max(t0 + 0.4, t1 - 0.2))});")
+            self.sfx.append((t0, c.get("sfx", "pop"), -11))
+
+    def fx(self):
+        f = self.v.get("fx") or {}
+        for t in f.get("punch", []):
+            tt = self.t(t)
+            self.js.append(f"tl.to('#cam',{{scale:'+=0.07',duration:.12,ease:'power2.out'}},{n3(tt)});tl.to('#cam',{{scale:'-=0.07',duration:.5,ease:'power2.inOut'}},{n3(tt + 0.12)});")
+        for t in f.get("shake", []):
+            tt = self.t(t)
+            self.js.append(f"tl.fromTo('#shk',{{x:-18,y:10}},{{immediateRender:false,x:18,y:-10,duration:.04,repeat:9,yoyo:true,ease:'none'}},{n3(tt)});tl.set('#shk',{{x:0,y:0}},{n3(tt + 0.42)});")
+            self.sfx.append((tt, "impact", -6))
+        for t in f.get("flash", []):
+            tt = self.t(t)
+            self.js.append(f"tl.fromTo('#flash',{{opacity:.85}},{{immediateRender:false,opacity:0,duration:.35,ease:'power2.out'}},{n3(tt)});")
+            self.sfx.append((tt, "flash", -10))
+
+    # ---------- layouts
+    def L_kinetic(self):
+        v = self.v
+        align = v.get("align", "center")
+        self.background()
+        icon = v.get("icon")
+        top = 0.1
+        if v.get("label"):
+            self.pill_label(v["label"], top + 0.05, *( (None, None) if align == "center" else (150, 300)), center=align == "center")
+        body, toks = self.rich(v["text"])
+        big = v.get("size", 175 if len(v["text"]) < 26 else 145 if len(v["text"]) < 44 else 112)
+        cls = "kin lc" if align == "center" else "kin ll"
+        ic = ""
+        if icon:
+            iid = self.id("ic")
+            if icon in ICONS:
+                ic = self.icon_html(icon, 190, iid)
+                self.icon_anim(iid, 0.25, icon)
+                self.sfx.append((0.3, "pop", -10))
+            else:
+                self.lottie(icon, W / 2 - 130, 120, 260, 0.2)
+        self.html.append(f'<div id="kin" class="{cls}" style="font-size:{big}px">{ic}{body}'
+                         + (f'<div id="sub" class="sub">{esc(v["sub"])}</div>' if v.get("sub") else "") + "</div>")
+        end = self.reveal(toks, 0.22)
+        if v.get("sub"):
+            self.js.append(f"tl.fromTo('#sub',{{opacity:0,y:30}},{{opacity:1,y:0,duration:.45,ease:'power3.out'}},{n3(min(end, self.D * 0.5))});")
+        self.emph(toks, v.get("emph"))
+        self.js.append(f"tl.fromTo('#kin',{{scale:1}},{{scale:1.045,duration:{n3(self.T)},ease:'none'}},0);")
+
+    def L_question(self):
+        v = self.v
+        self.background()
+        self.html.append(f'<div id="bigq" class="bigq">?</div>')
+        self.js.append(f"tl.fromTo('#bigq',{{rotation:-20,scale:.6,opacity:0}},{{rotation:8,scale:1,opacity:.12,duration:{n3(self.T)},ease:'power1.out'}},0);")
+        body, toks = self.rich(v["text"])
+        self.html.append(f'<div class="kin lc" id="kin" style="font-size:{v.get("size", 112)}px"><div id="qn" class="qn">QUESTION {esc(v.get("n", ""))}</div>{body}</div>')
+        self.js.append("tl.fromTo('#qn',{opacity:0,letterSpacing:'40px'},{opacity:1,letterSpacing:'12px',duration:.6,ease:'power3.out'},0.1);")
+        self.reveal(toks, 0.3, step=0.07)
+        self.emph(toks, v.get("emph"))
+        self.sfx.append((0.1, "swish", -10))
+
+    def L_stat(self):
+        v = self.v
+        self.background()
+        val = float(v["value"])
+        fmt = v.get("format", "K" if val >= 10000 else "")
+        self.html.append(f'''<div id="stat" class="stat">
+<svg id="ring" class="ring" viewBox="0 0 600 600"><circle cx="300" cy="300" r="270" stroke="#ffffff22" stroke-width="14" fill="none"/>
+<circle id="ringp" cx="300" cy="300" r="270" stroke="{self.acc}" stroke-width="18" fill="none" stroke-linecap="round" transform="rotate(-90 300 300)"/></svg>
+<div class="num"><span class="pre">{esc(v.get("prefix", ""))}</span><span id="cnt">0</span><span class="suf">{esc(v.get("suffix", ""))}</span></div>
+<div id="unit" class="unit">{esc(v.get("unit", ""))}</div></div>''' + (f'<div id="sub" class="sub statsub">{esc(v["sub"])}</div>' if v.get("sub") else ""))
+        self.pill_label(v.get("label"), 0.1, None, None)
+        fm = ("(Math.round(p.v/100)/10)+'K'" if fmt == "K" else "Math.round(p.v).toLocaleString('en-US')")
+        dur = min(1.6, self.D * 0.5)
+        self.js.append(f"(()=>{{const p={{v:0}};tl.to(p,{{v:{val},duration:{n3(dur)},ease:'power3.out',onUpdate:()=>{{document.getElementById('cnt').textContent={fm};}}}},0.25);}})();")
+        self.js.append(f"tl.fromTo('#ringp',{{strokeDasharray:1700,strokeDashoffset:1700}},{{strokeDashoffset:{1700 * (1 - v.get('ring', 0.82)):.0f},duration:{n3(dur)},ease:'power3.out'}},0.25);")
+        self.js.append("tl.fromTo('#stat',{scale:.6,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out(1.8)'},0.05);")
+        self.js.append(f"tl.fromTo('#unit',{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},{n3(0.25 + dur * 0.6)});")
+        if v.get("sub"):
+            self.js.append(f"tl.fromTo('#sub',{{opacity:0,y:30}},{{opacity:1,y:0,duration:.45}},{n3(0.4 + dur)});")
+        self.js.append(f"tl.to('#stat',{{scale:1.06,duration:{n3(self.T - 0.6)},ease:'none'}},0.6);")
+        self.sfx += [(0.25, "counter", -12), (0.25 + dur, "ding", -12)]
+
+    def L_list(self):
+        v = self.v
+        self.background()
+        items = v["items"]
+        cols = v.get("cols", 1)
+        top = 250 if v.get("title") else 150
+        if v.get("title"):
+            body, toks = self.rich(v["title"])
+            self.html.append(f'<div id="ltitle" class="ltitle">{body}</div>')
+            self.reveal(toks, 0.1, 0.04)
+        self.pill_label(v.get("label"), 0.05, 150, 90 if not v.get("title") else 60, center=False)
+        n = len(items)
+        rows = (n + cols - 1) // cols
+        gap = 30
+        ih = min(190, (H - top - 110 - gap * (rows - 1)) / rows)
+        iw = (W - 300 - (cols - 1) * 40) / cols
+        top = top + max(0, (H - top - 80 - rows * ih - gap * (rows - 1)) / 2)
+        default_t = 0.5
+        for k, it in enumerate(items):
+            r, c = k % rows, k // rows
+            x, y = 150 + c * (iw + 40), top + r * (ih + gap)
+            t0 = self.t(it.get("t"), default_t + k * 0.35) if it.get("t") is not None else default_t + k * 0.35
+            i = self.id("li")
+            icn = it.get("icon", v.get("icon", "num"))
+            if icn == "num":
+                ic = f'<div class="numb" id="{i}n">{it.get("n", k + 1)}</div>'
+            else:
+                ic = self.icon_html(icn, int(ih * 0.62), i + "i")
+            body, toks = self.rich(it["text"], "itok")
+            self.html.append(f'<div id="{i}" class="item" style="left:{x:.0f}px;top:{y:.0f}px;width:{iw:.0f}px;height:{ih:.0f}px;font-size:{int(min(ih * 0.36, 62))}px">{ic}<div class="itx">{body}</div></div>')
+            self.js.append(f"tl.fromTo('#{i}',{{x:-120,opacity:0}},{{x:0,opacity:1,duration:.45,ease:'power3.out'}},{n3(t0)});")
+            if icn == "num":
+                self.js.append(f"tl.fromTo('#{i}n',{{scale:0,rotation:-90}},{{scale:1,rotation:0,duration:.4,ease:'back.out(2.5)'}},{n3(t0 + 0.08)});")
+            else:
+                self.icon_anim(i + "i", t0 + 0.1, icn)
+            for ti, w, acc in toks:
+                if acc:
+                    self.js.append(f"tl.fromTo('#{ti}b',{{scaleX:0}},{{scaleX:1,duration:.3,ease:'power2.inOut'}},{n3(t0 + 0.35)});")
+            self.js.append(f"tl.fromTo('#{i}',{{boxShadow:'0 0 0px {self.acc}00'}},{{boxShadow:'0 0 40px {self.acc}aa',duration:.25,yoyo:true,repeat:1}},{n3(t0 + 0.3)});")
+            self.sfx.append((t0, "pop" if icn != "x" else "buzz", -12 if icn != "x" else -16))
+
+    def L_compare(self):
+        v = self.v
+        self.background()
+        self.html.append('<div id="vs" class="vs">VS</div>')
+        self.js.append("tl.fromTo('#vs',{scale:0,rotation:-30},{scale:1,rotation:0,duration:.45,ease:'back.out(2.5)'},0.45);")
+        for side, sx, dx in (("left", 120, -1), ("right", W / 2 + 60, 1)):
+            s = v[side]
+            col = TONES.get(s.get("tone", "red"), s.get("tone"))
+            i = self.id("cp")
+            icn = s.get("icon", "x" if side == "right" else "check")
+            ic = self.icon_html(icn, 110, i + "i")
+            self.html.append(f'<div id="{i}" class="cpanel" style="left:{sx:.0f}px;border-color:{col};box-shadow:0 30px 80px {col}33">'
+                             f'<div class="cphead" style="background:{col}">{ic}<span>{esc(s["title"])}</span></div><div class="cpbody" id="{i}b"></div></div>')
+            self.js.append(f"tl.fromTo('#{i}',{{x:{dx * 500},opacity:0,rotationY:{dx * 25}}},{{x:0,opacity:1,rotationY:0,duration:.6,ease:'power3.out'}},{n3(0.1 if side == 'left' else 0.3)});")
+            self.icon_anim(i + "i", 0.5 if side == "left" else 0.7, icn)
+            rows = []
+            for k, it in enumerate(s.get("items", [])):
+                ri = self.id("cr")
+                t0 = self.t(it.get("t"), 0.9 + k * 0.4) if it.get("t") is not None else 0.9 + k * 0.4 + (0.3 if side == "right" else 0)
+                rows.append(f'<div id="{ri}" class="crow"><span class="cdot" style="background:{col}"></span>{esc(it["text"])}</div>')
+                self.js.append(f"tl.fromTo('#{ri}',{{y:30,opacity:0}},{{y:0,opacity:1,duration:.35,ease:'power3.out'}},{n3(t0)});")
+                self.sfx.append((t0, "tick", -10))
+            self.html[-1] = self.html[-1].replace(f'id="{i}b"></div>', f'id="{i}b">' + "".join(rows) + "</div>")
+            if s.get("t"):
+                tt = self.t(s["t"])
+                self.js.append(f"tl.to('#{i}',{{scale:1.05,duration:.18,yoyo:true,repeat:1}},{n3(tt)});")
+
+    def L_media(self):
+        v = self.v
+        src = v["src"]
+        move = v.get("move", "push")
+        el = self.media_el(src, 0, self.T, float(v.get("in", 0)), "fill", "")
+        self.html.append(f'<div id="mwrap" class="abs full mwrap">{el}</div><div class="abs full shade"></div>')
+        mv = {"push": ("{scale:1.02}", "{scale:1.16}"), "pull": ("{scale:1.18}", "{scale:1.03}"),
+              "pan-left": ("{scale:1.15,xPercent:3}", "{scale:1.15,xPercent:-3}"), "pan-right": ("{scale:1.15,xPercent:-3}", "{scale:1.15,xPercent:3}")}[move]
+        self.js.append(f"tl.fromTo('#mwrap',{mv[0]},{{...{mv[1]},duration:{n3(self.T)},ease:'sine.inOut'}},0);")
+        if v.get("scan"):
+            self.html.append('<div id="scan" class="scan"></div><div id="scangrid" class="abs full scangrid"></div>')
+            self.js.append(f"tl.fromTo('#scan',{{yPercent:-100}},{{yPercent:1100,duration:1.6,repeat:{int(self.T / 1.6)},ease:'sine.inOut',yoyo:true}},0.2);")
+            self.js.append("tl.fromTo('#scangrid',{opacity:0},{opacity:.5,duration:.6},0.2);")
+            self.sfx.append((0.2, "detector_beep", -16))
+        if v.get("title"):
+            body, toks = self.rich(v["title"])
+            self.html.append(f'<div id="lower" class="lower"><div id="lbar" class="lbar"></div>{body}</div>')
+            self.js.append("tl.fromTo('#lbar',{scaleY:0},{scaleY:1,duration:.35,ease:'power3.out'},0.15);")
+            self.reveal(toks, 0.25, 0.05)
+        if v.get("label"):
+            self.pill_label(v["label"], 0.1, 120, 90, center=False)
+        st = v.get("stamp")
+        if st:
+            t0 = self.t(st.get("t", 0.6))
+            self.html.append(f'<div id="stamp" class="stamp"><div class="stin"><span>{esc(st.get("text", "DEMONETIZED"))}</span></div></div>')
+            self.js.append(f"tl.fromTo('#stamp',{{scale:3.2,rotation:-24,opacity:0}},{{scale:1,rotation:-9,opacity:1,duration:.32,ease:'power4.in'}},{n3(t0)});")
+            self.js.append(f"tl.fromTo('#shk',{{x:-22,y:14}},{{immediateRender:false,x:22,y:-14,duration:.04,repeat:9,yoyo:true,ease:'none'}},{n3(t0 + 0.32)});tl.set('#shk',{{x:0,y:0}},{n3(t0 + 0.72)});")
+            self.js.append(f"tl.fromTo('#mwrap',{{filter:'saturate(1) brightness(1)'}},{{immediateRender:false,filter:'saturate(0.15) brightness(0.55)',duration:.5}},{n3(t0 + 0.3)});")
+            self.js.append(f"tl.fromTo('#flash',{{opacity:.6}},{{immediateRender:false,opacity:0,duration:.3}},{n3(t0 + 0.32)});")
+            self.sfx += [(t0 + 0.25, "impact", -4), (t0 + 0.3, "glitch", -14)]
+
+    def L_wall(self):
+        v = self.v
+        self.background("dark")
+        cols, rows = v.get("cols", 6), v.get("rows", 4)
+        gap = 18
+        top = 190 if v.get("title") else 70
+        cw = (W - 140 - gap * (cols - 1)) / cols
+        ch = cw * 9 / 16
+        if ch * rows + gap * (rows - 1) > H - top - 60:
+            ch = (H - top - 60 - gap * (rows - 1)) / rows
+            cw = ch * 16 / 9
+        x0 = (W - (cw * cols + gap * (cols - 1))) / 2
+        y0 = top + (H - top - 40 - (ch * rows + gap * (rows - 1))) / 2
+        tile = self.asset(v["src"])
+        tc = self.t(v.get("t_clone", 0.9))
+        mid = (rows // 2) * cols + cols // 2 - (1 if cols % 2 == 0 else 0)
+        odd = v.get("odd")
+        odd_idx = odd.get("index", mid) if odd else -1
+        self.html.append('<div id="wall" class="abs full">')
+        cx, cy = W / 2 - cw / 2, y0 + (ch * rows + gap * (rows - 1)) / 2 - ch / 2
+        import random
+        rnd = random.Random(7)
+        order = list(range(cols * rows))
+        rnd.shuffle(order)
+        for k in range(cols * rows):
+            r, c = divmod(k, cols)
+            x, y = x0 + c * (cw + gap), y0 + r * (ch + gap)
+            src = tile
+            if k == odd_idx:
+                src = self.asset(odd["src"]) if not odd["src"].endswith(".mp4") else None
+            i = f"tl{k}"
+            inner = f'<img src="{src}">' if src else self.video_el(odd["src"], 0, self.T, float(odd.get("in", 0)), "fill")
+            self.html.append(f'<div id="{i}" class="tile" style="left:{x:.0f}px;top:{y:.0f}px;width:{cw:.0f}px;height:{ch:.0f}px">{inner}<span class="copy">COPY</span></div>')
+            if k == mid:
+                self.js.append(f"tl.fromTo('#{i}',{{x:{cx - x:.0f},y:{cy - y:.0f},scale:2.4,opacity:0}},{{opacity:1,duration:.3}},0.05);")
+                self.js.append(f"tl.to('#{i}',{{x:0,y:0,scale:1,duration:.55,ease:'power3.inOut'}},{n3(tc)});")
+            else:
+                d = tc + 0.15 + order.index(k) * min(0.035, 1.2 / (cols * rows))
+                self.js.append(f"tl.fromTo('#{i}',{{x:{cx - x:.0f},y:{cy - y:.0f},scale:.4,opacity:0}},{{x:0,y:0,scale:1,opacity:1,duration:.5,ease:'power3.out'}},{n3(d)});")
+            self.js.append(f"tl.set('#{i} .copy',{{opacity:{0 if k == mid else 1}}},0);")
+        self.html.append("</div>")
+        self.sfx += [(tc, "whoosh", -10), (tc + 0.2, "shimmer", -14)]
+        self.js.append(f"tl.fromTo('#wall',{{scale:1}},{{scale:{v.get('zoom', 1.08)},duration:{n3(self.T)},ease:'none'}},0);")
+        if odd:
+            to = self.t(odd.get("t", self.D * 0.6))
+            oi = f"tl{odd_idx}"
+            self.js.append(f"tl.to('#wall .tile:not(#{oi})',{{filter:'grayscale(1) brightness(.35)',duration:.5}},{n3(to)});")
+            self.js.append(f"tl.to('#{oi}',{{scale:2.1,zIndex:5,boxShadow:'0 0 0 8px {self.acc}, 0 30px 90px #000',duration:.6,ease:'back.out(1.6)'}},{n3(to)});")
+            self.js.append(f"tl.set('#{oi} .copy',{{opacity:0}},{n3(to)});")
+            self.sfx.append((to, "powerup", -12))
+        if v.get("title"):
+            body, toks = self.rich(v["title"])
+            self.html.append(f'<div id="ltitle" class="ltitle wt">{body}</div>')
+            self.reveal(toks, 0.1, 0.05)
+
+    def L_fan(self):
+        v = self.v
+        self.background()
+        items = v["items"]
+        n = len(items)
+        asp = v.get("aspect", 16 / 9 if n <= 3 else 9 / 16)
+        if isinstance(asp, str):
+            a, b = asp.split(":")
+            asp = float(a) / float(b)
+        top = 210 if v.get("title") else 80
+        ov = 0.86 if n > 1 else 1.0
+        cw = min((W - 160) / (1 + (n - 1) * ov), (H - top - 130) * asp)
+        ch = cw / asp
+        self.html.append(f'<div id="fan" class="abs full fan">')
+        cyc = top + (H - top - 60) / 2
+        for k, it in enumerate(items):
+            off = k - (n - 1) / 2
+            x = W / 2 + off * cw * ov - cw / 2
+            y = cyc - ch / 2 + abs(off) * 26
+            rot = off * 5
+            i = self.id("fc")
+            inner = self.media_el(it["src"], 0, self.T, float(it.get("in", 0)), "fill")
+            lab = f'<span class="flabel">{esc(it["label"])}</span>' if it.get("label") else ""
+            self.html.append(f'<div id="{i}" class="fcard" style="left:{x:.0f}px;top:{y:.0f}px;width:{cw:.0f}px;height:{ch:.0f}px">{inner}{lab}</div>')
+            t0 = self.t(it.get("t"), 0.25 + k * float(v.get("stagger", 0.22))) if it.get("t") is not None else 0.25 + k * float(v.get("stagger", 0.22))
+            self.js.append(f"tl.fromTo('#{i}',{{y:700,rotation:{rot * 3:.1f},rotationY:{-off * 40:.0f},opacity:0}},{{y:0,rotation:{rot:.1f},rotationY:{-off * 8:.0f},opacity:1,duration:.7,ease:'power3.out'}},{n3(t0)});")
+            self.js.append(f"tl.to('#{i}',{{y:{-14 if k % 2 else 14},duration:{n3(max(0.5, self.T - t0 - 0.7))},ease:'sine.inOut'}},{n3(t0 + 0.7)});")
+            self.sfx.append((t0, "swish", -13))
+        self.html.append("</div>")
+        self.js.append(f"tl.fromTo('#fan',{{scale:.96}},{{scale:1.04,duration:{n3(self.T)},ease:'none'}},0);")
+        if v.get("title"):
+            body, toks = self.rich(v["title"])
+            self.html.append(f'<div id="ltitle" class="ltitle">{body}</div>')
+            self.reveal(toks, 0.1, 0.05)
+
+    def L_doc(self):
+        v = self.v
+        self.background()
+        self.html.append('<div id="doc" class="doc"><div class="dhead"><span class="dlogo"></span><span>' + esc(v.get("title", "POLICY")) +
+                         '</span><span class="dnote">' + esc(v.get("note", "")) + '</span></div><div class="dname">'
+                         + (f'<span id="dfrom" class="dfrom">{esc(v["from"])}<i id="dstrike"></i></span>' if v.get("from") else "")
+                         + (f'<span id="dto" class="dto">{esc(v["to"])}</span>' if v.get("to") else "") + '</div><div class="dlines">')
+        self.js.append("tl.fromTo('#doc',{y:900,rotation:6},{y:0,rotation:-1.5,duration:.7,ease:'power3.out'},0.05);")
+        self.js.append(f"tl.to('#doc',{{rotation:0.5,y:-10,duration:{n3(self.T - 0.8)},ease:'sine.inOut'}},0.75);")
+        self.sfx.append((0.05, "slide_up", -10))
+        if v.get("from"):
+            self.js.append("tl.fromTo('#dfrom',{opacity:0},{opacity:1,duration:.3},0.5);")
+        if v.get("to"):
+            tt = self.t(v.get("t_to"), 1.2)
+            self.js.append(f"tl.fromTo('#dstrike',{{scaleX:0}},{{scaleX:1,duration:.3,ease:'power2.inOut'}},{n3(max(0.7, tt - 0.4))});")
+            self.js.append(f"tl.to('#dfrom',{{opacity:.45,fontSize:'0.55em',duration:.3}},{n3(max(0.9, tt - 0.1))});")
+            self.js.append(f"tl.fromTo('#dto',{{scale:0,opacity:0,rotation:-6}},{{scale:1,opacity:1,rotation:-2,duration:.42,ease:'back.out(2.4)'}},{n3(tt)});")
+            self.sfx += [(max(0.7, tt - 0.4), "swish", -10), (tt, "stinger", -12)]
+        for k, ln in enumerate(v.get("lines", [])):
+            i = self.id("dl")
+            t0 = self.t(ln.get("t"), 0.8 + k * 0.4) if ln.get("t") is not None else 0.8 + k * 0.4
+            self.html.append(f'<div id="{i}" class="dline"><span id="{i}h" class="dhl"></span><span class="dtx">{esc(ln["text"])}</span></div>')
+            self.js.append(f"tl.fromTo('#{i}',{{opacity:0,x:-40}},{{opacity:1,x:0,duration:.35}},{n3(max(0.6, t0 - 0.25))});")
+            if ln.get("hl", True):
+                self.js.append(f"tl.fromTo('#{i}h',{{scaleX:0}},{{scaleX:1,duration:.45,ease:'power2.inOut'}},{n3(t0)});")
+                self.sfx.append((t0, "swish", -15))
+        self.html.append("</div></div>")
+
+    def L_cta(self):
+        v = self.v
+        self.background()
+        for k, it in enumerate(v.get("items", [])):
+            i = self.id("ct")
+            x = [120, W - 120 - 520][k % 2]
+            y = [130, 560][k // 2 % 2] if len(v["items"]) > 2 else 300
+            self.html.append(f'<div id="{i}" class="ctcard" style="left:{x}px;top:{y}px">{self.media_el(it["src"], 0, self.T, float(it.get("in", 0)), "fill")}</div>')
+            self.js.append(f"tl.fromTo('#{i}',{{opacity:0,y:80,rotation:{-8 if k % 2 == 0 else 8}}},{{opacity:.55,y:0,rotation:{-5 if k % 2 == 0 else 5},duration:.7,ease:'power3.out'}},{n3(0.1 + k * 0.15)});")
+        body, toks = self.rich(v["text"])
+        self.html.append(f'<div id="kin" class="kin lc ctak" style="font-size:{v.get("size", 120)}px">{body}</div>')
+        self.reveal(toks, 0.2, 0.06)
+        tc = self.t(v.get("t_click"), min(2.0, self.D * 0.4))
+        self.html.append(f'''<div id="subbtn" class="subbtn"><span id="subtx">SUBSCRIBE</span></div>
+<div id="bell" class="bell"><svg viewBox="0 0 100 100"><path d="M50 12c-15 0-26 12-26 28v18l-8 12h68l-8-12V40c0-16-11-28-26-28zM40 76a10 10 0 0 0 20 0" fill="#fff"/></svg></div>
+<svg id="cursor" class="cursor" viewBox="0 0 40 40"><path d="M5 3L33 20L20 23L14 36Z" fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/></svg>''')
+        self.js.append(f"tl.fromTo('#subbtn',{{scale:0}},{{scale:1,duration:.45,ease:'back.out(2.2)'}},{n3(0.6)});")
+        self.js.append(f"tl.fromTo('#bell',{{scale:0}},{{scale:1,duration:.4,ease:'back.out(2.2)'}},{n3(0.75)});")
+        self.js.append(f"tl.fromTo('#cursor',{{x:500,y:300,opacity:0}},{{x:0,y:0,opacity:1,duration:.7,ease:'power3.inOut'}},{n3(tc - 0.7)});")
+        self.js.append(f"tl.to('#cursor',{{scale:.8,duration:.08,yoyo:true,repeat:1}},{n3(tc)});")
+        self.js.append(f"tl.to('#subbtn',{{scale:.92,duration:.08,yoyo:true,repeat:1}},{n3(tc)});")
+        self.js.append(f"tl.to('#subbtn',{{backgroundColor:'#3f3f46',duration:.15}},{n3(tc + 0.1)});")
+        self.js.append(f"tl.set('#subtx',{{textContent:'SUBSCRIBED ✓'}},{n3(tc + 0.1)});")
+        self.js.append(f"tl.fromTo('#bell',{{rotation:-22}},{{immediateRender:false,rotation:22,duration:.09,repeat:7,yoyo:true,ease:'sine.inOut'}},{n3(tc + 0.35)});tl.set('#bell',{{rotation:0}},{n3(tc + 1.0)});")
+        self.sfx += [(tc, "blip", -8), (tc + 0.35, "notification", -12)]
+        if v.get("sub"):
+            self.html.append(f'<div id="sub" class="sub ctasub">{esc(v["sub"])}</div>')
+            self.js.append(f"tl.fromTo('#sub',{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},{n3(0.9)});")
+
+    # ---------- build
+    def build(self):
+        self.pre_js = []
+        self.need_lottie = False
+        getattr(self, "L_" + self.v.get("layout", "kinetic"))()
+        self.callouts()
+        self.fx()
+        self.js.append(f"tl.fromTo('#cam',{{scale:1}},{{scale:1.025,duration:{n3(self.T)},ease:'none'}},0);")
+        return self.page()
+
+    def page(self):
+        acc = self.acc
+        fonts = "".join(f"@font-face{{font-family:'{n}';src:url(assets/{f})}}" for n, f in
+                        (("Anton", "Anton-Regular.ttf"), ("PopX", "Poppins-ExtraBold.ttf"), ("PopS", "Poppins-SemiBold.ttf")))
+        css = CSS.replace("$ACC", acc).replace("$W", str(W)).replace("$H", str(H))
+        libs = '<script src="assets/gsap.min.js"></script>' + ('<script src="assets/lottie.min.js"></script>' if self.need_lottie else "")
+        return f"""<!doctype html><html><head><meta charset="utf-8"><style>{fonts}{css}</style></head><body>
+<div id="root" data-composition-id="root" data-width="{W}" data-height="{H}" data-start="0" data-duration="{n3(self.T)}">
+<div id="shk" class="abs full"><div id="cam" class="abs full">
+{chr(10).join(self.html)}
+</div></div><div id="flash" class="abs full flash"></div>
+{libs}
+<script>
+{chr(10).join(self.pre_js)}
+const tl=gsap.timeline({{paused:true}});
+{chr(10).join(self.js)}
+tl.set({{}},{{}},{n3(self.T)});
+window.__timelines={{root:tl}};
+</script></div></body></html>"""
+
+
+CSS = r"""
+html,body{margin:0;background:#000}
+#root{position:relative;width:$Wpx;height:$Hpx;overflow:hidden;background:#000;font-family:PopX,sans-serif;color:#fff}
+.abs{position:absolute}.full{left:0;top:0;width:100%;height:100%}
+#cam{transform-origin:50% 50%}
+.flash{background:#fff;opacity:0;pointer-events:none}
+.blob{position:absolute;width:1300px;height:1300px;border-radius:50%}
+.grid{position:absolute;left:-20%;right:-20%;bottom:-10%;height:70%;transform:perspective(700px) rotateX(62deg);transform-origin:50% 100%;
+ background-image:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px);
+ background-size:90px 90px;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%)}
+.dust{position:absolute;border-radius:50%;background:#fff}
+.label{position:absolute;display:inline-flex;align-items:center;gap:14px;padding:12px 30px 12px 22px;border-radius:999px;background:$ACC;color:#000;
+ font:28px/1 PopX;letter-spacing:3px;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.label.lc{left:50%;top:170px;margin-left:0;transform-origin:50% 50%;translate:-50% 0}
+.ldot{width:14px;height:14px;border-radius:50%;background:#000}
+.kin{position:absolute;font-family:Anton;line-height:1.08;text-transform:uppercase;letter-spacing:1px;text-shadow:0 10px 40px rgba(0,0,0,.55)}
+.kin.lc{left:120px;right:120px;top:50%;translate:0 -50%;text-align:center}
+.kin.ll{left:150px;right:200px;top:50%;translate:0 -42%;text-align:left}
+.kin .icon{margin:0 auto 26px}
+.kin.ll .icon{margin:0 0 26px}
+.ln{white-space:nowrap}
+.tok,.itok,.ctok{display:inline-block;position:relative;margin:0 .05em}
+.acc{color:#000;padding:0 .12em}
+.acc .bar{position:absolute;left:0;right:0;top:.06em;bottom:.02em;background:$ACC;border-radius:.08em;transform-origin:0 50%;z-index:0;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.acc .tx{position:relative;z-index:1}
+.sub{font:44px/1.3 PopS;text-transform:none;color:#e5e7eb;margin-top:34px;letter-spacing:0;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.icon{display:block}.icon svg{width:100%;height:100%;overflow:visible}
+.bigq{position:absolute;right:-60px;top:-160px;font:1300px/1 Anton;color:#fff;opacity:0}
+.qn{font:40px/1 PopX;letter-spacing:12px;color:$ACC;margin-bottom:34px}
+.stat{position:absolute;left:50%;top:47%;width:760px;height:760px;margin:-380px 0 0 -380px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring{position:absolute;inset:0}
+.num{font:190px/1 Anton;color:#fff;text-shadow:0 10px 50px rgba(0,0,0,.6)}.num .suf,.num .pre{color:$ACC}
+.unit{font:46px/1 PopX;letter-spacing:10px;margin-top:6px;color:#fff}
+.statsub{position:absolute;left:0;right:0;bottom:60px;text-align:center;margin:0}
+.ltitle{position:absolute;left:150px;right:150px;top:70px;font:84px/1.1 Anton;text-transform:uppercase;text-shadow:0 8px 30px rgba(0,0,0,.5)}
+.ltitle.wt{text-align:center;top:46px;font-size:78px}
+.item{position:absolute;display:flex;align-items:center;gap:34px;padding:0 40px;box-sizing:border-box;border-radius:28px;
+ background:linear-gradient(100deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:2px solid rgba(255,255,255,.14);font-family:PopX;backdrop-filter:blur(6px)}
+.numb{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:$ACC;color:#000;display:flex;align-items:center;justify-content:center;font:1.1em/1 Anton}
+.item .icon{flex:none}
+.itx{line-height:1.15}
+.vs{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;background:#fff;color:#000;font:64px/150px Anton;text-align:center;z-index:3;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.cpanel{position:absolute;top:130px;width:780px;height:820px;border-radius:36px;border:4px solid;background:rgba(10,10,20,.72);overflow:hidden}
+.cphead{display:flex;align-items:center;gap:24px;padding:26px 34px;font:64px/1 Anton;color:#fff;text-transform:uppercase}
+.cphead .icon{flex:none;background:#fff;border-radius:50%}
+.cpbody{padding:36px 44px}
+.crow{display:flex;align-items:center;gap:22px;font:42px/1.2 PopX;margin:0 0 34px}
+.cdot{flex:none;width:20px;height:20px;border-radius:50%}
+.mwrap img,.mwrap video,.fill{width:100%;height:100%;object-fit:cover;display:block}
+.shade{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.7) 100%)}
+.lower{position:absolute;left:110px;bottom:200px;padding-left:34px;font:92px/1.05 Anton;text-transform:uppercase;text-shadow:0 8px 30px rgba(0,0,0,.7);max-width:1500px}
+.lbar{position:absolute;left:0;top:4px;bottom:4px;width:12px;background:$ACC;border-radius:6px;transform-origin:50% 0}
+.scan{position:absolute;left:0;right:0;top:0;height:9%;background:linear-gradient(180deg,rgba(255,40,40,0),rgba(255,40,40,.55) 50%,rgba(255,40,40,0));mix-blend-mode:screen}
+.scangrid{background-image:linear-gradient(rgba(255,60,60,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,60,60,.18) 1px,transparent 1px);background-size:60px 60px}
+.stamp{position:absolute;left:50%;top:46%;translate:-50% -50%;z-index:6}
+.stin{border:16px solid #ff2a2a;border-radius:24px;padding:10px 50px 18px;background:rgba(255,42,42,.12);box-shadow:0 0 0 6px rgba(255,42,42,.35) inset,0 0 80px rgba(255,0,0,.45)}
+.stin span{font:200px/1 Anton;color:#ff2a2a;letter-spacing:6px;text-shadow:5px 0 0 rgba(0,255,255,.35),-5px 0 0 rgba(255,0,80,.5)}
+.tile{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.6);border:3px solid rgba(255,255,255,.85);background:#111}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.copy{position:absolute;right:10px;top:10px;font:18px/1 PopX;letter-spacing:2px;padding:6px 12px;border-radius:8px;background:#ef4444;color:#fff}
+.fan{perspective:1800px}
+.fcard{position:absolute;border-radius:28px;overflow:hidden;border:6px solid #fff;box-shadow:0 40px 90px rgba(0,0,0,.65);background:#111;transform-style:preserve-3d}
+.flabel{position:absolute;left:18px;top:18px;padding:10px 20px;border-radius:999px;background:#fff;color:#000;font:28px/1 PopX}
+.doc{position:absolute;left:50%;top:50%;width:1380px;margin-left:-690px;translate:0 -50%;padding-bottom:40px;border-radius:26px;background:#fbfbf7;color:#111;box-shadow:0 50px 120px rgba(0,0,0,.6);overflow:hidden}
+.dhead{display:flex;align-items:center;gap:20px;padding:30px 50px;background:#111;color:#fff;font:40px/1 PopX;letter-spacing:3px}
+.dlogo{width:60px;height:42px;border-radius:12px;background:#ff0033;position:relative}
+.dlogo:after{content:"";position:absolute;left:24px;top:11px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.dnote{margin-left:auto;font:24px/1 PopS;letter-spacing:1px;color:#aaa;text-transform:none}
+.dname{padding:56px 64px 24px;font:138px/1.05 Anton;text-transform:uppercase;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.dfrom{position:relative;color:#111}
+#dstrike{position:absolute;left:-2%;right:-2%;top:52%;height:12px;background:#e11d48;transform-origin:0 50%;border-radius:6px}
+.dto{color:#e11d48;display:inline-block}
+.dlines{padding:10px 64px;overflow:hidden}
+.dline{position:relative;font:52px/1.25 PopX;margin:0 0 26px;display:inline-block;clear:both;float:left}
+.dhl{position:absolute;left:-10px;right:-10px;top:12%;bottom:4%;background:#fde047;transform-origin:0 50%;border-radius:6px;z-index:0}
+.dtx{position:relative;z-index:1}
+.co{position:absolute;translate:var(--ax) var(--ay);z-index:8;white-space:nowrap}
+.co-pill{padding:16px 34px 18px;border-radius:999px;background:#fff;color:#111;font:44px/1 PopX;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.co-tag{padding:14px 26px;border-radius:14px;background:#111;color:#fff;font:38px/1 PopX;border:3px solid $ACC;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.co-big{font:120px/1 Anton;text-transform:uppercase;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 12px 40px rgba(0,0,0,.6)}
+.co-big .acc{color:#000;-webkit-text-stroke:0}
+.ctcard{position:absolute;width:520px;height:292px;border-radius:22px;overflow:hidden;border:5px solid #fff;filter:blur(1.5px)}
+.ctak{top:38%}
+.subbtn{position:absolute;left:50%;top:68%;translate:-50% -50%;padding:26px 70px;border-radius:16px;background:#ff0033;color:#fff;font:56px/1 PopX;letter-spacing:2px;box-shadow:0 20px 60px rgba(255,0,51,.45)}
+.bell{position:absolute;left:calc(50% + 330px);top:68%;width:110px;height:110px;margin-top:-55px;transform-origin:50% 10%}
+.cursor{position:absolute;left:calc(50% + 120px);top:calc(68% + 10px);width:80px;height:80px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.ctasub{position:absolute;left:0;right:0;top:82%;text-align:center}
+"""
+
+
+# ---------------------------------------------------------------- media prep + render
+def dense_keyframes(src, bdir):
+    """HyperFrames seeks video per frame: give it an all-30fps, keyframe-every-second copy."""
+    key = hashlib.md5((src + str(os.path.getmtime(src))).encode()).hexdigest()[:10]
+    out = os.path.join(bdir, "hfmedia", f"{os.path.splitext(os.path.basename(src))[0]}_{key}.mp4")
+    if not os.path.exists(out):
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+                        "-r", str(FPS), "-g", str(FPS), "-keyint_min", str(FPS), "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], check=True)
+    return out
+
+
+def anim_webm(src, P, bdir):
+    path = next((c for c in (os.path.join(P, src), os.path.join(ROOT, src)) if os.path.exists(c)), None)
+    if not path:
+        raise FileNotFoundError(src)
+    if path.endswith(".webm"):
+        return path
+    key = hashlib.md5((path + str(os.path.getmtime(path))).encode()).hexdigest()[:10]
+    out = os.path.join(bdir, "anim", f"{os.path.splitext(os.path.basename(path))[0]}_{key}")
+    if not os.path.exists(out + ".webm"):
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        subprocess.run(["node", os.path.join(ROOT, "tools", "anim_render.mjs"), "--in", path, "--out", out + ".mov"], check=True)
+    return out + ".webm"
+
+
+def render_motion(v, D, tail, words, brand, P, bdir, tval, out):
+    """Build the HyperFrames page for visual v and render it to out (mp4 with a silent stereo track). Returns sfx cues."""
+    sc = Scene(v, D, tail, words, brand, P, bdir, tval)
+    page = sc.build()
+    d = out[:-4] + "_hf"
+    if os.path.exists(d):
+        shutil.rmtree(d)
+    os.makedirs(os.path.join(d, "assets"))
+    nm = os.path.join(ROOT, "node_modules")
+    shutil.copy(os.path.join(nm, "gsap", "dist", "gsap.min.js"), os.path.join(d, "assets"))
+    if sc.need_lottie:
+        shutil.copy(os.path.join(nm, "lottie-web", "build", "player", "lottie.min.js"), os.path.join(d, "assets"))
+    for f in ("Anton-Regular.ttf", "Poppins-ExtraBold.ttf", "Poppins-SemiBold.ttf"):
+        shutil.copy(os.path.join(FONTS, f), os.path.join(d, "assets", f))
+    for k, src in sc.assets.items():
+        os.symlink(src, os.path.join(d, "assets", k))
+    with open(os.path.join(d, "index.html"), "w") as f:
+        f.write(page)
+    raw = out[:-4] + ".raw.mp4"
+    env = dict(os.environ)
+    env.setdefault("CHROME_PATH", "/opt/pw-browsers/chromium")
+    r = subprocess.run([NODE_BIN, "render", d, "-o", raw, "--quiet", "-q", "looks", "--workers", "2"], env=env,
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    if r.returncode != 0 or not os.path.exists(raw):
+        print(r.stdout[-3000:])
+        raise RuntimeError(f"hyperframes render failed for {out}")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
+                    "-map", "0:v", "-map", "1:a", "-t", f"{D + tail:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+                    "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "pcm_s16le", out], check=True)
+    os.remove(raw)
+    return sc.sfx
+
+
+def motion_sfx(v, D, words, brand, P, bdir, tval):
+    """Recompute sfx cues for a cached segment without rendering."""
+    sc = Scene(v, D, 0, words, brand, P, bdir, tval)
+    try:
+        sc.build()
+    except Exception:
+        return []
+    return sc.sfx

@@ -20,4 +20,6 @@ Example: "How I Make Viral 3D Shorts with Claude for FREE (Free Skill File)".
 - Pollinations (gen.pollinations.ai) is a connected image generator: `tools/thumbnail.py` → `gen_image()`.
 - SVG / Lottie animations: `tutorial-studio/tools/anim_render.mjs` (lottie-web in tutorial-studio/node_modules; `npm install` there) renders them
   to ProRes 4444 / VP9 with alpha; compose.py callouts take `"anim": "<file>"`.
+- Motion graphics: `tutorial-studio/tools/motion.py` builds HyperFrames (npm `hyperframes` + `gsap` in tutorial-studio) scenes; about 20 s render per scene.
+  In GSAP, any `fromTo` that starts later than 0 on an element visible earlier needs `immediateRender:false`.
 - Media (mp4/wav) is git-ignored. Commit scripts, edit.json, thumb.json and descriptions only.

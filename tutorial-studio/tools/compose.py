@@ -24,6 +24,9 @@ Visual types (all coordinates are in a 1920x1080 frame):
   image    {"src": "assets/x.png", "kenburns": true, "fit": "blur", "callouts": [...]}
   grid     {"title": "These channels get *millions*", "card_aspect": "9:16|16:9|1:1",
             "items": [{"src": "assets/a.mp4", "label": "Zelva", "views": "903K"}, ...], "callouts": [...]}
+  motion   {"layout": "kinetic|stat|list|compare|media|wall|fan|doc|question|cta", ...}  HyperFrames/GSAP motion graphics
+           (see tools/motion.py). Any visual may set "tr": "smoothleft|zoomin|fadewhite|cut|..." = transition INTO it,
+           and "captions": false to hide word captions while it is on screen.
 Callout/zoom "t" is seconds from the visual's start, or "w:<word>" / "w:<word>#2" = when that word is spoken.
 """
 import argparse
@@ -38,6 +41,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from common import ROOT as ROOT_DIR, FONTS, FPS, H, MUSIC_PY, SFX_DIR, W, ffprobe_duration, ffprobe_size, has_audio, load_json, run, save_json, ts  # noqa: E402
 import gfx  # noqa: E402
+import motion  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 
 VENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS)]
@@ -427,11 +431,35 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             for i, w in enumerate(ch):
                 s = off + w["s"]
                 e = off + (ch[i + 1]["s"] if i + 1 < len(ch) else w["e"] + 0.15)
-                txt = " ".join((f"{{\\c&H{bgr}&}}{x['w'].upper()}{{\\c&HFFFFFF&}}" if j == i else x["w"].upper())
+                txt = " ".join((f"{{\\c&H{bgr}&\\fscx112\\fscy112}}{x['w'].upper()}{{\\c&HFFFFFF&\\fscx100\\fscy100}}" if j == i else x["w"].upper())
                                for j, x in enumerate(ch))
+                if i == 0:
+                    txt = "{\\fscx60\\fscy60\\t(0,110,\\fscx100\\fscy100)}" + txt
                 lines.append(f"Dialogue: 0,{at(s)},{at(e)},Cap,,0,0,0,,{txt}")
     with open(path, "w", encoding="utf-8") as f:
         f.write(head + "\n".join(lines) + "\n")
+
+
+# ---------------------------------------------------------------- transitions
+TR_DUR = {"cut": 0.034, "zoomin": 0.45, "fadewhite": 0.3, "fadeblack": 0.4, "circleopen": 0.45, "radial": 0.45, "dissolve": 0.4}
+TR_SFX = {"cut": None, "fadewhite": ("flash", -12), "zoomin": ("whoosh", -9), "circleopen": ("swish", -11)}
+AUTO_IN = ["smoothleft", "smoothup", "slideleft", "wipeleft", "smoothright", "coverup"]
+
+
+def pick_transition(v, k, first_in_section, si):
+    tr = v.get("tr")
+    if not tr:
+        tr = (["zoomin", "circleopen", "fadewhite"][si % 3]) if first_in_section else AUTO_IN[k % len(AUTO_IN)]
+    return tr, TR_DUR.get(tr, 0.32)
+
+
+def caption_on(v):
+    if "captions" in v:
+        return bool(v["captions"])
+    t = v.get("type", "clip")
+    if t == "motion":
+        return motion.CAPTION_DEFAULT.get(v.get("layout", "kinetic"), True)
+    return t != "card"
 
 
 # ---------------------------------------------------------------- main
@@ -493,41 +521,69 @@ def main():
     total = t
     print(f"timeline: {len(plan)} entries, {total:.1f}s ({ts(total)})")
 
-    sfx, segs = [], []
+    # flatten visuals; transition INTO each visual k>0 overlaps the tail of visual k-1
+    flat = []
     for pi, pe in enumerate(plan):
         for vi, (v, d, vst) in enumerate(pe["visuals"]):
-            t_abs = pe["start"] + vst
-            key_src = []
-            for s in [v.get("src")] + [it.get("src") for it in v.get("items", [])]:
-                if s and os.path.exists(os.path.join(P, s)):
-                    key_src.append(os.path.getmtime(os.path.join(P, s)))
-            key = hashlib.md5(json.dumps([v, round(d, 3), vst, pe["words"] if "callouts" in v or "zooms" in v or "highlights" in v else 0,
-                                          brand, key_src, CAPTIONS_ON, 7], sort_keys=True, default=str).encode()).hexdigest()[:12]
-            out = os.path.join(bdir, f"seg_{pi:03d}_{vi:02d}_{key}.mp4")
-            segs.append(out)
-            local_sfx = []
-            typ = v.get("type", "clip")
-            label = f"[{pe['sid'] or 'entry' + str(pi)}] {typ} {d:.1f}s"
-            if os.path.exists(out) and not a.force:
-                print(f"  cached {label}")
-                # still need its sfx cues: recompute cheaply
-                _collect_sfx(v, d, t_abs, pe["words"], vst, local_sfx)
+            flat.append({"pi": pi, "vi": vi, "v": v, "d": d, "vst": vst, "t": pe["start"] + vst, "pe": pe})
+    for k, f in enumerate(flat):
+        if k == 0:
+            f["tr"], f["trd"] = None, 0.0
+        else:
+            f["tr"], f["trd"] = pick_transition(f["v"], k, f["vi"] == 0, f["pi"])
+    for k, f in enumerate(flat):
+        f["tail"] = flat[k + 1]["trd"] if k + 1 < len(flat) else 0.0
+
+    sfx, segs = [], []
+    for k, f in enumerate(flat):
+        pi, vi, v, d, vst, t_abs, pe, tail = f["pi"], f["vi"], f["v"], f["d"], f["vst"], f["t"], f["pe"], f["tail"]
+        typ = v.get("type", "clip")
+        key_src = []
+        srcs = [v.get("src")] + [it.get("src") for it in v.get("items", [])] + [(v.get("odd") or {}).get("src")]
+        for s_ in srcs:
+            if s_ and os.path.exists(os.path.join(P, s_)):
+                key_src.append(os.path.getmtime(os.path.join(P, s_)))
+        uses_words = typ == "motion" or "callouts" in v or "zooms" in v or "highlights" in v
+        key = hashlib.md5(json.dumps([v, round(d, 3), round(tail, 3), vst, pe["words"] if uses_words else 0,
+                                      brand, key_src, CAPTIONS_ON, 8, os.path.getmtime(motion.__file__) if typ == "motion" else 0],
+                                     sort_keys=True, default=str).encode()).hexdigest()[:12]
+        out = os.path.join(bdir, f"seg_{pi:03d}_{vi:02d}_{key}.mp4")
+        segs.append(out)
+        local_sfx = []
+        label = f"[{pe['sid'] or 'entry' + str(pi)}] {typ}{'/' + v.get('layout', '') if typ == 'motion' else ''} {d:.1f}s"
+        words_rel = [dict(w, s=w["s"] - vst, e=w["e"] - vst) for w in pe["words"]]
+        tv = (lambda spec, _w=pe["words"], _s=vst: tval(spec, _w, _s))
+        if os.path.exists(out) and not a.force:
+            print(f"  cached {label}")
+            if typ == "motion":
+                local_sfx = [(t_abs + st, nm, db) for (st, nm, db) in motion.motion_sfx(v, d, words_rel, brand, P, bdir, tv)]
             else:
-                print(f"  render {label}")
-                if typ == "card":
-                    render_card(v, d, brand, out, bdir, local_sfx, t_abs, pe["words"], vst)
-                elif typ == "grid":
-                    render_grid(v, d, brand, out, bdir, local_sfx, t_abs, pe["words"], vst, P)
-                elif typ == "image":
-                    render_clip(v, d, brand, out, bdir, local_sfx, t_abs, pe["words"], vst, P, is_image=True)
-                else:
-                    render_clip(v, d, brand, out, bdir, local_sfx, t_abs, pe["words"], vst, P)
-            sfx += local_sfx
-            if a.stills:
-                sd = os.path.join(bdir, "stills")
-                os.makedirs(sd, exist_ok=True)
-                run(["ffmpeg", "-y", "-v", "error", "-ss", f"{min(d * 0.6, d - 0.1):.2f}", "-i", out, "-frames:v", "1",
-                     "-vf", "scale=960:-2", os.path.join(sd, f"{pi:03d}_{vi:02d}_{pe['sid']}.png")])
+                _collect_sfx(v, d, t_abs, pe["words"], vst, local_sfx)
+        else:
+            print(f"  render {label}")
+            if typ == "motion":
+                cues = motion.render_motion(v, d, tail, words_rel, brand, P, bdir, tv, out)
+                local_sfx = [(t_abs + st, nm, db) for (st, nm, db) in cues]
+            elif typ == "card":
+                render_card(v, d + tail, brand, out, bdir, local_sfx, t_abs, pe["words"], vst)
+            elif typ == "grid":
+                render_grid(v, d + tail, brand, out, bdir, local_sfx, t_abs, pe["words"], vst, P)
+            elif typ == "image":
+                render_clip(v, d + tail, brand, out, bdir, local_sfx, t_abs, pe["words"], vst, P, is_image=True)
+            else:
+                render_clip(v, d + tail, brand, out, bdir, local_sfx, t_abs, pe["words"], vst, P)
+        if typ in ("card",):
+            local_sfx = [x for x in local_sfx if not (x[1] == "whoosh" and abs(x[0] - t_abs) < 0.01)]
+        if f["tr"] and TR_SFX.get(f["tr"], ("whoosh", -12)):
+            nm, db = TR_SFX.get(f["tr"], ("whoosh", -12))
+            local_sfx.append((max(0, t_abs - 0.12), nm, db))
+        sfx += local_sfx
+        if a.stills:
+            sd = os.path.join(bdir, "stills")
+            os.makedirs(sd, exist_ok=True)
+            run(["ffmpeg", "-y", "-v", "error", "-ss", f"{min(d * 0.6, d - 0.1):.2f}", "-i", out, "-frames:v", "1",
+                 "-vf", "scale=960:-2", os.path.join(sd, f"{pi:03d}_{vi:02d}_{pe['sid']}.png")])
+    save_json(os.path.join(bdir, "segs.json"), [{"seg": sg, "sid": f["pe"]["sid"], "t": f["t"], "d": f["d"]} for sg, f in zip(segs, flat)])
     if a.stills:
         sd = os.path.join(bdir, "stills")
         pngs = sorted(f for f in os.listdir(sd) if f.endswith(".png"))
@@ -543,12 +599,24 @@ def main():
         print(f"QC sheet: {os.path.join(bdir, 'stills_sheet.png')}")
         return
 
-    # concat video (+ clip audio)
-    lst = os.path.join(bdir, "concat.txt")
-    with open(lst, "w") as f:
-        f.write("".join(f"file '{s}'\n" for s in segs))
+    # timeline video: xfade chain (each segment carries a tail for the transition into the next)
     timeline = os.path.join(bdir, "timeline.mkv")
-    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", timeline])
+    vin, vfc = [], []
+    for k, f in enumerate(flat):
+        vin += ["-i", segs[k]]
+        vfc.append(f"[{k}:v]settb=AVTB,fps={FPS},format=yuv420p,setsar=1[s{k}]")
+    cur = "s0"
+    for k in range(1, len(flat)):
+        tr = flat[k]["tr"]
+        xt = "fade" if tr == "cut" else tr
+        vfc.append(f"[{cur}][s{k}]xfade=transition={xt}:duration={flat[k]['trd']:.3f}:offset={flat[k]['t']:.3f}[x{k}]")
+        cur = f"x{k}"
+    with open(timeline + ".fc.txt", "w") as fh:
+        fh.write(";\n".join(vfc))
+    print("joining segments with transitions...")
+    run(["ffmpeg", "-y", "-v", "error"] + vin + ["-filter_complex_script", timeline + ".fc.txt", "-map", f"[{cur}]",
+         "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", timeline])
+    clip_audio = [(segs[k], f["t"]) for k, f in enumerate(flat) if f["v"].get("keep_audio")]
 
     # audio: voice + music (ducked) + sfx + clip audio
     ain, af, vlabels = [], [], []
@@ -605,25 +673,40 @@ def main():
             af.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume={db}dB,adelay={ms}|{ms}[s{k}]")
             mix.append(f"[s{k}]")
             idx += 1; k += 1
-    mix.append("[0:a]")
+    for (sp, st) in clip_audio:
+        ain += ["-i", sp]
+        ms = int(st * 1000)
+        af.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}[ca{idx}]")
+        mix.append(f"[ca{idx}]")
+        idx += 1
     af.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:dropout_transition=0,"
               f"atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
     mixed = os.path.join(bdir, "mix.wav")
     with open(mixed + ".fc.txt", "w") as f:
         f.write(";\n".join(af))
-    run(["ffmpeg", "-y", "-v", "error", "-i", timeline] + ain + ["-filter_complex_script", mixed + ".fc.txt",
+    run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"] + ain + ["-filter_complex_script", mixed + ".fc.txt",
                                                                   "-map", "[aout]", "-ar", "48000", mixed])
 
     final = os.path.join(P, "out", f"{slug}{'_' + '-'.join(sorted(only)) if only else ''}.mp4")
     cap = cfg.get("captions", {})
-    vcodec = ["-c:v", "copy"]
+    grade = cfg.get("grade", {"grain": 5, "vignette": True})
     vf = []
+    if grade.get("vignette"):
+        vf.append("vignette=angle=PI/5.5")
+    if grade.get("grain"):
+        vf.append(f"noise=alls={int(grade['grain'])}:allf=t")
     if cap.get("enabled"):
         assp = os.path.join(bdir, "captions.ass")
-        ass_captions([(pe["start"], pe["words"]) for pe in plan if pe["words"]], brand.get("accent", "#FFD400"), assp)
-        vf = ["-vf", f"subtitles={assp}:fontsdir={FONTS}"]
-        vcodec = ["-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p"]
-    run(["ffmpeg", "-y", "-v", "error", "-i", timeline, "-i", mixed, "-map", "0:v", "-map", "1:a"] + vf + vcodec +
+        on = [(f["t"], f["t"] + f["d"]) for f in flat if caption_on(f["v"])]
+        entries = []
+        for pe in plan:
+            ws = [w for w in pe["words"] if any(a0 <= pe["start"] + w["s"] < a1 for a0, a1 in on)]
+            if ws:
+                entries.append((pe["start"], ws))
+        ass_captions(entries, brand.get("accent", "#FFD400"), assp)
+        vf.append(f"subtitles={assp}:fontsdir={FONTS}")
+    vcodec = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p"] if vf else ["-c:v", "copy"]
+    run(["ffmpeg", "-y", "-v", "error", "-i", timeline, "-i", mixed, "-map", "0:v", "-map", "1:a"] + (["-vf", ",".join(vf)] if vf else []) + vcodec +
         ["-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{total:.3f}", final])
 
     # chapters + timeline

@@ -10,6 +10,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "gsap": "^3.12.5",
+    "hyperframes": "^0.8.181",
     "lottie-web": "^5.13.0"
   }
 }
