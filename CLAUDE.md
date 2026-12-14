@@ -4,6 +4,10 @@ Goal: long-form (5–20 min) 16:9 tutorials in the style of @aiTrends-channel, @
 Example: "How I Make Viral 3D Shorts with Claude for FREE (Free Skill File)".
 
 ## Layout
+- `AGENTS.md`: index of every skill, engine and setup step for any agent (Antigravity reads it via `.agent/rules/`).
+- `.claude/skills/`: all skills as plain Markdown: make-tutorial, video-shotcraft, and copies of the aitrends-2d-studio
+  (make-2d-video, new-video, render-video, video-sound, video-styles, new-reel, twist-skit) and whatif-3d-studio
+  (make-whatif-reel, whatif-script, render-reel, finish-reel) plugin skills. Their `kit/` is the root folder of the same name (`KIT.md`).
 - `tutorial-studio/`: the tutorial pipeline (research, script, voice, screen recording, editor, thumbnails).
   Workflow: `.claude/skills/make-tutorial/SKILL.md`. Format research: `tutorial-studio/references/format-playbook.md`.
 - `aitrends-2d-studio/`: the installed kit of the aitrends-2d-studio plugin (2D stickman explainers, cartoon skits).
