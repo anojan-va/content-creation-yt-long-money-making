@@ -16,15 +16,39 @@ import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
+import { fileURLToPath } from 'url';
+import { dismissPopups } from './screenshot_browser.mjs';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const require = createRequire(import.meta.url);
+
 let chromium;
-try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require('/home/user/content-creation-yt-long-money-making/aitrends-2d-studio/node_modules/playwright')); }
+for (const c of [
+  'playwright',
+  path.join(REPO_ROOT, 'tutorial-studio/node_modules/playwright'),
+  path.join(REPO_ROOT, 'aitrends-2d-studio/node_modules/playwright'),
+  path.join(REPO_ROOT, 'whatif-3d-studio/node_modules/playwright'),
+]) {
+  try { ({ chromium } = require(c)); break; } catch {}
+}
+if (!chromium) throw new Error('Playwright not found. Run ./setup.sh or npm install playwright in tutorial-studio/.');
+
+function detectChromePath() {
+  if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) return process.env.CHROME_PATH;
+  for (const p of ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/opt/pw-browsers/chromium']) {
+    if (fs.existsSync(p)) return p;
+  }
+  return undefined;
+}
 
 const argv = process.argv.slice(2); const arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const spec = JSON.parse(fs.readFileSync(arg('steps'), 'utf8'));
 const out = path.resolve(arg('out', 'recording.mp4'));
 const [VW, VH] = spec.viewport || [1920, 1080];
+const FPS = Number(spec.fps || 30);
+const defaultDismiss = spec.dismissPopups !== false;
+fs.mkdirSync(path.dirname(out), { recursive: true });
 const tmpDir = fs.mkdtempSync(path.join(path.dirname(out), '.rec-'));
 
 const CURSOR_JS = `
@@ -48,8 +72,9 @@ const CURSOR_JS = `
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
 })();`;
 
-const launch = { args: ['--disable-dev-shm-usage'] };
-if (process.env.CHROME_PATH) launch.executablePath = process.env.CHROME_PATH;
+const launch = { args: ['--disable-dev-shm-usage', '--no-sandbox'] };
+const chromePath = detectChromePath();
+if (chromePath) launch.executablePath = chromePath;
 const browser = await chromium.launch(launch);
 const ctx = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: 1, recordVideo: { dir: tmpDir, size: { width: VW, height: VH } } });
 const t0 = Date.now();
@@ -71,7 +96,12 @@ const glide = async (x, y, ms = 700) => {
 const boxOf = async sel => { const el = page.locator(sel).first(); await el.scrollIntoViewIfNeeded({ timeout: 10000 }).catch(() => {}); return el.boundingBox(); };
 
 for (const s of spec.steps) {
-  if (s.goto) { await page.goto(s.goto, { waitUntil: 'domcontentloaded', timeout: 60000 }); await page.mouse.move(mx, my); await page.waitForTimeout(s.ms ?? 800); }
+  if (s.goto) {
+    await page.goto(s.goto, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    if (s.dismissPopups ?? defaultDismiss) await dismissPopups(page);
+    await page.mouse.move(mx, my);
+    await page.waitForTimeout(s.ms ?? 800);
+  }
   else if (s.wait) await page.waitForTimeout(s.wait);
   else if (s.move) await glide(s.move[0], s.move[1], s.ms);
   else if (s.click || s.hover) {
@@ -101,7 +131,7 @@ await page.waitForTimeout(600);
 const video = page.video();
 await ctx.close(); await browser.close();
 const webm = await video.path();
-execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', webm, '-r', '30', '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p', out]);
+execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', webm, '-r', String(FPS), '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p', out]);
 fs.rmSync(tmpDir, { recursive: true, force: true });
-fs.writeFileSync(out + '.events.json', JSON.stringify({ viewport: [VW, VH], events }, null, 2));
-console.log(`Recorded ${out} (${events.length} events) -> ${out}.events.json`);
+fs.writeFileSync(out + '.events.json', JSON.stringify({ viewport: [VW, VH], fps: FPS, events }, null, 2));
+console.log(`Recorded ${out} (${events.length} events, ${FPS}fps) -> ${out}.events.json`);
