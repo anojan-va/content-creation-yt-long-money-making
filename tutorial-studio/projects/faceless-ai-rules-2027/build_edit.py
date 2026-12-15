@@ -88,9 +88,9 @@ S = {
   ("the#2", M(layout="browser", src=PG + "pol_rename.png", palette="blue", t_zoom=0.4, cursor=False, sfx=False, **CUT,
         steps=[{"find": "inauthentic content", "t": "w:inauthentic", "zoom": 1.8}, {"find": "July 15, 2025", "t": "w:renamed", "zoom": 2.6}])),
   ("in", M(layout="split", style="cols", palette="blue", sfx=False, **CUT, header={"text": "Inauthentic content · *3 parts*", "t": 0.1}, panels=[
-      {"big": "01", "big_size": 200, "label": "Generic or repetitive", "t": "w:three", "tone": "white"},
-      {"big": "02", "big_size": 200, "label": "Unsatisfying or off-putting", "t": 0.5, "tone": "amber"},
-      {"big": "03", "big_size": 200, "label": "AI personas · sensitive topics", "t": 0.7, "tone": "red"}])),
+      {"big": "01", "big_size": 200, "label": "Repetitive", "sub": "generic / templated", "t": 0.25, "tone": "white"},
+      {"big": "02", "big_size": 200, "label": "Unsatisfying", "sub": "off-putting", "t": 0.6, "tone": "amber"},
+      {"big": "03", "big_size": 200, "label": "AI personas", "sub": "sensitive topics", "t": 0.95, "tone": "red"}])),
   ("part", M(layout="browser", src=PG + "pol_template.png", palette="dark", t_zoom=0.4, cursor=False, sfx=False, **CUT,
         steps=[{"find": Q["template"], "t_hl": "w:template", "zoom": 1.5}])),
   ("part#2", M(layout="browser", src=PG + "pol_clips.png", palette="purple", t_zoom=0.3, cursor=False, sfx=False, **CUT,

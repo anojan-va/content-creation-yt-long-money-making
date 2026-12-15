@@ -504,22 +504,25 @@
       {
        "big": "01",
        "big_size": 200,
-       "label": "Generic or repetitive",
-       "t": "w:three",
+       "label": "Repetitive",
+       "sub": "generic / templated",
+       "t": 0.25,
        "tone": "white"
       },
       {
        "big": "02",
        "big_size": 200,
-       "label": "Unsatisfying or off-putting",
-       "t": 0.5,
+       "label": "Unsatisfying",
+       "sub": "off-putting",
+       "t": 0.6,
        "tone": "amber"
       },
       {
        "big": "03",
        "big_size": 200,
-       "label": "AI personas · sensitive topics",
-       "t": 0.7,
+       "label": "AI personas",
+       "sub": "sensitive topics",
+       "t": 0.95,
        "tone": "red"
       }
      ],
