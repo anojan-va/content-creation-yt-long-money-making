@@ -744,6 +744,8 @@ class Scene:
             if ts is None or ts - prev > 3.0:
                 ts = prev + 0.12
             ts = max(ts, prev + 0.06, t0)
+            if not out:
+                ts = min(ts, t0)  # never open on an empty background: the first word lands at once
             out.append(ts)
             prev, after = ts, ts + 0.01
         return out
