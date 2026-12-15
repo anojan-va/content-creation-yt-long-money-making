@@ -1,7 +1,7 @@
 // Capture a web page for motion.py's "browser" layout: a full-page PNG plus the line boxes of quoted text.
 //
 //   node tools/page_capture.mjs --url <url> --out projects/<slug>/assets/pages/<name>.png \
-//        [--find "exact sentence"]... [--width 1440] [--scale 2] [--max-height 9000] [--around 1400]
+//        [--find "exact sentence"]... [--width 1440] [--scale 2] [--max-height 9000] [--around 1400] [--expand 1]
 //
 // Writes <name>.png (device pixels = CSS px * scale) and <name>.json:
 //   {"url", "width", "height", "scale", "finds": {"<text>": [[x, y, w, h], ...one box per rendered line]}}
@@ -34,6 +34,22 @@ const page = await browser.newPage({ viewport: { width, height: 900 }, deviceSca
 await page.goto(opt.url, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
 await page.waitForTimeout(1500);
 try { await dismissPopups(page); } catch {}
+if (opt.expand) {   // --expand 1: open accordions / <details> so collapsed text can be found and captured
+  await page.evaluate(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); });
+  for (let pass = 0; pass < 2; pass++) {
+    await page.evaluate(() => {
+      document.querySelectorAll('.goog-zippy-collapsed, main [aria-expanded="false"], article [aria-expanded="false"]').forEach((el) => {
+        try { el.click(); } catch {} });
+    });
+    await page.waitForTimeout(600);
+  }
+  // anything still collapsed inside the article: force it open
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll('.goog-zippy-collapsed')) {
+      const c = el.nextElementSibling; if (c) { c.style.display = 'block'; c.style.height = 'auto'; c.removeAttribute('aria-hidden'); }
+    }
+  });
+}
 await page.addStyleTag({ content: '*{scroll-behavior:auto!important} [role=dialog],.cookie,#cookie-banner{display:none!important}' });
 
 const finds = {};

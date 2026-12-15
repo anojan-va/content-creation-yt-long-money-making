@@ -74,7 +74,7 @@ And then there's the one sentence I want you to remember from this whole video.
 That's it. That's the test. Not "did you use AI". Did every video bring something new?
 
 In fact, the same page lists using AI to edit your scripts, or to generate a unique background visual, as allowed.
-And YouTube's trust and safety lead said it plainly in July: there's no change in the underlying policy at all.
+And YouTube's trust and safety chief, Matt Halprin, put it like this in July: "AI can actually allow people to make a lot of videos. Sometimes those videos are great."
 
 ## review | How A Reviewer Sees Your Channel
 
@@ -166,7 +166,7 @@ Hiding it is the risky move, not using it.
 
 ## deadline | What Changes On February 1st, 2027
 
-<!-- Tear-off calendar counting down to Feb 1, 2027; the real YouTube Help page for the thresholds if confirmed. [VERIFY] -->
+<!-- Tear-off calendar counting down to Feb 1, 2027; Search Engine Journal page (assets/pages/sej.png) for the thresholds. -->
 
 Now, the timing, because there's a deadline coming.
 

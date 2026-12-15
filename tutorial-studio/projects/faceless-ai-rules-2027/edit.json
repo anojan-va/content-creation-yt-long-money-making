@@ -1,9 +1,23 @@
 {
   "title": "YouTube Is Demonetizing Faceless AI Channels in 2027 (Do THIS Style Instead)",
   "voice": {
-    "provider": "kokoro",
+    "provider": "gemini",
     "voice": "am_michael",
-    "speed": 1.0
+    "speed": 1.0,
+    "gemini_voice": "Algenib",
+    "style": "as yourself, a YouTube channel host talking honestly to one friend, relaxed and warm, conversational and human, natural rhythm with real pauses between thoughts, a little smile in the voice, never robotic, steady pace",
+    "styles": {
+      "hook": "as yourself, a YouTube channel host talking honestly to one friend, relaxed and warm, conversational and human, natural rhythm with real pauses between thoughts, a little smile in the voice, never robotic, starting low and suspenseful like telling a true story late at night, a beat of silence before 'But here's the part nobody's talking about', then leaning in, curious and a little intense",
+      "proof": "as yourself, a YouTube channel host talking honestly to one friend, relaxed and warm, conversational and human, natural rhythm with real pauses between thoughts, a little smile in the voice, never robotic, brisk and matter-of-fact like laying out evidence, a small knowing pause and a hint of surprise on 'Guess how many of them said AI? None.'",
+      "rules": "as yourself, a YouTube channel host talking honestly to one friend, relaxed and warm, conversational and human, natural rhythm with real pauses between thoughts, a little smile in the voice, never robotic, calm and clear like reading the fine print to a friend, slightly slower and more careful when quoting YouTube's own words, emphasis on the sentence to remember",
+      "review": "as yourself, a YouTube channel host talking honestly to one friend, relaxed and warm, conversational and human, natural rhythm with real pauses between thoughts, a little smile in the voice, never robotic, a little conspiratorial, like sharing how things really work behind the scenes, serious on the last line",
+      "fail": "as yourself, a YouTube channel host talking honestly to one friend, relaxed and warm, conversational and human, natural rhythm with real pauses between thoughts, a little smile in the voice, never robotic, punchy and confident, a quick beat after each number, a dry, slightly amused tone on the examples",
+      "pass": "as yourself, a YouTube channel host talking honestly to one friend, relaxed and warm, conversational and human, natural rhythm with real pauses between thoughts, a little smile in the voice, never robotic, upbeat and relieved, genuinely excited, energy lifting, like finally giving the good news",
+      "test": "as yourself, a YouTube channel host talking honestly to one friend, relaxed and warm, conversational and human, natural rhythm with real pauses between thoughts, a little smile in the voice, never robotic, practical and encouraging, like a coach, a short pause before each of the four questions",
+      "deadline": "as yourself, a YouTube channel host talking honestly to one friend, relaxed and warm, conversational and human, natural rhythm with real pauses between thoughts, a little smile in the voice, never robotic, serious and direct, a little urgency, unhurried",
+      "next": "as yourself, a YouTube channel host talking honestly to one friend, relaxed and warm, conversational and human, natural rhythm with real pauses between thoughts, a little smile in the voice, never robotic, personal and sincere, quieter, like admitting what you actually do",
+      "cta": "as yourself, a YouTube channel host talking honestly to one friend, relaxed and warm, conversational and human, natural rhythm with real pauses between thoughts, a little smile in the voice, never robotic, warm and friendly, smiling, relaxed sign-off"
+    }
   },
   "captions": {
     "enabled": false
