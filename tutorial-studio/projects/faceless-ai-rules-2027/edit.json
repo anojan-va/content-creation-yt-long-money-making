@@ -1273,7 +1273,7 @@
        "src": "assets/pages/pol_varied.png",
        "pos": "50% 50%",
        "dim": 0.3,
-       "label": "Research commentary",
+       "label": "Commentary",
        "t": 0.5,
        "tone": "white"
       }
@@ -1322,29 +1322,63 @@
      "type": "motion",
      "layout": "list",
      "title": "Ask four questions",
-     "palette": "paper",
+     "palette": "gold",
      "sfx": false,
      "tr": "cut",
      "items": [
       {
        "text": "Swap the titles. Would anyone notice?",
-       "t": "w:swapped",
+       "t": "w:1",
        "icon": "num"
       },
       {
        "text": "Own story: start, middle, payoff?",
-       "t": "w:story",
+       "t": "w:2",
        "icon": "num"
       },
       {
        "text": "A choice I made in every video?",
-       "t": "w:choice",
+       "t": "w:3",
        "icon": "num"
       },
       {
        "text": "AI person giving health / money / legal advice?",
-       "t": "w:person",
+       "t": "w:4",
        "icon": "num"
+      }
+     ],
+     "callouts": [
+      {
+       "text": "Be the *reviewer*",
+       "t": 0.9,
+       "pos": "top-right",
+       "dur": 2.2,
+       "style": "tag",
+       "sfx": ""
+      },
+      {
+       "text": "Nobody? That's a *template*",
+       "t": "w:anyone",
+       "pos": "bottom-right",
+       "dur": 2.0,
+       "style": "pill",
+       "sfx": ""
+      },
+      {
+       "text": "Script · research · *commentary*",
+       "t": "w:research",
+       "pos": "bottom-right",
+       "dur": 2.4,
+       "style": "pill",
+       "sfx": ""
+      },
+      {
+       "text": "It has to *go*",
+       "t": "w:yes",
+       "pos": "bottom-right",
+       "dur": 1.6,
+       "style": "big",
+       "sfx": ""
       }
      ],
      "dur": 25.16
@@ -1354,7 +1388,6 @@
      "layout": "kinetic",
      "text": "One more thing:\n*the AI label*",
      "palette": "purple",
-     "sync": true,
      "style": "up",
      "sfx": false,
      "tr": "cut",
