@@ -38,7 +38,7 @@ Q = dict(
 S = {
  # ---------------- P1
  "hook": [
-  (0, M(layout="calendar", style="wall", year=2026, month=11, mark=16, palette="red",
+  (0, M(layout="calendar", style="wall", year=2026, month=11, mark=[16], palette="red",
         stamp={"text": "DEMONETIZED", "t": "w:demonetized"}, sfx=["impact"])),
   ("creator", M(layout="browser", src=PG + "slop.png", palette="dark", t_zoom=0.5, cursor=False, sfx=False, **CUT,
         steps=[{"find": "November 25, 2026", "zoom": 2.4}, {"find": Q["slop_nexus"], "t": "w:18", "t_hl": "w:october", "zoom": 1.7}])),

@@ -45,7 +45,9 @@
      "style": "wall",
      "year": 2026,
      "month": 11,
-     "mark": 16,
+     "mark": [
+      16
+     ],
      "palette": "red",
      "stamp": {
       "text": "DEMONETIZED",
