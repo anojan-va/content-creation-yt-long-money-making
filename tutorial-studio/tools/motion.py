@@ -388,7 +388,7 @@ class Scene:
             self.js.append(f"tl.fromTo('#sc{k}',{{y:80,opacity:0,scale:.7}},{{y:0,opacity:1,scale:1,duration:.4,ease:'back.out(2)'}},{n3(tc)});")
             self.sfx.append((tc, "pop", -12))
         dur = min(1.6, self.D * 0.5)
-        self.js.append(f"(()=>{{const p={{v:{v0}}};tl.to(p,{{v:{val},duration:{n3(dur)},ease:'{ease}',onUpdate:()=>{{document.getElementById('cnt').textContent={fm};}}}},0.25);}})();")
+        self.js.append(f"(()=>{{const p={{v:{v0}}};tl.to(p,{{v:{val},duration:{n3(dur)},ease:'power3.out',onUpdate:()=>{{document.getElementById('cnt').textContent={fm};}}}},0.25);}})();")
         self.js.append(f"tl.fromTo('#ringp',{{strokeDasharray:1700,strokeDashoffset:1700}},{{strokeDashoffset:{1700 * (1 - v.get('ring', 0.82)):.0f},duration:{n3(dur)},ease:'power3.out'}},0.25);")
         self.js.append("tl.fromTo('#stat',{scale:.6,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out(1.8)'},0.05);")
         self.js.append(f"tl.fromTo('#unit',{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},{n3(0.25 + dur * 0.6)});")
