@@ -836,7 +836,8 @@
      "type": "motion",
      "layout": "media",
      "src": "assets/pages/ys_story_crop.jpg",
-     "move": "pan-left",
+     "move": "push",
+     "fit": "contain",
      "label": "#1 · Template story channels",
      "captions": false,
      "sfx": false,
@@ -925,7 +926,7 @@
        "src": "assets/pages/ys_clips_crop.jpg",
        "pos": "50% 35%",
        "dim": 0.2,
-       "label": "#3 · Random AI clip compilations",
+       "label": "#3 · AI clip mashups",
        "sub": "real search results",
        "t": 0.2,
        "tone": "white"
@@ -934,7 +935,7 @@
        "src": "assets/pages/pol_clips.png",
        "pos": "50% 55%",
        "dim": 0.15,
-       "label": "“unrelated or *inconsistent* AI clips”",
+       "label": "“*inconsistent* AI clips”",
        "t": "w:unrelated",
        "tone": "red"
       }
@@ -943,55 +944,49 @@
     },
     {
      "type": "motion",
-     "layout": "media",
-     "src": "assets/pages/pol_personas.png",
-     "cam": {
-      "from": [
-       0.35,
-       0.45,
-       1.2
-      ],
-      "to": [
-       0.35,
-       0.5,
-       1.7
-      ],
-      "t": 0
-     },
-     "captions": false,
+     "layout": "split",
+     "style": "cols",
+     "palette": "red",
      "sfx": [
       "impact"
      ],
      "tr": "cut",
-     "label": "#4 · AI faces giving advice",
-     "stamp": {
+     "header": {
+      "text": "#4 · *AI faces* giving advice",
+      "t": 0.1
+     },
+     "badge": {
       "text": "NOT MONETIZED",
+      "sub": "YouTube: AI personas on sensitive topics",
       "t": "w:out"
      },
-     "callouts": [
+     "panels": [
       {
-       "text": "AI doctor",
+       "src": "assets/pages/pol_personas.png",
+       "pos": "30% 45%",
+       "dim": 0.75,
+       "big": "AI DOCTOR",
+       "big_size": 110,
        "t": "w:doctor",
-       "pos": "top-left",
-       "dur": 1.0,
-       "style": "tag",
-       "sfx": ""
+       "tone": "white"
       },
       {
-       "text": "AI finance guru",
+       "src": "assets/pages/pol_personas.png",
+       "pos": "50% 50%",
+       "dim": 0.75,
+       "big": "AI FINANCE GURU",
+       "big_size": 90,
        "t": "w:finance",
-       "pos": "top",
-       "dur": 1.0,
-       "style": "tag",
-       "sfx": ""
+       "tone": "amber"
       },
       {
-       "text": "AI lawyer",
+       "src": "assets/pages/pol_personas.png",
+       "pos": "70% 55%",
+       "dim": 0.75,
+       "big": "AI LAWYER",
+       "big_size": 110,
        "t": "w:lawyer",
-       "pos": "top-right",
-       "dur": 1.0,
-       "style": "tag",
-       "sfx": ""
+       "tone": "white"
       }
      ],
      "dur": 11.24

@@ -126,7 +126,7 @@ S = {
  # ---------------- P3
  "fail": [
   (0, M(layout="kinetic", text="*5* faceless styles\ngetting hit", palette="red", sync=True, style="pop", sfx=False)),
-  ("number", M(layout="media", src=PG + "ys_story_crop.jpg", move="pan-left", label="#1 · Template story channels", captions=False, sfx=False, **CUT,
+  ("number", M(layout="media", src=PG + "ys_story_crop.jpg", move="push", fit="contain", label="#1 · Template story channels", captions=False, sfx=False, **CUT,
         callouts=[TAG_FMT, {"text": "Same plot · same voice · *new names*", "t": "w:same", "pos": "top", "dur": 3.6, "style": "pill", "sfx": ""}])),
   ("rule", M(layout="browser", src=PG + "pol_slideshow.png", palette="paper", t_zoom=0.3, cursor=False, sfx=False, **CUT,
         steps=[{"find": Q["slideshow"], "t_hl": "w:storylines", "zoom": 2.0}])),
@@ -134,13 +134,14 @@ S = {
       {"src": PG + "ys_reddit_crop.jpg", "fit": "cover", "pos": "50% 30%", "dim": .15, "label": "Reddit-story Shorts", "sub": "real search results", "t": 0.3, "tone": "white"},
       {"src": PG + "pol_slideshow.png", "fit": "cover", "pos": "50% 92%", "dim": .1, "label": "“…with *minimal or no* narrative”", "t": "w:literally", "tone": "red"}])),
   ("number#3", M(layout="split", style="angle", palette="dark", sfx=False, **CUT, panels=[
-      {"src": PG + "ys_clips_crop.jpg", "pos": "50% 35%", "dim": .2, "label": "#3 · Random AI clip compilations", "sub": "real search results", "t": 0.2, "tone": "white"},
-      {"src": PG + "pol_clips.png", "pos": "50% 55%", "dim": .15, "label": "“unrelated or *inconsistent* AI clips”", "t": "w:unrelated", "tone": "red"}])),
-  ("number#4", M(layout="media", src=PG + "pol_personas.png", cam={"from": [0.35, 0.45, 1.2], "to": [0.35, 0.5, 1.7], "t": 0}, captions=False, sfx=["impact"], **CUT,
-        label="#4 · AI faces giving advice", stamp={"text": "NOT MONETIZED", "t": "w:out"},
-        callouts=[{"text": "AI doctor", "t": "w:doctor", "pos": "top-left", "dur": 1.0, "style": "tag", "sfx": ""},
-                  {"text": "AI finance guru", "t": "w:finance", "pos": "top", "dur": 1.0, "style": "tag", "sfx": ""},
-                  {"text": "AI lawyer", "t": "w:lawyer", "pos": "top-right", "dur": 1.0, "style": "tag", "sfx": ""}])),
+      {"src": PG + "ys_clips_crop.jpg", "pos": "50% 35%", "dim": .2, "label": "#3 · AI clip mashups", "sub": "real search results", "t": 0.2, "tone": "white"},
+      {"src": PG + "pol_clips.png", "pos": "50% 55%", "dim": .15, "label": "“*inconsistent* AI clips”", "t": "w:unrelated", "tone": "red"}])),
+  ("number#4", M(layout="split", style="cols", palette="red", sfx=["impact"], **CUT,
+        header={"text": "#4 · *AI faces* giving advice", "t": 0.1},
+        badge={"text": "NOT MONETIZED", "sub": "YouTube: AI personas on sensitive topics", "t": "w:out"}, panels=[
+      {"src": PG + "pol_personas.png", "pos": "30% 45%", "dim": .75, "big": "AI DOCTOR", "big_size": 110, "t": "w:doctor", "tone": "white"},
+      {"src": PG + "pol_personas.png", "pos": "50% 50%", "dim": .75, "big": "AI FINANCE GURU", "big_size": 90, "t": "w:finance", "tone": "amber"},
+      {"src": PG + "pol_personas.png", "pos": "70% 55%", "dim": .75, "big": "AI LAWYER", "big_size": 110, "t": "w:lawyer", "tone": "white"}])),
   ("number#5", M(layout="doc", title="REUSED CONTENT · NOT ALLOWED", note="YouTube Help · channel monetization policies", palette="blue", sfx=False, **CUT,
         lines=[{"text": "#5 · Reupload & compilation channels", "t": 0.3, "hl": False},
                {"text": "“Clips of moments from your favorite show", "t": "w:clips", "hl": False},
