@@ -26,6 +26,15 @@ Layouts:
              "lines": [{"text": "...", "t": "w:mass", "hl": true}], "note": "Paraphrased"}
   question  {"n": "1", "text": "Could a viewer tell your videos *apart*?"}
   cta       {"text": "...", "sub": "...", "t_click": 2.0, "items": [{"src": ...}]}
+  browser   {"src": "assets/pages/x.png" (+ x.json from tools/page_capture.mjs), "url": "...", "t_zoom": 1.3, "s0": 1.5,
+             "steps": [{"find": "<quote passed to --find>", "t": "w:word", "t_hl": "w:word", "zoom": 2.4}], "cursor": true}
+             tilted window flattens, page scrolls, zooms into each quote, spotlight + highlighter wipe, cursor click
+  bars      {"title", "bars": [{"label", "sub", "value", "suffix", "tone", "t"}], "max", "stamp": {"text": "2X", "t"}}
+  timeline  {"title", "events": [{"date", "text", "t", "tone"}]}   line draws itself, each event pops on its spoken date
+Extras: kinetic "sync": true (each word appears when spoken; "style": "pop|up"), "embers": true|"#color";
+  media "move": push|pull|pan-left|pan-right|dolly|rise, "sweep": true (light sweep), "embers";
+  stat "decimals", "from", "from_text", "chips": [{"text", "sub", "t"}]; callouts {"icon": "x|check|warn", "w", "t", "pos"};
+  fx "glitch": [t..]
 """
 import hashlib
 import html
@@ -52,7 +61,7 @@ POS = {"top": (0.5, 0.12), "bottom": (0.5, 0.80), "center": (0.5, 0.5), "top-lef
        "left": (0.06, 0.5), "right": (0.94, 0.5)}
 CAPTION_DEFAULT = {"media": True, "wall": True, "fan": True, "kinetic": False, "stat": False, "list": False,
                    "compare": False, "doc": False, "question": False, "cta": False,
-                   "repo": False, "term": False}
+                   "repo": False, "term": False, "browser": False, "bars": False, "timeline": False}
 GH_SVG = ('<svg class="gh" viewBox="0 0 16 16"><path fill="#fff" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>')
 ICONS = {
     "x": '<svg viewBox="0 0 100 100"><circle class="ic-c" cx="50" cy="50" r="44" fill="#E11D48"/><path class="ic-p" d="M33 33L67 67M67 33L33 67" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/></svg>',
@@ -249,6 +258,17 @@ class Scene:
                                      f'src="{self.asset(webm)}" data-start="{n3(t0)}" data-duration="{n3(t1 - t0)}" data-track-index="{self.track}" muted playsinline></video>')
                 self.sfx.append((t0, c.get("sfx", "pop"), -9))
                 continue
+            if c.get("icon"):
+                i = self.id("bi")
+                w = int(c.get("w", 300))
+                self.html.append(f'<div id="{i}" class="bigic" style="left:{fx * W - w / 2:.0f}px;top:{fy * H - w / 2:.0f}px;width:{w}px;height:{w}px">{ICONS[c["icon"]]}</div>')
+                self.js.append(f"tl.fromTo('#{i}',{{scale:0,rotation:-25}},{{scale:1,rotation:0,duration:.4,ease:'back.out(2.4)'}},{n3(t0)});")
+                self.js.append(f"tl.fromTo('#{i} .ic-p',{{strokeDasharray:200,strokeDashoffset:200}},{{strokeDashoffset:0,duration:.35,ease:'power2.out'}},{n3(t0 + 0.2)});")
+                self.js.append(f"tl.to('#{i}',{{scale:0,opacity:0,duration:.22,ease:'power2.in'}},{n3(max(t0 + 0.5, t1 - 0.22))});")
+                if c["icon"] == "x":
+                    self.js.append(f"tl.fromTo('#shk',{{x:-16,y:9}},{{immediateRender:false,x:16,y:-9,duration:.04,repeat:7,yoyo:true,ease:'none'}},{n3(t0 + 0.25)});tl.set('#shk',{{x:0,y:0}},{n3(t0 + 0.6)});")
+                self.sfx.append((t0, "buzz" if c["icon"] == "x" else "ding", -12))
+                continue
             st = c.get("style", "pill")
             i = self.id("co")
             body, toks = self.rich(c["text"], "ctok")
@@ -281,6 +301,10 @@ class Scene:
             tt = self.t(t)
             self.js.append(f"tl.fromTo('#shk',{{x:-18,y:10}},{{immediateRender:false,x:18,y:-10,duration:.04,repeat:9,yoyo:true,ease:'none'}},{n3(tt)});tl.set('#shk',{{x:0,y:0}},{n3(tt + 0.42)});")
             self.sfx.append((tt, "impact", -6))
+        for t in f.get("glitch", []):
+            tt = self.t(t)
+            self.js.append(f"tl.fromTo('#cam',{{x:-34,filter:'hue-rotate(80deg) saturate(3) contrast(1.4)'}},{{immediateRender:false,x:0,filter:'hue-rotate(0deg) saturate(1) contrast(1)',duration:.32,ease:'steps(6)'}},{n3(tt)});")
+            self.sfx.append((tt, "glitch", -10))
         for t in f.get("flash", []):
             tt = self.t(t)
             self.js.append(f"tl.fromTo('#flash',{{opacity:.85}},{{immediateRender:false,opacity:0,duration:.35,ease:'power2.out'}},{n3(tt)});")
@@ -309,10 +333,17 @@ class Scene:
                 self.lottie(icon, W / 2 - 130, 120, 260, 0.2)
         self.html.append(f'<div id="kin" class="{cls}" style="font-size:{big}px">{ic}{body}'
                          + (f'<div id="sub" class="sub">{esc(v["sub"])}</div>' if v.get("sub") else "") + "</div>")
-        end = self.reveal(toks, 0.22)
+        if v.get("sync"):
+            end = self.reveal_at(toks, self.synced_times(toks), v.get("style", "pop"))
+            self.sfx += [(tt, "tick", -17) for tt in self.synced_times(toks)[::2]]
+        else:
+            end = self.reveal(toks, 0.22)
         if v.get("sub"):
-            self.js.append(f"tl.fromTo('#sub',{{opacity:0,y:30}},{{opacity:1,y:0,duration:.45,ease:'power3.out'}},{n3(min(end, self.D * 0.5))});")
-        self.emph(toks, v.get("emph"))
+            self.js.append(f"tl.fromTo('#sub',{{opacity:0,y:30}},{{opacity:1,y:0,duration:.45,ease:'power3.out'}},{n3(min(end, self.D * 0.6))});")
+        if not v.get("sync"):
+            self.emph(toks, v.get("emph"))
+        if v.get("embers"):
+            self.embers(26, v["embers"] if isinstance(v["embers"], str) else "#ff5a3c")
         self.js.append(f"tl.fromTo('#kin',{{scale:1}},{{scale:1.045,duration:{n3(self.T)},ease:'none'}},0);")
 
     def L_question(self):
@@ -335,12 +366,21 @@ class Scene:
         self.html.append(f'''<div id="stat" class="stat">
 <svg id="ring" class="ring" viewBox="0 0 600 600"><circle cx="300" cy="300" r="270" stroke="#ffffff22" stroke-width="14" fill="none"/>
 <circle id="ringp" cx="300" cy="300" r="270" stroke="{self.acc}" stroke-width="18" fill="none" stroke-linecap="round" transform="rotate(-90 300 300)"/></svg>
-<div class="num"><span class="pre">{esc(v.get("prefix", ""))}</span><span id="cnt">0</span><span class="suf">{esc(v.get("suffix", ""))}</span></div>
+<div class="num"><span class="pre">{esc(v.get("prefix", ""))}</span><span id="cnt">{esc(str(v.get("from_text", "0")))}</span><span class="suf">{esc(v.get("suffix", ""))}</span></div>
 <div id="unit" class="unit">{esc(v.get("unit", ""))}</div></div>''' + (f'<div id="sub" class="sub statsub">{esc(v["sub"])}</div>' if v.get("sub") else ""))
         self.pill_label(v.get("label"), 0.1, None, None)
         fm = ("(Math.round(p.v/100)/10)+'K'" if fmt == "K" else "Math.round(p.v).toLocaleString('en-US')")
+        if "decimals" in v:
+            fm = f"p.v.toFixed({int(v['decimals'])})"
+        v0 = float(v.get("from", 0))
+        for k, ch in enumerate(v.get("chips", [])):
+            if k == 0:
+                self.html.append('<div class="statchips">' + "".join(f'<div id="sc{j}" class="schip">{esc(c["text"])}<small>{esc(c.get("sub", ""))}</small></div>' for j, c in enumerate(v["chips"])) + "</div>")
+            tc = self.t(ch.get("t"), 1.2 + k * 0.4) if ch.get("t") is not None else 1.2 + k * 0.4
+            self.js.append(f"tl.fromTo('#sc{k}',{{y:80,opacity:0,scale:.7}},{{y:0,opacity:1,scale:1,duration:.4,ease:'back.out(2)'}},{n3(tc)});")
+            self.sfx.append((tc, "pop", -12))
         dur = min(1.6, self.D * 0.5)
-        self.js.append(f"(()=>{{const p={{v:0}};tl.to(p,{{v:{val},duration:{n3(dur)},ease:'power3.out',onUpdate:()=>{{document.getElementById('cnt').textContent={fm};}}}},0.25);}})();")
+        self.js.append(f"(()=>{{const p={{v:{v0}}};tl.to(p,{{v:{val},duration:{n3(dur)},ease:'power3.out',onUpdate:()=>{{document.getElementById('cnt').textContent={fm};}}}},0.25);}})();")
         self.js.append(f"tl.fromTo('#ringp',{{strokeDasharray:1700,strokeDashoffset:1700}},{{strokeDashoffset:{1700 * (1 - v.get('ring', 0.82)):.0f},duration:{n3(dur)},ease:'power3.out'}},0.25);")
         self.js.append("tl.fromTo('#stat',{scale:.6,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out(1.8)'},0.05);")
         self.js.append(f"tl.fromTo('#unit',{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},{n3(0.25 + dur * 0.6)});")
@@ -424,8 +464,14 @@ class Scene:
         el = self.media_el(src, 0, self.T, float(v.get("in", 0)), "fill", "")
         self.html.append(f'<div id="mwrap" class="abs full mwrap">{el}</div><div class="abs full shade"></div>')
         mv = {"push": ("{scale:1.02}", "{scale:1.16}"), "pull": ("{scale:1.18}", "{scale:1.03}"),
-              "pan-left": ("{scale:1.15,xPercent:3}", "{scale:1.15,xPercent:-3}"), "pan-right": ("{scale:1.15,xPercent:-3}", "{scale:1.15,xPercent:3}")}[move]
+              "pan-left": ("{scale:1.15,xPercent:3}", "{scale:1.15,xPercent:-3}"), "pan-right": ("{scale:1.15,xPercent:-3}", "{scale:1.15,xPercent:3}"),
+              "dolly": ("{scale:1.05,rotation:-1.2,yPercent:2}", "{scale:1.28,rotation:1.2,yPercent:-2}"),
+              "rise": ("{scale:1.2,yPercent:5}", "{scale:1.2,yPercent:-5}")}[move]
         self.js.append(f"tl.fromTo('#mwrap',{mv[0]},{{...{mv[1]},duration:{n3(self.T)},ease:'sine.inOut'}},0);")
+        if v.get("sweep"):
+            self.sweep()
+        if v.get("embers"):
+            self.embers(34, v["embers"] if isinstance(v["embers"], str) else "#ff5a3c")
         if v.get("scan"):
             self.html.append('<div id="scan" class="scan"></div><div id="scangrid" class="abs full scangrid"></div>')
             self.js.append(f"tl.fromTo('#scan',{{yPercent:-100}},{{yPercent:1100,duration:1.6,repeat:{int(self.T / 1.6)},ease:'sine.inOut',yoyo:true}},0.2);")
@@ -673,6 +719,224 @@ class Scene:
         self.js.append(f"tl.to('#term',{{scale:1.04,duration:{n3(max(1, self.T - 0.65))},ease:'sine.inOut'}},0.65);")
         self.sfx.append((0.05, "whoosh", -12))
 
+    # ---------- extra layer helpers (light sweep, embers, synced reveal)
+    def sweep(self, every=2.6):
+        i = self.id("sw")
+        self.html.append(f'<div id="{i}" class="sweep"></div>')
+        n = max(1, int(self.T / every) + 1)
+        self.js.append(f"tl.fromTo('#{i}',{{xPercent:-160}},{{xPercent:260,duration:{n3(every)},repeat:{n - 1},ease:'sine.inOut'}},0.1);")
+
+    def embers(self, n=34, color="#ff5a3c"):
+        import random
+        rnd = random.Random(len(json.dumps(self.v, default=str)))
+        for k in range(n):
+            i = self.id("em")
+            x, s = rnd.uniform(0, W), rnd.uniform(3, 9)
+            self.html.append(f'<i id="{i}" class="ember" style="left:{x:.0f}px;top:{H + 20}px;width:{s:.1f}px;height:{s:.1f}px;background:{color}"></i>')
+            d0, dur = rnd.uniform(-3, self.T), rnd.uniform(2.5, 5)
+            self.js.append(f"tl.fromTo('#{i}',{{y:0,x:0,opacity:0}},{{y:{-rnd.uniform(500, 1200):.0f},x:{rnd.uniform(-160, 160):.0f},opacity:.9,duration:{n3(dur)},ease:'none',repeat:3}},{n3(max(0, d0))});")
+
+    def synced_times(self, toks, t0=0.15):
+        """Reveal time per token = when the narrator says it (sequential match), else 0.12 s after the previous."""
+        out, after, prev = [], 0.0, t0 - 0.12
+        for i, w, acc in toks:
+            ts = self.spoken(w, after)
+            if ts is None or ts - prev > 3.0:
+                ts = prev + 0.12
+            ts = max(ts, prev + 0.06, t0)
+            out.append(ts)
+            prev, after = ts, ts + 0.01
+        return out
+
+    def reveal_at(self, toks, times, style="pop"):
+        for (i, w, acc), tt in zip(toks, times):
+            tt = max(0.0, tt - 0.08)
+            if style == "pop":
+                self.js.append(f"tl.fromTo('#{i}',{{scale:1.9,opacity:0,y:-20,filter:'blur(8px)'}},{{scale:1,opacity:1,y:0,filter:'blur(0px)',duration:.28,ease:'back.out(2.2)'}},{n3(tt)});")
+            else:
+                self.js.append(f"tl.fromTo('#{i}',{{y:80,opacity:0}},{{y:0,opacity:1,duration:.32,ease:'power3.out'}},{n3(tt)});")
+            if acc:
+                self.js.append(f"tl.fromTo('#{i}b',{{scaleX:0}},{{scaleX:1,duration:.26,ease:'power2.inOut'}},{n3(tt + 0.12)});")
+                self.js.append(f"tl.to('#{i}',{{scale:1.12,duration:.1,yoyo:true,repeat:1}},{n3(tt + 0.12)});")
+        return times[-1] + 0.4 if times else 0
+
+    # ---------- browser: a real page in a browser window; scroll, zoom into the quote, highlighter, cursor
+    def L_browser(self):
+        v = self.v
+        self.background()
+        src = v["src"]
+        jp = next(c for c in (os.path.join(self.P, src), os.path.join(ROOT, src)) if os.path.exists(c))
+        meta = json.load(open(jp[:-4] + ".json"))
+        PW, PH, finds = meta["width"], meta["height"], meta["finds"]
+        BW, BH, BAR = 1660, 930, 66
+        VW, VH = BW, BH - BAR
+        bl, bt = (W - BW) / 2, (H - BH) / 2 + 12
+        url = v.get("url") or meta["url"].split("://", 1)[-1].split("?")[0]
+
+        def box(key):
+            bs = finds[key]
+            x0, y0 = min(b[0] for b in bs), min(b[1] for b in bs)
+            x1, y1 = max(b[0] + b[2] for b in bs), max(b[1] + b[3] for b in bs)
+            return x0, y0, x1 - x0, y1 - y0
+
+        def view(cx, cy, s):
+            x, y = VW / 2 - cx * s, VH / 2 - cy * s
+            x = min(0, max(VW - PW * s, x)) if PW * s >= VW else (VW - PW * s) / 2
+            y = min(0, max(VH - PH * s, y)) if PH * s >= VH else (VH - PH * s) / 2
+            return x, y
+
+        steps = v.get("steps") or [{"find": next(iter(finds))}]
+        hl_html, spot_html = [], []
+        for si, st in enumerate(steps):
+            for li, b in enumerate(finds[st["find"]]):
+                hl_html.append(f'<div id="hl{si}_{li}" class="bhl" style="left:{b[0] - 4}px;top:{b[1] - 2}px;width:{b[2] + 8}px;height:{b[3] + 4}px"></div>')
+            x, y, w, h = box(st["find"])
+            spot_html.append(f'<div id="spot{si}" class="bspot" style="left:{x - 14}px;top:{y - 12}px;width:{w + 28}px;height:{h + 24}px"></div>')
+        cur = ('<svg id="bcur" class="bcur" viewBox="0 0 24 24"><path d="M3 2l17 9-7.5 1.8L9 20z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+               '<div id="brip" class="brip"></div>')
+        self.html.append(
+            f'<div id="bwin" class="bwin" style="left:{bl:.0f}px;top:{bt:.0f}px;width:{BW}px;height:{BH}px">'
+            f'<div class="bbar"><i></i><i></i><i></i><div class="burl"><span class="block"></span>{esc(url)}</div></div>'
+            f'<div class="bview" style="width:{VW}px;height:{VH}px"><div id="bpage" class="bpage" style="width:{PW}px;height:{PH}px">'
+            f'<img src="{self.asset(src)}" style="width:{PW}px;height:{PH}px;display:block">{"".join(hl_html)}{"".join(spot_html)}{cur}</div></div></div>')
+        # entrance: tilted window rises in, page starts above the first quote
+        x0, y0b, w0, h0 = box(steps[0]["find"])
+        s0 = float(v.get("s0", min(VW / 1100, VW / PW * 1.6)))
+        cx0 = x0 + w0 / 2
+        sx, sy = view(cx0, max(VH / 2 / s0, y0b - float(v.get("scroll", 650))), s0)
+        self.js.append(f"tl.set('#bpage',{{x:{sx:.1f},y:{sy:.1f},scale:{s0:.4f},transformOrigin:'0 0'}},0);")
+        self.js.append("tl.fromTo('#bwin',{y:260,rotationX:16,rotationY:-14,scale:.82,opacity:0,transformPerspective:2200},"
+                       "{y:0,rotationX:7,rotationY:-9,scale:.9,opacity:1,duration:.7,ease:'power3.out'},0);")
+        self.sfx.append((0.05, "whoosh", -12))
+        t_scroll = 0.35
+        t_land = self.t(v.get("t_zoom"), min(1.9, self.D * 0.35))
+        fx_, fy_ = view(cx0, y0b + h0 / 2, s0)
+        self.js.append(f"tl.to('#bpage',{{x:{fx_:.1f},y:{fy_:.1f},duration:{n3(max(.5, t_land - t_scroll))},ease:'power2.inOut'}},{n3(t_scroll)});")
+        self.js.append(f"tl.to('#bwin',{{rotationX:0,rotationY:0,scale:1,duration:{n3(max(.6, t_land - 0.2))},ease:'power2.inOut'}},0.5);")
+        self.sfx.append((t_scroll, "slide_down", -16))
+        prev_t = t_land
+        for si, st in enumerate(steps):
+            x, y, w, h = box(st["find"])
+            tz = self.t(st.get("t"), prev_t) if si else t_land
+            tz = max(tz, prev_t if si == 0 else prev_t + 0.4)
+            s1 = float(st.get("zoom", min(VW * 0.86 / w, 3.1)))
+            zx, zy = view(x + w / 2, y + h / 2, s1)
+            self.js.append(f"tl.to('#bpage',{{x:{zx:.1f},y:{zy:.1f},scale:{s1:.4f},duration:.95,ease:'power3.inOut'}},{n3(tz)});")
+            self.sfx.append((tz, "whoosh", -14))
+            if si:
+                self.js.append(f"tl.to('#spot{si - 1}',{{opacity:0,duration:.3}},{n3(tz)});")
+            self.js.append(f"tl.fromTo('#spot{si}',{{opacity:0}},{{opacity:1,duration:.5}},{n3(tz + 0.5)});")
+            th = self.t(st.get("t_hl"), tz + 0.75) if st.get("t_hl") else tz + 0.75
+            for li, b in enumerate(finds[st["find"]]):
+                d = max(0.25, min(0.7, b[2] / 900))
+                self.js.append(f"tl.fromTo('#hl{si}_{li}',{{scaleX:0}},{{scaleX:1,duration:{n3(d)},ease:'power1.inOut'}},{n3(th)});")
+                th += d
+            self.sfx.append((tz + 0.75, "swish", -15))
+            # slow drift along the quote while it is read (keeps the frame alive)
+            dx = -min(80, w * s1 * 0.04)
+            self.js.append(f"tl.to('#bpage',{{x:'+={dx:.1f}',y:'-=10',duration:2.6,ease:'sine.inOut'}},{n3(tz + 0.95)});")
+            if si == 0 and v.get("cursor", True):
+                cx, cy = x + min(w * 0.35, 120), y + h + 6
+                cs = 26 / s1
+                self.js.append(f"tl.set('#bcur',{{width:{cs:.2f},height:{cs:.2f},x:{cx + 220 / s1:.1f},y:{cy + 160 / s1:.1f},opacity:0}},0);")
+                self.js.append(f"tl.to('#bcur',{{x:{cx:.1f},y:{cy:.1f},opacity:1,duration:.55,ease:'power2.out'}},{n3(tz + 0.55)});")
+                self.js.append(f"tl.set('#brip',{{left:{cx - 18 / s1:.1f},top:{cy - 18 / s1:.1f},width:{36 / s1:.2f},height:{36 / s1:.2f}}},0);")
+                self.js.append(f"tl.fromTo('#brip',{{scale:.2,opacity:.9}},{{scale:2.4,opacity:0,duration:.45,ease:'power2.out'}},{n3(tz + 1.1)});")
+                self.js.append(f"tl.to('#bcur',{{opacity:0,duration:.3}},{n3(tz + 2.2)});")
+                self.sfx.append((tz + 1.1, "tick", -10))
+            prev_t = tz
+        self.js.append(f"tl.to('#bwin',{{scale:1.025,duration:{n3(max(.5, self.T - prev_t - 1))},ease:'none'}},{n3(prev_t + 1)});")
+
+    # ---------- bars: big before/after columns with counters and a slam stamp
+    def L_bars(self):
+        v = self.v
+        self.background()
+        bars = v["bars"]
+        n = len(bars)
+        top = 250
+        if v.get("title"):
+            body, toks = self.rich(v["title"])
+            self.html.append(f'<div class="ltitle">{body}</div>')
+            self.reveal(toks, 0.05, 0.04)
+        self.pill_label(v.get("label"), 0.05, 150, 60 if v.get("title") else 90, center=False)
+        vmax = float(v.get("max", max(b["value"] for b in bars)))
+        area_l, area_r, base, maxh = 300, W - 300, 930, 540
+        bw = min(420, (area_r - area_l) / n - 120)
+        gap = ((area_r - area_l) - n * bw) / max(1, n - 1) if n > 1 else 0
+        tops = []
+        for k, b in enumerate(bars):
+            i = self.id("bar")
+            x = area_l + k * (bw + gap) if n > 1 else (W - bw) / 2
+            h = maxh * b["value"] / vmax
+            col = TONES.get(b.get("tone", "red"), b.get("tone"))
+            t0 = self.t(b.get("t"), 0.4 + k * 0.6) if b.get("t") is not None else 0.4 + k * 0.6
+            self.html.append(
+                f'<div id="{i}" class="bcol" style="left:{x:.0f}px;top:{base - h:.0f}px;width:{bw:.0f}px;height:{h:.0f}px;'
+                f'background:linear-gradient(180deg,{col},{col}88);box-shadow:0 0 60px {col}55"></div>'
+                f'<div id="{i}v" class="bval" style="left:{x - 60:.0f}px;width:{bw + 120:.0f}px;top:{base - h - 130:.0f}px">'
+                f'<span id="{i}c">0</span><span class="bsuf">{esc(b.get("suffix", ""))}</span></div>'
+                f'<div id="{i}l" class="blab" style="left:{x - 60:.0f}px;width:{bw + 120:.0f}px;top:{base + 22}px">{esc(b["label"])}'
+                + (f'<div class="bsub">{esc(b["sub"])}</div>' if b.get("sub") else "") + "</div>")
+            self.js.append(f"tl.fromTo('#{i}',{{scaleY:0,transformOrigin:'50% 100%'}},{{scaleY:1,duration:.9,ease:'power3.out'}},{n3(t0)});")
+            self.js.append(f"tl.fromTo('#{i}v',{{opacity:0,y:{h:.0f}}},{{opacity:1,y:0,duration:.9,ease:'power3.out'}},{n3(t0)});")
+            self.js.append(f"tl.fromTo('#{i}l',{{opacity:0,y:30}},{{opacity:1,y:0,duration:.4}},{n3(t0)});")
+            self.js.append(f"(()=>{{const p={{v:0}};tl.to(p,{{v:{b['value']},duration:.9,ease:'power3.out',onUpdate:()=>{{document.getElementById('{i}c').textContent=Math.round(p.v).toLocaleString('en-US');}}}},{n3(t0)});}})();")
+            self.sfx += [(t0, "slide_up", -12), (t0 + 0.85, "pop", -12)]
+            tops.append((x + bw / 2, base - h - 150))
+        st = v.get("stamp")
+        if st:
+            ts = self.t(st.get("t"), self.D * 0.6)
+            if len(tops) >= 2:
+                (ax, ay), (bx, by) = tops[0], tops[-1]
+                self.html.append(f'<svg id="barr" class="abs full" viewBox="0 0 {W} {H}"><path d="M{ax:.0f} {ay:.0f} Q{(ax + bx) / 2:.0f} {min(ay, by) - 220:.0f} {bx - 40:.0f} {by - 10:.0f}" '
+                                 f'stroke="{self.acc}" stroke-width="12" stroke-dasharray="1 26" stroke-linecap="round" fill="none"/></svg>')
+                self.js.append(f"tl.fromTo('#barr',{{opacity:0,clipPath:'inset(0 100% 0 0)'}},{{opacity:1,clipPath:'inset(0 0% 0 0)',duration:.5,ease:'power2.out'}},{n3(ts - 0.5)});")
+            sx, sy = tops[-1] if tops else (W / 2, H / 2)
+            self.html.append(f'<div id="bstamp" class="bstamp" style="left:{min(W - 230, sx + 330):.0f}px;top:{max(300, sy + 120):.0f}px">{esc(st["text"])}</div>')
+            self.js.append(f"tl.fromTo('#bstamp',{{xPercent:-50,yPercent:-50,scale:3.4,rotation:-26,opacity:0}},{{xPercent:-50,yPercent:-50,scale:1,rotation:-10,opacity:1,duration:.3,ease:'power4.in'}},{n3(ts)});")
+            self.js.append(f"tl.fromTo('#shk',{{x:-20,y:12}},{{immediateRender:false,x:20,y:-12,duration:.04,repeat:9,yoyo:true,ease:'none'}},{n3(ts + 0.3)});tl.set('#shk',{{x:0,y:0}},{n3(ts + 0.7)});")
+            self.sfx.append((ts + 0.25, "impact", -5))
+
+    # ---------- timeline: a line that draws itself; each event pops on its spoken date
+    def L_timeline(self):
+        v = self.v
+        self.background()
+        ev = v["events"]
+        n = len(ev)
+        if v.get("title"):
+            body, toks = self.rich(v["title"])
+            self.html.append(f'<div class="ltitle wt">{body}</div>')
+            self.reveal(toks, 0.05, 0.04)
+        x0, x1, ly = 190, W - 190, 585
+        self.html.append(f'<div class="tline" style="left:{x0}px;top:{ly - 4}px;width:{x1 - x0}px"></div>'
+                         f'<div id="tfill" class="tline tfill" style="left:{x0}px;top:{ly - 4}px;width:{x1 - x0}px"></div><div id="tpulse" class="tpulse" style="top:{ly - 14}px"></div>')
+        self.js.append("tl.set('#tfill',{scaleX:0,transformOrigin:'0 50%'},0);")
+        xs = [x0 + (x1 - x0) * (k + 0.5) / n for k in range(n)]
+        prev = 0.2
+        for k, e in enumerate(ev):
+            i = self.id("te")
+            t0 = self.t(e.get("t"), 0.5 + k * 0.9) if e.get("t") is not None else 0.5 + k * 0.9
+            t0 = max(t0, prev + 0.3)
+            col = TONES.get(e.get("tone", "red"), e.get("tone"))
+            up = k % 2 == 0
+            cw = min(400, (x1 - x0) / n - 30)
+            cy = ly - 330 if up else ly + 70
+            self.html.append(f'<div id="{i}n" class="tnode" style="left:{xs[k] - 26:.0f}px;top:{ly - 26}px;border-color:{col}"></div>'
+                             f'<div id="{i}s" class="tstem" style="left:{xs[k] - 2:.0f}px;top:{(cy + 260) if up else (ly + 26):.0f}px;height:{(ly - 26 - cy - 260) if up else (cy - ly - 26):.0f}px;background:{col}"></div>'
+                             f'<div id="{i}" class="tcard" style="left:{xs[k] - cw / 2:.0f}px;top:{cy:.0f}px;width:{cw:.0f}px;border-color:{col}">'
+                             f'<div class="tdate" style="background:{col}">{esc(e["date"])}</div><div class="ttext">{esc(e["text"])}</div></div>')
+            frac = (xs[k] - x0) / (x1 - x0)
+            self.js.append(f"tl.to('#tfill',{{scaleX:{frac:.4f},duration:{n3(min(0.8, max(0.3, t0 - prev)))},ease:'power2.inOut'}},{n3(max(prev, t0 - 0.6))});")
+            self.js.append(f"tl.fromTo('#{i}n',{{scale:0}},{{scale:1,duration:.35,ease:'back.out(3)'}},{n3(t0)});")
+            self.js.append(f"tl.fromTo('#{i}s',{{scaleY:0,transformOrigin:'50% {'100%' if up else '0%'}'}},{{scaleY:1,duration:.25}},{n3(t0 + 0.1)});")
+            self.js.append(f"tl.fromTo('#{i}',{{y:{40 if up else -40},opacity:0,scale:.85}},{{y:0,opacity:1,scale:1,duration:.45,ease:'back.out(1.8)'}},{n3(t0 + 0.2)});")
+            self.js.append(f"tl.to('#{i}',{{boxShadow:'0 0 60px {col}aa',duration:.3,yoyo:true,repeat:1}},{n3(t0 + 0.6)});")
+            self.sfx.append((t0, "pop", -11))
+            prev = t0
+        self.js.append(f"tl.to('#tfill',{{scaleX:1,duration:.8,ease:'power2.inOut'}},{n3(prev + 0.6)});")
+        self.js.append(f"tl.fromTo('#tpulse',{{x:{x0}}},{{x:{x1},duration:2.2,repeat:{int(self.T / 2.2)},ease:'none'}},0.3);")
+        self.js.append(f"tl.fromTo('#cam',{{x:40}},{{x:-40,duration:{n3(self.T)},ease:'none'}},0);")
+
     # ---------- build
     def build(self):
         self.pre_js = []
@@ -811,6 +1075,37 @@ html,body{margin:0;background:#000}
 .tbar span{margin-left:18px}
 .tbody{padding:40px 48px 50px;font:52px/1.5 "DejaVu Sans Mono",monospace;color:#e6edf3}
 .trow{white-space:nowrap}.tout{color:#7ee787;font-size:42px}
+.sweep{position:absolute;top:-20%;left:0;width:38%;height:140%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 100%);transform:skewX(-18deg);mix-blend-mode:screen;pointer-events:none;z-index:4}
+.ember{position:absolute;border-radius:50%;filter:blur(1px);box-shadow:0 0 12px currentColor;z-index:4}
+.bwin{position:absolute;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 70px 160px rgba(0,0,0,.75),0 0 0 2px rgba(255,255,255,.18);transform-style:preserve-3d}
+.bbar{height:66px;display:flex;align-items:center;gap:12px;padding:0 24px;background:#e8eaed;border-bottom:1px solid #d0d3d8}
+.bbar i{width:18px;height:18px;border-radius:50%;background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.burl{margin-left:26px;flex:1;height:40px;border-radius:20px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 22px;font:24px/1 PopS;color:#3c4043}
+.block{width:14px;height:16px;border-radius:3px;background:#5f6368}
+.bview{position:relative;overflow:hidden;background:#fff}
+.bpage{position:absolute;left:0;top:0;transform-origin:0 0}
+.bhl{position:absolute;background:#ffe14a;mix-blend-mode:multiply;border-radius:3px;transform-origin:0 50%;transform:scaleX(0)}
+.bspot{position:absolute;border-radius:8px;box-shadow:0 0 0 4000px rgba(15,18,30,.42);opacity:0;pointer-events:none}
+.bcur{position:absolute;left:0;top:0;opacity:0;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.brip{position:absolute;border-radius:50%;border:2px solid #2563eb;opacity:0}
+.bcol{position:absolute;border-radius:22px 22px 6px 6px}
+.bval{position:absolute;text-align:center;font:120px/1 Anton;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.bsuf{color:$ACC;margin-left:8px;font-size:.6em}
+.blab{position:absolute;text-align:center;font:40px/1.1 PopX;letter-spacing:2px;text-transform:uppercase;color:#fff}
+.bsub{font:28px/1.2 PopS;letter-spacing:0;text-transform:none;color:#cbd5e1;margin-top:8px}
+.bstamp{position:absolute;padding:8px 40px 14px;border:12px solid #ff2a2a;border-radius:20px;font:130px/1 Anton;color:#ff2a2a;background:rgba(255,42,42,.12);box-shadow:0 0 70px rgba(255,0,0,.45);z-index:6;white-space:nowrap}
+.tline{position:absolute;height:8px;border-radius:4px;background:rgba(255,255,255,.14)}
+.tfill{background:linear-gradient(90deg,$ACC,#ff3b3b);box-shadow:0 0 30px rgba(255,80,60,.6)}
+.tpulse{position:absolute;left:0;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;box-shadow:0 0 40px 12px rgba(255,255,255,.5);opacity:.55}
+.tnode{position:absolute;width:44px;height:44px;border-radius:50%;background:#0b0f1a;border:8px solid;box-sizing:border-box;z-index:3}
+.tstem{position:absolute;width:4px}
+.tcard{position:absolute;box-sizing:border-box;padding:24px 26px 28px;height:260px;border-radius:24px;border:3px solid;background:rgba(10,14,26,.88);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.tdate{display:inline-block;padding:10px 20px;border-radius:12px;font:30px/1 PopX;color:#000;letter-spacing:2px;margin-bottom:18px}
+.ttext{font:36px/1.2 PopX;color:#fff}
+.bigic{position:absolute;z-index:7;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
+.statchips{position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;gap:30px}
+.schip{padding:20px 36px;border-radius:20px;background:rgba(10,14,26,.8);border:3px solid $ACC;font:44px/1 Anton;color:#fff;letter-spacing:1px;text-align:center}
+.schip small{display:block;font:20px/1 PopS;letter-spacing:2px;color:#cbd5e1;margin-top:8px}
 """
 
 

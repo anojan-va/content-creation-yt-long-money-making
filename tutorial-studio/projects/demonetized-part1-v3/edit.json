@@ -1,0 +1,857 @@
+{
+ "title": "AI channels demonetized: part 1 (v3 visual re-edit)",
+ "voice": {
+  "provider": "recorded"
+ },
+ "captions": {
+  "enabled": true,
+  "size": 62
+ },
+ "music": null,
+ "sfx": true,
+ "brand": {
+  "accent": "#FFD400",
+  "accent2": "#22C55E",
+  "channel": ""
+ },
+ "grade": {
+  "grain": 3,
+  "vignette": true
+ },
+ "timeline": [
+  {
+   "section": "hook",
+   "pad": 0,
+   "visuals": [
+    {
+     "type": "motion",
+     "layout": "kinetic",
+     "text": "One *enforcement* wave",
+     "sub": "January 2026",
+     "palette": "red",
+     "sync": true,
+     "embers": true,
+     "dur": 4.0
+    },
+    {
+     "type": "motion",
+     "layout": "media",
+     "src": "assets/plates/datacenter.jpg",
+     "move": "dolly",
+     "sweep": true,
+     "tr": "cut",
+     "captions": false,
+     "stamp": {
+      "text": "WIPED",
+      "t": "w:platform"
+     },
+     "callouts": [
+      {
+       "text": "*16* major AI channels",
+       "t": "w:16",
+       "pos": "top-left",
+       "dur": 2.2,
+       "style": "tag"
+      }
+     ],
+     "dur": 4.3
+    },
+    {
+     "type": "motion",
+     "layout": "stat",
+     "value": 35,
+     "suffix": "M",
+     "unit": "SUBSCRIBERS",
+     "ring": 0.7,
+     "palette": "blue",
+     "tr": "hblur",
+     "dur": 4.2
+    },
+    {
+     "type": "motion",
+     "layout": "stat",
+     "value": 4.7,
+     "decimals": 1,
+     "suffix": "B",
+     "unit": "LIFETIME VIEWS",
+     "ring": 0.9,
+     "palette": "red",
+     "tr": "cut",
+     "fx": {
+      "punch": [
+       1.9
+      ]
+     },
+     "dur": 3.7
+    },
+    {
+     "type": "motion",
+     "layout": "kinetic",
+     "text": "*$10 million* a year\nin ad revenue",
+     "palette": "dark",
+     "sync": true,
+     "tr": "cut",
+     "dur": 3.7
+    },
+    {
+     "type": "motion",
+     "layout": "list",
+     "title": "*Gone.* Not for:",
+     "palette": "dark",
+     "tr": "pixelize",
+     "fx": {
+      "shake": [
+       0.15
+      ]
+     },
+     "items": [
+      {
+       "text": "Copyright strikes",
+       "t": "w:copyright",
+       "icon": "x"
+      },
+      {
+       "text": "Community guideline breaks",
+       "t": "w:community",
+       "icon": "x"
+      }
+     ],
+     "dur": 5.3
+    },
+    {
+     "type": "motion",
+     "layout": "media",
+     "src": "assets/plates/factory.jpg",
+     "move": "push",
+     "sweep": true,
+     "captions": false,
+     "tr": "cut",
+     "callouts": [
+      {
+       "text": "For *how* they were made",
+       "t": 0.25,
+       "pos": "center",
+       "dur": 2.0,
+       "style": "big"
+      }
+     ],
+     "dur": 2.3
+    },
+    {
+     "type": "motion",
+     "layout": "media",
+     "src": "assets/plates/timebomb.jpg",
+     "move": "push",
+     "embers": true,
+     "tr": "hblur",
+     "callouts": [
+      {
+       "text": "Bomb #2: *Feb 1, 2027*",
+       "t": "w:bomb",
+       "pos": "top-left",
+       "dur": 3.4,
+       "style": "tag"
+      }
+     ],
+     "fx": {
+      "glitch": [
+       5.2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "section": "bar",
+   "pad": 0,
+   "visuals": [
+    {
+     "type": "motion",
+     "layout": "browser",
+     "src": "assets/pages/ypp_changes.png",
+     "palette": "blue",
+     "t_zoom": 1.3,
+     "steps": [
+      {
+       "find": "Starting February 1, 2027, we are introducing updates to the YouTube Partner Program (YPP)"
+      },
+      {
+       "find": "8,000 qualified watch hours in the last 365 days, or 20M qualified Shorts views in the last 90 days",
+       "t": 5.6
+      }
+     ],
+     "callouts": [
+      {
+       "text": "Official *Google Help* page",
+       "t": 0.4,
+       "pos": "bottom-left",
+       "dur": 3.0,
+       "style": "tag"
+      }
+     ],
+     "dur": 8.6
+    },
+    {
+     "type": "motion",
+     "layout": "bars",
+     "title": "Watch hours to join YPP",
+     "palette": "dark",
+     "tr": "cut",
+     "bars": [
+      {
+       "label": "Today",
+       "value": 4000,
+       "tone": "blue",
+       "t": "w:4"
+      },
+      {
+       "label": "Feb 1, 2027",
+       "value": 8000,
+       "tone": "red",
+       "t": "w:8"
+      }
+     ],
+     "stamp": {
+      "text": "2X",
+      "t": 3.5
+     },
+     "dur": 4.3
+    },
+    {
+     "type": "motion",
+     "layout": "bars",
+     "title": "Shorts views (last 90 days)",
+     "palette": "dark",
+     "tr": "smoothleft",
+     "bars": [
+      {
+       "label": "Today",
+       "value": 10,
+       "suffix": "M",
+       "tone": "blue",
+       "t": "w:10"
+      },
+      {
+       "label": "Feb 1, 2027",
+       "value": 20,
+       "suffix": "M",
+       "tone": "red",
+       "t": "w:20"
+      }
+     ],
+     "stamp": {
+      "text": "2X",
+      "t": 3.4
+     },
+     "dur": 4.3
+    },
+    {
+     "type": "motion",
+     "layout": "media",
+     "src": "assets/plates/creator_night.jpg",
+     "move": "dolly",
+     "sweep": true,
+     "tr": "cut",
+     "callouts": [
+      {
+       "text": "Faceless *AI* channel?",
+       "t": "w:faceless",
+       "pos": "top-left",
+       "dur": 3.0,
+       "style": "tag"
+      },
+      {
+       "icon": "warn",
+       "t": "w:problem",
+       "pos": [
+        1500,
+        400
+       ],
+       "w": 260,
+       "dur": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "risk",
+   "pad": 0,
+   "visuals": [
+    {
+     "type": "motion",
+     "layout": "stat",
+     "value": 8000,
+     "format": "n",
+     "unit": "WATCH HOURS",
+     "sub": "…in the wrong format",
+     "ring": 1.0,
+     "palette": "blue",
+     "fx": {
+      "glitch": [
+       "w:wrong"
+      ]
+     },
+     "callouts": [
+      {
+       "icon": "x",
+       "t": "w:format",
+       "pos": [
+        1480,
+        300
+       ],
+       "w": 240,
+       "dur": 1.0
+      }
+     ],
+     "dur": 5.6
+    },
+    {
+     "type": "motion",
+     "layout": "media",
+     "src": "assets/plates/reviewer.jpg",
+     "move": "push",
+     "tr": "pixelize",
+     "stamp": {
+      "text": "REJECTED",
+      "t": "w:reject"
+     },
+     "callouts": [
+      {
+       "text": "Human *reviewer*",
+       "t": "w:human",
+       "pos": "top-left",
+       "dur": 1.6,
+       "style": "tag"
+      },
+      {
+       "text": "*60* seconds",
+       "t": "w:60",
+       "pos": "top-right",
+       "dur": 1.2,
+       "style": "tag"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "goodnews",
+   "pad": 0,
+   "visuals": [
+    {
+     "type": "motion",
+     "layout": "media",
+     "src": "assets/plates/sunrise.jpg",
+     "move": "rise",
+     "sweep": true,
+     "tr": "fadewhite",
+     "captions": false,
+     "callouts": [
+      {
+       "text": "The *good* news",
+       "t": 0.2,
+       "pos": "center",
+       "dur": 1.7,
+       "style": "big"
+      }
+     ],
+     "dur": 2.0
+    },
+    {
+     "type": "motion",
+     "layout": "kinetic",
+     "text": "YouTube did *not* ban AI.\nOr *faceless* channels.",
+     "palette": "green",
+     "sync": true,
+     "tr": "cut",
+     "callouts": [
+      {
+       "icon": "check",
+       "t": "w:channels",
+       "pos": [
+        1640,
+        250
+       ],
+       "w": 220,
+       "dur": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "promise",
+   "pad": 0,
+   "visuals": [
+    {
+     "type": "motion",
+     "layout": "fan",
+     "title": "The *official* policy pages",
+     "palette": "blue",
+     "aspect": "9:10",
+     "stagger": 0.35,
+     "items": [
+      {
+       "src": "assets/pages/ypp_changes_card.jpg",
+       "label": "YPP changes"
+      },
+      {
+       "src": "assets/pages/monetization_policies_card.jpg",
+       "label": "Monetization"
+      },
+      {
+       "src": "assets/pages/ypp_overview_card.jpg",
+       "label": "YPP review"
+      },
+      {
+       "src": "assets/pages/ceo_letter_card.jpg",
+       "label": "CEO letter"
+      }
+     ],
+     "captions": false,
+     "dur": 6.0
+    },
+    {
+     "type": "motion",
+     "layout": "kinetic",
+     "text": "*Five* faceless styles\ngetting hit hardest",
+     "palette": "red",
+     "sync": true,
+     "tr": "cut",
+     "embers": true,
+     "dur": 3.9
+    },
+    {
+     "type": "motion",
+     "layout": "kinetic",
+     "text": "*Four* AI assisted formats\nstill getting *paid*",
+     "palette": "green",
+     "sync": true,
+     "tr": "hblur",
+     "callouts": [
+      {
+       "icon": "check",
+       "t": "w:paid",
+       "pos": [
+        1700,
+        230
+       ],
+       "w": 200,
+       "dur": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "panic",
+   "pad": 0,
+   "visuals": [
+    {
+     "type": "motion",
+     "layout": "compare",
+     "palette": "dark",
+     "left": {
+      "title": "Real data",
+      "tone": "green",
+      "icon": "check",
+      "items": [
+       {
+        "text": "Official pages"
+       },
+       {
+        "text": "Dated changes"
+       }
+      ]
+     },
+     "right": {
+      "title": "Panic",
+      "tone": "red",
+      "icon": "x",
+      "items": [
+       {
+        "text": "Clickbait thumbs"
+       },
+       {
+        "text": "No sources"
+       }
+      ]
+     },
+     "dur": 3.6
+    },
+    {
+     "type": "motion",
+     "layout": "wall",
+     "src": "assets/plates/panic3.jpg",
+     "odd": {
+      "src": "assets/plates/panic2.jpg",
+      "t": "w:dramatic"
+     },
+     "cols": 6,
+     "rows": 4,
+     "t_clone": 0.6,
+     "palette": "dark",
+     "tr": "cut",
+     "title": "\"AI channels are *DEAD*\"",
+     "callouts": [
+      {
+       "text": "CLICKBAIT",
+       "t": "w:dead",
+       "pos": "center",
+       "dur": 1.0,
+       "style": "big"
+      }
+     ],
+     "captions": false,
+     "dur": 7.3
+    },
+    {
+     "type": "motion",
+     "layout": "kinetic",
+     "text": "Most never *read*\nthe policy",
+     "palette": "dark",
+     "sync": true,
+     "tr": "cut",
+     "fx": {
+      "punch": [
+       "w:read"
+      ]
+     },
+     "dur": 4.0
+    },
+    {
+     "type": "motion",
+     "layout": "kinetic",
+     "text": "What *actually* happened",
+     "palette": "blue",
+     "sync": true,
+     "tr": "hblur"
+    }
+   ]
+  },
+  {
+   "section": "timeline",
+   "pad": 0,
+   "visuals": [
+    {
+     "type": "motion",
+     "layout": "timeline",
+     "title": "How the crackdown *escalated*",
+     "palette": "dark",
+     "events": [
+      {
+       "date": "JUL 2025",
+       "text": "Repetitious → inauthentic content",
+       "t": "w:july",
+       "tone": "amber"
+      },
+      {
+       "date": "NOV 2025",
+       "text": "Kapwing: 21% of new-user Shorts = slop",
+       "t": 1.2,
+       "tone": "amber"
+      },
+      {
+       "date": "DEC 2025",
+       "text": "AI trailer channels terminated",
+       "t": 1.8,
+       "tone": "red"
+      },
+      {
+       "date": "JAN 2026",
+       "text": "CEO letter, 16 channels wiped",
+       "t": 2.4,
+       "tone": "red"
+      }
+     ],
+     "dur": 3.2
+    },
+    {
+     "type": "motion",
+     "layout": "browser",
+     "src": "assets/pages/monetization_policies.png",
+     "palette": "blue",
+     "tr": "cut",
+     "t_zoom": 0.9,
+     "steps": [
+      {
+       "find": "We are also renaming this policy from “repetitious content” to “inauthentic content.”",
+       "t_hl": "w:inauthentic"
+      }
+     ],
+     "callouts": [
+      {
+       "text": "July 15, *2025*",
+       "t": 0.3,
+       "pos": "bottom-left",
+       "dur": 2.6,
+       "style": "tag"
+      }
+     ],
+     "dur": 6.0
+    },
+    {
+     "type": "motion",
+     "layout": "media",
+     "src": "assets/plates/phonefeed.jpg",
+     "move": "push",
+     "sweep": true,
+     "tr": "hblur",
+     "captions": false,
+     "callouts": [
+      {
+       "text": "NOV *2025*",
+       "t": 0.2,
+       "pos": "top-left",
+       "dur": 3.0,
+       "style": "tag"
+      },
+      {
+       "text": "*Kapwing* study",
+       "t": "w:kapwing",
+       "pos": "center",
+       "dur": 1.4,
+       "style": "big"
+      },
+      {
+       "text": "*15,000* trending channels",
+       "t": 5.0,
+       "pos": "bottom",
+       "dur": 2.2,
+       "style": "pill"
+      }
+     ],
+     "dur": 7.4
+    },
+    {
+     "type": "motion",
+     "layout": "stat",
+     "value": 21,
+     "suffix": "%",
+     "unit": "OF NEW-USER SHORTS",
+     "ring": 0.21,
+     "palette": "red",
+     "tr": "cut",
+     "chips": [
+      {
+       "text": "LOW-EFFORT",
+       "sub": "AI SLOP",
+       "t": "w:slop"
+      }
+     ],
+     "dur": 6.8
+    },
+    {
+     "type": "motion",
+     "layout": "media",
+     "src": "assets/plates/clones.jpg",
+     "move": "dolly",
+     "tr": "pixelize",
+     "captions": false,
+     "callouts": [
+      {
+       "text": "*278* slop channels",
+       "t": "w:278",
+       "pos": "center",
+       "dur": 2.7,
+       "style": "big"
+      },
+      {
+       "text": "*63 billion* views",
+       "t": "w:63",
+       "pos": "center",
+       "dur": 2.0,
+       "style": "big"
+      }
+     ],
+     "dur": 5.8
+    },
+    {
+     "type": "motion",
+     "layout": "media",
+     "src": "assets/plates/cinema.jpg",
+     "move": "dolly",
+     "embers": true,
+     "tr": "cut",
+     "stamp": {
+      "text": "TERMINATED",
+      "t": "w:terminated"
+     },
+     "callouts": [
+      {
+       "text": "DEC *2025*",
+       "t": 0.2,
+       "pos": "top-left",
+       "dur": 2.0,
+       "style": "tag"
+      },
+      {
+       "text": "Fake AI *movie trailers*",
+       "t": "w:movie",
+       "pos": "top-left",
+       "dur": 2.4,
+       "style": "tag"
+      }
+     ],
+     "dur": 7.6
+    },
+    {
+     "type": "motion",
+     "layout": "kinetic",
+     "text": "*Two million* subscribers.\n*A billion* views.",
+     "palette": "red",
+     "sync": true,
+     "tr": "cut",
+     "dur": 4.8
+    },
+    {
+     "type": "motion",
+     "layout": "browser",
+     "src": "assets/pages/ceo_letter.png",
+     "palette": "dark",
+     "tr": "hblur",
+     "t_zoom": 1.4,
+     "s0": 1.5,
+     "steps": [
+      {
+       "find": "Managing AI slop"
+      },
+      {
+       "find": "To reduce the spread of low quality AI content",
+       "t": "w:reducing"
+      }
+     ],
+     "callouts": [
+      {
+       "text": "JAN 2026 · *CEO letter*",
+       "t": 0.3,
+       "pos": "bottom-left",
+       "dur": 3.0,
+       "style": "tag"
+      }
+     ],
+     "dur": 11.3
+    },
+    {
+     "type": "motion",
+     "layout": "kinetic",
+     "text": "16 channels.\n*4.7B* views.\n*Vanished.*",
+     "palette": "red",
+     "sync": true,
+     "tr": "cut",
+     "embers": true,
+     "fx": {
+      "glitch": [
+       "w:vanished"
+      ],
+      "flash": [
+       "w:vanished"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "section": "why",
+   "pad": 0,
+   "visuals": [
+    {
+     "type": "motion",
+     "layout": "kinetic",
+     "text": "Why that *matters*",
+     "palette": "blue",
+     "sync": true,
+     "dur": 2.9
+    },
+    {
+     "type": "motion",
+     "layout": "kinetic",
+     "text": "*Not* tiny spam accounts",
+     "palette": "dark",
+     "sync": true,
+     "tr": "cut",
+     "dur": 3.0
+    },
+    {
+     "type": "motion",
+     "layout": "media",
+     "src": "assets/plates/giant.jpg",
+     "move": "rise",
+     "sweep": true,
+     "tr": "hblur",
+     "captions": false,
+     "callouts": [
+      {
+       "text": "Millions of subs",
+       "t": 0.2,
+       "pos": "top-left",
+       "dur": 3.2,
+       "style": "tag"
+      },
+      {
+       "text": "*Billions* of views",
+       "t": "w:billions",
+       "pos": "bottom-right",
+       "dur": 1.6,
+       "style": "tag"
+      }
+     ],
+     "dur": 3.5
+    },
+    {
+     "type": "motion",
+     "layout": "list",
+     "title": "Did *not* protect them",
+     "palette": "red",
+     "tr": "cut",
+     "items": [
+      {
+       "text": "Scale",
+       "t": "w:scale",
+       "icon": "x"
+      },
+      {
+       "text": "High views",
+       "t": "w:high",
+       "icon": "x"
+      }
+     ],
+     "dur": 3.7
+    },
+    {
+     "type": "motion",
+     "layout": "kinetic",
+     "text": "No longer judged by\n*one* video going *viral*",
+     "palette": "purple",
+     "sync": true,
+     "tr": "cut",
+     "dur": 4.9
+    },
+    {
+     "type": "motion",
+     "layout": "browser",
+     "src": "assets/pages/ypp_overview.png",
+     "palette": "blue",
+     "tr": "hblur",
+     "t_zoom": 0.9,
+     "steps": [
+      {
+       "find": "Our automated systems and human reviewers will review your channel as a whole",
+       "t_hl": "w:evaluate"
+      }
+     ],
+     "callouts": [
+      {
+       "text": "Your channel *as a whole*",
+       "t": "w:whole",
+       "pos": "bottom-left",
+       "dur": 1.0,
+       "style": "tag"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

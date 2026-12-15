@@ -399,7 +399,7 @@ def render_grid(v, D, brand, out, bdir, sfx, t_abs, words, vstart, P):
 
 
 # ---------------------------------------------------------------- captions
-def ass_captions(entries, accent, path):
+def ass_captions(entries, accent, path, size=78):
     def at(s):
         h, m = int(s // 3600), int(s % 3600 // 60)
         return f"{h}:{m:02d}:{s % 60:05.2f}"
@@ -413,7 +413,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Anton,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,6,2,2,80,80,70,1
+Style: Cap,Anton,{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,6,2,2,80,80,70,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -441,8 +441,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 # ---------------------------------------------------------------- transitions
-TR_DUR = {"cut": 0.034, "zoomin": 0.45, "fadewhite": 0.3, "fadeblack": 0.4, "circleopen": 0.45, "radial": 0.45, "dissolve": 0.4}
-TR_SFX = {"cut": None, "fadewhite": ("flash", -12), "zoomin": ("whoosh", -9), "circleopen": ("swish", -11)}
+TR_DUR = {"hblur": 0.3, "pixelize": 0.36, "smoothleft": 0.32, "cut": 0.034, "zoomin": 0.45, "fadewhite": 0.3, "fadeblack": 0.4, "circleopen": 0.45, "radial": 0.45, "dissolve": 0.4}
+TR_SFX = {"pixelize": ("glitch", -12), "hblur": ("whoosh", -11), "cut": None, "fadewhite": ("flash", -12), "zoomin": ("whoosh", -9), "circleopen": ("swish", -11)}
 AUTO_IN = ["smoothleft", "smoothup", "slideleft", "wipeleft", "smoothright", "coverup"]
 
 
@@ -619,6 +619,7 @@ def main():
     clip_audio = [(segs[k], f["t"]) for k, f in enumerate(flat) if f["v"].get("keep_audio")]
 
     # audio: voice + music (ducked) + sfx + clip audio
+    mus = cfg.get("music") or {}
     ain, af, vlabels = [], [], []
     idx = 1  # 0 = timeline
     for pe in plan:
@@ -628,7 +629,6 @@ def main():
             af.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}[v{idx}]")
             vlabels.append(f"[v{idx}]")
             idx += 1
-    mus = cfg.get("music") or {}
     mpath = None
     if mus.get("file"):
         mpath = os.path.join(P, mus["file"])
@@ -651,7 +651,7 @@ def main():
     n_voice = len(vlabels)
     if vlabels:
         af.append(f"{''.join(vlabels)}amix=inputs={n_voice}:normalize=0:dropout_transition=0,apad[vo]")
-        af.append("[vo]asplit=2[vox][vsc]")
+        af.append("[vo]asplit=2[vox][vsc]" if (mus.get("file") or mus.get("mood")) else "[vo]anull[vox]")
     else:
         af.append("anullsrc=r=48000:cl=stereo[vox];anullsrc=r=48000:cl=stereo[vsc]")
     mix = ["[vox]"]
@@ -661,6 +661,8 @@ def main():
                   f"afade=t=out:st={max(0, total - 2.5):.2f}:d=2.5[mus0]")
         af.append("[mus0][vsc]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=500[mus]")
         mix.append("[mus]")
+    elif vlabels:
+        pass  # no music: [vo] was not split, so there is no sidechain branch to sink (an apad'ed sink never ends)
     else:
         af.append("[vsc]anullsink")
     if cfg.get("sfx", True):
@@ -703,7 +705,7 @@ def main():
             ws = [w for w in pe["words"] if any(a0 <= pe["start"] + w["s"] < a1 for a0, a1 in on)]
             if ws:
                 entries.append((pe["start"], ws))
-        ass_captions(entries, brand.get("accent", "#FFD400"), assp)
+        ass_captions(entries, brand.get("accent", "#FFD400"), assp, int(cap.get("size", 78)))
         vf.append(f"subtitles={assp}:fontsdir={FONTS}")
     vcodec = (["-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p"]
               if vf else ["-c:v", "copy"])  # 12 Mbit/s cap: grain is incompressible, YouTube 1080p30 target
