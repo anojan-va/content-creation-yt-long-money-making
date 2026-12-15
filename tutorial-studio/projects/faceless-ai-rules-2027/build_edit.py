@@ -203,7 +203,7 @@ S = {
  ],
  # ---------------- P5
  "deadline": [
-  (0, M(layout="calendar", style="tearoff", **{"from": "2026-12-15", "to": "2027-02-01"}, pages=16, t=0.5, t_end="w:coming", palette="red")),
+  (0, M(layout="calendar", style="tearoff", **{"from": "2026-12-15", "to": "2027-02-01"}, pages=15, t=0.5, t_end="w:coming", palette="red")),
   ("from", M(layout="browser", src=PG + "sej.png", palette="dark", t_zoom=0.3, cursor=False, sfx=False, **CUT,
         steps=[{"find": Q["sej_new"], "t_hl": "w:8", "zoom": 1.6}])),
   ("8", M(layout="split", style="rows", palette="blue", header={"text": "New channels · *from Feb 1, 2027*", "t": 0.05}, sfx=["impact"], **CUT, panels=[

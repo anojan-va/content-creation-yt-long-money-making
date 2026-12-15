@@ -1166,7 +1166,9 @@ class Scene:
             for k in range(len(dates) - 1):
                 tk = t0 + k * step
                 self.js.append(f"tl.to('#tp{k}',{{y:-260,x:{(-1) ** k * 220},rotation:{(-1) ** k * 35},opacity:0,duration:.35,ease:'power2.in'}},{n3(tk)});")
-            self.count_js("tcn", days, 0, t0, t1 - t0, ease="none")   # linear: in step with the page flips
+            # page k leaves at t0+k*step and date k+1 shows ~0.35 s later: count linearly from date 1 to the last date
+            nflip = len(dates) - 1
+            self.count_js("tcn", (d1 - dates[1]).days, 0, t0 + 0.35, max(0.1, (nflip - 1) * step), ease="none")
             self.sfx += [(t0 + k * step, "swish", -20) for k in range(0, len(dates) - 1, 3)]
             self.js.append("tl.set('#tcp',{strokeDasharray:1000,strokeDashoffset:1000},0);")
             self.js.append(f"tl.to('#tcp',{{strokeDashoffset:0,duration:.6,ease:'power2.out'}},{n3(t1 + 0.25)});")
