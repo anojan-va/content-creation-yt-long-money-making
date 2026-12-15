@@ -1,17 +1,12 @@
 [
   {
-    "section": "deadline",
+    "section": "hook",
     "start": 0.0,
-    "dur": 35.06
+    "dur": 57.54
   },
   {
-    "section": "next",
-    "start": 35.06,
-    "dur": 17.88
-  },
-  {
-    "section": "cta",
-    "start": 52.94,
-    "dur": 15.5
+    "section": "proof",
+    "start": 57.54,
+    "dur": 55.65
   }
 ]
