@@ -28,7 +28,7 @@ S = {
       {"src": BANDAR[2], "value": 35, "suffix": "M", "label": "Subscribers", "t": "w:35", "tone": "white"},
       {"src": BANDAR[0], "value": 4.7, "decimals": 1, "suffix": "B", "label": "Lifetime views", "t": "w:4", "tone": "white"},
       {"src": BANDAR[1], "value": 10, "prefix": "$", "suffix": "M", "label": "Ad revenue / year", "t": "w:10", "tone": "amber"}])),
-  (19.9, M(layout="media", src=PG + "yt_khstudio.png", cam={"from": [0.5, 0.42, 1.05], "to": [0.5, 0.36, 1.45], "t": 0.1}, captions=False, **CUT,
+  (19.9, M(layout="media", src=PG + "yt_khstudio.png", cam={"from": [0.5, 0.36, 1.5], "to": [0.5, 0.33, 2.3], "t": 0.1}, captions=False, **CUT,
            callouts=[{"text": "@KHStudio: *page gone*", "t": 0.3, "pos": "bottom-left", "dur": 5.0, "style": "tag", "sfx": ""},
                      {"text": "Copyright strikes? *No*", "t": "w:copyright", "pos": "top-left", "dur": 3.6, "style": "pill", "sfx": ""},
                      {"text": "Guideline breaks? *No*", "t": "w:community", "pos": "top-right", "dur": 2.4, "style": "pill", "sfx": ""}])),
@@ -50,10 +50,10 @@ S = {
           callouts=[{"text": "Decided in *60 seconds*", "t": "w:60", "pos": "top-right", "dur": 1.2, "style": "tag", "sfx": ""}])),
  ],
  "goodnews": [
-  (0.0, M(layout="split", style="cols", palette="paper", logo=RL + "yt_logo.svg", sfx=False, panels=[
-      {"big": "AI", "big_size": 300, "tone": "white", "t": 0.3, "stamp": {"text": "NOT BANNED", "t": "w:ai", "tone": "green"}},
-      {"big": "FACELESS", "big_size": 170, "tone": "white", "t": 0.5, "stamp": {"text": "NOT BANNED", "t": "w:faceless", "tone": "green"}}],
-      callouts=[{"text": "The *good* news", "t": 0.2, "pos": "center", "dur": 1.6, "style": "big", "sfx": ""}])),
+  (0.0, M(layout="split", style="cols", palette="paper", logo=RL + "yt_logo.svg", sfx=False, enter="ontime", panels=[
+      {"big": "AI", "big_size": 300, "tone": "white", "t": 1.75, "stamp": {"text": "NOT BANNED", "t": "w:ai", "tone": "green"}},
+      {"big": "FACELESS", "big_size": 170, "tone": "white", "t": 1.95, "stamp": {"text": "NOT BANNED", "t": "w:faceless", "tone": "green"}}],
+      callouts=[{"text": "The *good* news", "t": 0.2, "pos": "center", "dur": 1.45, "style": "big", "sfx": ""}])),
  ],
  "promise": [
   (0.0, M(layout="fan", title="The *official* pages, on screen", palette="blue", aspect="9:10", stagger=0.35, sfx=False, captions=False,

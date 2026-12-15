@@ -1029,6 +1029,7 @@ class Scene:
             i = self.id("sp")
             x, y, w, h = boxes[k]
             t0 = self.t(p.get("t"), 0.15 + k * 0.3) if p.get("t") is not None else 0.15 + k * 0.3
+            t_in = max(0.0, t0 - 0.25) if v.get("enter") == "ontime" else min(max(0.0, t0 - 0.25), 0.05 + k * 0.18)
             tone = TONES.get(p.get("tone", "white"), p.get("tone", "#fff"))
             clip = ""
             cx0, cw0 = 0, w
@@ -1063,11 +1064,13 @@ class Scene:
             # entrance
             if style == "angle":
                 dx = -1 if k == 0 else 1
-                self.js.append(f"tl.fromTo('#{i}',{{x:{dx * 700},opacity:0}},{{x:0,opacity:1,duration:.6,ease:'power3.out'}},{n3(max(0, t0 - 0.25))});")
+                self.js.append(f"tl.fromTo('#{i}',{{x:{dx * 700},opacity:0}},{{x:0,opacity:1,duration:.6,ease:'power3.out'}},{n3(t_in)});")
             elif style == "rows":
-                self.js.append(f"tl.fromTo('#{i}',{{xPercent:{-100 if k % 2 == 0 else 100},opacity:0}},{{xPercent:0,opacity:1,duration:.55,ease:'power3.out'}},{n3(max(0, t0 - 0.25))});")
+                self.js.append(f"tl.fromTo('#{i}',{{xPercent:{-100 if k % 2 == 0 else 100},opacity:0}},{{xPercent:0,opacity:1,duration:.55,ease:'power3.out'}},{n3(t_in)});")
             else:
-                self.js.append(f"tl.fromTo('#{i}',{{yPercent:110,opacity:0}},{{yPercent:0,opacity:1,duration:.55,ease:'power3.out'}},{n3(max(0, t0 - 0.25))});")
+                self.js.append(f"tl.fromTo('#{i}',{{yPercent:110,opacity:0}},{{yPercent:0,opacity:1,duration:.55,ease:'power3.out'}},{n3(t_in)});")
+            if t_in < t0 - 0.3:
+                self.js.append(f"tl.fromTo('#{i} .spc',{{opacity:0,y:40}},{{opacity:1,y:0,duration:.35,ease:'power3.out'}},{n3(t0 - 0.05)});")
             if p.get("src"):
                 self.js.append(f"tl.fromTo('#{i}bg',{{scale:1.04}},{{scale:1.18,duration:{n3(self.T)},ease:'none'}},0);")
             if "value" in p:
@@ -1292,7 +1295,7 @@ html,body{margin:0;background:#000}
 .kin .icon{margin:0 auto 26px}
 .kin.ll .icon{margin:0 0 26px}
 .ln{white-space:nowrap}
-.tok,.itok,.ctok{display:inline-block;position:relative;margin:0 .05em}
+.tok,.itok,.ctok,.stok{display:inline-block;position:relative;margin:0 .05em}
 .acc{color:#000;padding:0 .12em}
 .acc .bar{position:absolute;left:0;right:0;top:.06em;bottom:.02em;background:$ACC;border-radius:.08em;transform-origin:0 50%;z-index:0;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .acc .tx{position:relative;z-index:1}

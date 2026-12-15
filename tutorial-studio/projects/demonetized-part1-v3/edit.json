@@ -100,13 +100,13 @@
      "cam": {
       "from": [
        0.5,
-       0.42,
-       1.05
+       0.36,
+       1.5
       ],
       "to": [
        0.5,
-       0.36,
-       1.45
+       0.33,
+       2.3
       ],
       "t": 0.1
      },
@@ -327,12 +327,13 @@
      "palette": "paper",
      "logo": "assets/real/yt_logo.svg",
      "sfx": false,
+     "enter": "ontime",
      "panels": [
       {
        "big": "AI",
        "big_size": 300,
        "tone": "white",
-       "t": 0.3,
+       "t": 1.75,
        "stamp": {
         "text": "NOT BANNED",
         "t": "w:ai",
@@ -343,7 +344,7 @@
        "big": "FACELESS",
        "big_size": 170,
        "tone": "white",
-       "t": 0.5,
+       "t": 1.95,
        "stamp": {
         "text": "NOT BANNED",
         "t": "w:faceless",
@@ -356,7 +357,7 @@
        "text": "The *good* news",
        "t": 0.2,
        "pos": "center",
-       "dur": 1.6,
+       "dur": 1.45,
        "style": "big",
        "sfx": ""
       }
