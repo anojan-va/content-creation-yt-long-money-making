@@ -1,0 +1,76 @@
+{
+  "title": "YouTube Is Demonetizing Faceless AI Channels in 2027 (Do THIS Style Instead)",
+  "voice": {
+    "provider": "kokoro",
+    "voice": "am_michael",
+    "speed": 1.0
+  },
+  "captions": {
+    "enabled": false
+  },
+  "music": {
+    "mood": "hopeful",
+    "intensity": 0.35,
+    "volume_db": -26
+  },
+  "sfx": true,
+  "brand": {
+    "accent": "#FFD400",
+    "accent2": "#22C55E",
+    "channel": "YOUR CHANNEL"
+  },
+  "timeline": [
+    {
+      "section": "hook",
+      "visuals": [
+        {
+          "type": "card",
+          "style": "title",
+          "text": "YOUTUBE IS DEMONETIZING FACELESS AI CHANNELS IN 2027 (DO THIS STYLE INSTEAD)",
+          "sub": "FREE METHOD"
+        }
+      ]
+    },
+    {
+      "section": "proof",
+      "visuals": [
+        {
+          "type": "card",
+          "style": "chapter",
+          "text": "Why this niche works"
+        }
+      ]
+    },
+    {
+      "section": "step1",
+      "visuals": [
+        {
+          "type": "card",
+          "style": "chapter",
+          "text": "Step 1"
+        }
+      ]
+    },
+    {
+      "section": "result",
+      "visuals": [
+        {
+          "type": "card",
+          "style": "chapter",
+          "text": "The result"
+        }
+      ]
+    },
+    {
+      "section": "cta",
+      "visuals": [
+        {
+          "type": "card",
+          "style": "cta",
+          "text": "FREE SKILL IN THE DESCRIPTION",
+          "sub": "Subscribe for part 2"
+        }
+      ]
+    }
+  ]
+}
