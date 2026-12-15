@@ -1,12 +1,17 @@
 [
   {
-    "section": "pass",
+    "section": "deadline",
     "start": 0.0,
-    "dur": 86.0
+    "dur": 35.06
   },
   {
-    "section": "test",
-    "start": 86.0,
-    "dur": 57.16
+    "section": "next",
+    "start": 35.06,
+    "dur": 17.88
+  },
+  {
+    "section": "cta",
+    "start": 52.94,
+    "dur": 15.5
   }
 ]

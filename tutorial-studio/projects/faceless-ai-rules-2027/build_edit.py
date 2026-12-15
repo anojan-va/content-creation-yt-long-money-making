@@ -202,12 +202,12 @@ S = {
  ],
  # ---------------- P5
  "deadline": [
-  (0, M(layout="calendar", style="tearoff", **{"from": "2026-12-15", "to": "2027-02-01"}, pages=12, t=0.5, t_end="w:coming", palette="red")),
+  (0, M(layout="calendar", style="tearoff", **{"from": "2026-12-15", "to": "2027-02-01"}, pages=16, t=0.5, t_end="w:coming", palette="red")),
   ("from", M(layout="browser", src=PG + "sej.png", palette="dark", t_zoom=0.3, cursor=False, sfx=False, **CUT,
         steps=[{"find": Q["sej_new"], "t_hl": "w:8", "zoom": 1.6}])),
   ("8", M(layout="split", style="rows", palette="blue", header={"text": "New channels · *from Feb 1, 2027*", "t": 0.05}, sfx=["impact"], **CUT, panels=[
-      {"value": 4000, "label": "Watch hours", "sub": "last 365 days", "t": 0.05, "tone": "blue", "to": {"value": 8000, "t": 0.3, "badge": "2X", "old_text": "4,000"}},
-      {"value": 10, "suffix": "M", "label": "Shorts views", "sub": "last 90 days", "t": 0.2, "tone": "blue", "to": {"value": 20, "t": "w:20", "badge": "2X", "old_text": "10"}}])),
+      {"value": 4000, "from": 4000, "label": "Watch hours", "sub": "last 365 days", "t": 0.05, "tone": "blue", "to": {"value": 8000, "t": "w:hours", "badge": "2X", "old_text": "4,000"}},
+      {"value": 10, "from": 10, "suffix": "M", "label": "Shorts views", "sub": "last 90 days", "t": 0.2, "tone": "blue", "to": {"value": 20, "t": "w:20", "badge": "2X", "old_text": "10"}}])),
   ("and", M(layout="browser", src=PG + "sej.png", palette="blue", t_zoom=0.2, cursor=False, sfx=False, **CUT,
         steps=[{"find": Q["sej_jan"], "t_hl": "w:january", "zoom": 1.9}])),
   ("so", M(layout="kinetic", text="Harder to *get in.*\nHarder to *stay in.*", palette="dark", sync=True, style="up", sfx=False, **CUT)),

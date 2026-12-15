@@ -388,7 +388,7 @@ class Scene:
             self.js.append(f"tl.fromTo('#sc{k}',{{y:80,opacity:0,scale:.7}},{{y:0,opacity:1,scale:1,duration:.4,ease:'back.out(2)'}},{n3(tc)});")
             self.sfx.append((tc, "pop", -12))
         dur = min(1.6, self.D * 0.5)
-        self.js.append(f"(()=>{{const p={{v:{v0}}};tl.to(p,{{v:{val},duration:{n3(dur)},ease:'power3.out',onUpdate:()=>{{document.getElementById('cnt').textContent={fm};}}}},0.25);}})();")
+        self.js.append(f"(()=>{{const p={{v:{v0}}};tl.to(p,{{v:{val},duration:{n3(dur)},ease:'{ease}',onUpdate:()=>{{document.getElementById('cnt').textContent={fm};}}}},0.25);}})();")
         self.js.append(f"tl.fromTo('#ringp',{{strokeDasharray:1700,strokeDashoffset:1700}},{{strokeDashoffset:{1700 * (1 - v.get('ring', 0.82)):.0f},duration:{n3(dur)},ease:'power3.out'}},0.25);")
         self.js.append("tl.fromTo('#stat',{scale:.6,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out(1.8)'},0.05);")
         self.js.append(f"tl.fromTo('#unit',{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},{n3(0.25 + dur * 0.6)});")
@@ -994,9 +994,9 @@ class Scene:
     def cam_state(fx, fy, s):
         return f"{{scale:{s:.3f},x:{-(fx - 0.5) * W * s:.1f},y:{-(fy - 0.5) * H * s:.1f}}}"
 
-    def count_js(self, el, v0, v1, t0, dur, decimals=0, fmt=None):
+    def count_js(self, el, v0, v1, t0, dur, decimals=0, fmt=None, ease="power3.out"):
         f = fmt or (f"p.v.toFixed({decimals})" if decimals else "Math.round(p.v).toLocaleString('en-US')")
-        self.js.append(f"(()=>{{const p={{v:{v0}}};tl.to(p,{{v:{v1},duration:{n3(dur)},ease:'power3.out',onUpdate:()=>{{document.getElementById('{el}').textContent={f};}}}},{n3(t0)});}})();")
+        self.js.append(f"(()=>{{const p={{v:{v0}}};tl.to(p,{{v:{v1},duration:{n3(dur)},ease:'{ease}',onUpdate:()=>{{document.getElementById('{el}').textContent={f};}}}},{n3(t0)});}})();")
 
     # ---------- split: 2-4 panels in ONE frame; each panel lands when its fact is spoken
     def L_split(self):
@@ -1166,7 +1166,7 @@ class Scene:
             for k in range(len(dates) - 1):
                 tk = t0 + k * step
                 self.js.append(f"tl.to('#tp{k}',{{y:-260,x:{(-1) ** k * 220},rotation:{(-1) ** k * 35},opacity:0,duration:.35,ease:'power2.in'}},{n3(tk)});")
-            self.count_js("tcn", days, 0, t0, t1 - t0 + 0.2)
+            self.count_js("tcn", days, 0, t0, t1 - t0, ease="none")   # linear: in step with the page flips
             self.sfx += [(t0 + k * step, "swish", -20) for k in range(0, len(dates) - 1, 3)]
             self.js.append("tl.set('#tcp',{strokeDasharray:1000,strokeDashoffset:1000},0);")
             self.js.append(f"tl.to('#tcp',{{strokeDashoffset:0,duration:.6,ease:'power2.out'}},{n3(t1 + 0.25)});")

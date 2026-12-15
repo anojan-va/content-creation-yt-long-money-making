@@ -1451,7 +1451,7 @@
      "style": "tearoff",
      "from": "2026-12-15",
      "to": "2027-02-01",
-     "pages": 12,
+     "pages": 16,
      "t": 0.5,
      "t_end": "w:coming",
      "palette": "red",
@@ -1491,19 +1491,21 @@
      "panels": [
       {
        "value": 4000,
+       "from": 4000,
        "label": "Watch hours",
        "sub": "last 365 days",
        "t": 0.05,
        "tone": "blue",
        "to": {
         "value": 8000,
-        "t": 0.3,
+        "t": "w:hours",
         "badge": "2X",
         "old_text": "4,000"
        }
       },
       {
        "value": 10,
+       "from": 10,
        "suffix": "M",
        "label": "Shorts views",
        "sub": "last 90 days",
