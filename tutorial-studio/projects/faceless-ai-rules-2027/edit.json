@@ -367,6 +367,27 @@
     },
     {
      "type": "motion",
+     "layout": "stat",
+     "value": 65,
+     "unit": "REPLIES",
+     "sub": "from Team YouTube to creators who got hit · tallied by Cliptude",
+     "palette": "blue",
+     "sfx": false,
+     "tr": "cut",
+     "callouts": [
+      {
+       "text": "Nov 20–24, 2026",
+       "t": 0.3,
+       "pos": "top-left",
+       "dur": 3.0,
+       "style": "tag",
+       "sfx": ""
+      }
+     ],
+     "dur": 5.34
+    },
+    {
+     "type": "motion",
      "layout": "bars",
      "title": "*65* Team YouTube replies · the reason given",
      "palette": "dark",
@@ -399,17 +420,7 @@
        "t": "w:none"
       }
      ],
-     "callouts": [
-      {
-       "text": "Said “AI”: *0*",
-       "t": "w:none",
-       "pos": "top-right",
-       "dur": 2.2,
-       "style": "big",
-       "sfx": ""
-      }
-     ],
-     "dur": 14.3
+     "dur": 8.96
     },
     {
      "type": "motion",
