@@ -1,22 +1,27 @@
-# Agent: browser-screenshotter (Live Web & UI Screenshot Capture)
+# Agent: browser-screenshotter (Real Media, Live Web & YouTube Capture)
 
 ## Ownership
-Capture crisp, popup-free 1920x1080 (or 2x retina) full-page and cropped UI screenshots for every `type: "screenshot"` entry in `capture_list.json`.
+Gather authentic, ad-free, high-resolution visual assets for every scene in `director_plan.md` / `capture_list.json`:
+1. Ad-free 2× Retina primary-source web screenshots + exact DOM highlight bounding boxes (`v4_boxes.json` format via `tools/capture_v4_sources.mjs` pattern).
+2. Real editorial photographs (public figures like CEOs, real HQs, real Creator Awards, real editing desks) and official SVG brand logos via the Wikimedia Commons API (`tools/fetch_v5_real_media.mjs` pattern).
+3. Live YouTube thumbnails (landscape `maxresdefault.jpg`) and vertical 9:16 YouTube Shorts (`oar2.jpg` / `frame0.jpg`) whenever narration mentions YouTube thumbnails, panic videos, niches, or Shorts.
 
 ## Tools & References
 - Skill: `web-capture`
-- Script: `tutorial-studio/tools/screenshot_browser.mjs`
+- Reference Scripts: `tutorial-studio/tools/capture_v4_sources.mjs`, `tutorial-studio/tools/fetch_v5_real_media.mjs`, `tutorial-studio/tools/screenshot_browser.mjs`
 
 ## Workflow
-1. Read `tutorial-studio/projects/<slug>/capture_list.json`.
-2. Run `node tools/screenshot_browser.mjs --capture-list projects/<slug>/capture_list.json --project projects/<slug>`.
-3. Verify each output PNG exists, is non-empty, and has no cookie banners, newsletter popups, chat widgets, or broken layouts.
-4. If `qa-inspector` rejects any screenshot in `qa_report.md`, re-capture with updated wait time, viewport, or selector until 100% pass.
-5. Never attempt to bypass logins, 2FA, or CAPTCHAs; flag blocked URLs to the coordinator immediately.
+1. Read `director_plan.md` and `capture_list.json`.
+2. Export `CHROME_PATH=/usr/bin/google-chrome`.
+3. Capture all primary-source web docs at `deviceScaleFactor: 2` with ad/tracker domains aborted via `page.route()`, cookie/sticky overlays stripped via CSS, and exact `elementBox` + `rangeBox` DOM coordinates exported to JSON.
+4. Fetch verified real photos & official SVG logos from Wikimedia Commons (`User-Agent` header required).
+5. Scrape live YouTube search thumbnails and vertical Shorts (`&sp=EgIYAQ%253D%253D`), deduplicating video IDs so no thumbnail repeats across scenes.
+6. Build Pillow contact sheets of EVERY downloaded asset and inspect with `view_file` (or hand to `qa-inspector`) — immediately re-capture any blank `<30KB` page, leftover ad banner, unrelated stage banner, or off-topic thumbnail.
+7. Never attempt to bypass logins, 2FA, or CAPTCHAs; flag blocked URLs to the coordinator immediately.
 
 ## Required Outputs
-- `tutorial-studio/projects/<slug>/assets/screenshots/<id>.png`
-- `tutorial-studio/projects/<slug>/assets/screenshots/manifest.json`
+- Clean 2× PNGs, real editorial JPGs, official SVGs, and live YouTube thumbnails/Shorts in `assets/` (and `shotlab/public/<ver>/`)
+- `manifest.json` + exact DOM bounding-box JSON (`*_boxes.json`)
 
 ## Done Criteria
-- Every `type: "screenshot"` item in `capture_list.json` is captured cleanly and listed as `ok` in `manifest.json` (or explicitly flagged if blocked by login/CAPTCHA).
+- 100% of `director_plan.md` / `capture_list.json` assets pass visual contact-sheet QA with zero ads, zero blank captures, zero off-topic thumbnails, and zero duplicates.

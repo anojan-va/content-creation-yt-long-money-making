@@ -1,9 +1,9 @@
 ---
 name: yt-qa-packaging
 description: >-
-  Use this skill for independent visual, audio, privacy, and YouTube
-  monetization policy QA (qa-inspector), or for generating high-CTR thumbnails,
-  title variants, chapters, disclaimers, and SEO metadata (packaging).
+  Use this skill for independent visual, audio, freeze-detect, privacy, and
+  YouTube monetization policy QA (qa-inspector), or for generating high-CTR
+  thumbnails, title variants, chapters, disclaimers, and SEO metadata (packaging).
 ---
 
 # Independent QA Inspector & YouTube Packaging
@@ -12,60 +12,69 @@ Separates quality/compliance verification (`qa-inspector`) from production, and 
 
 ## 1. Independent QA Audit (`qa-inspector`)
 
-`qa-inspector` MUST be a separate agent from `browser-screenshotter`, `screen-recorder`, `motion-designer`, and `editor`. Write all findings to `projects/<slug>/qa_report.md`.
+`qa-inspector` MUST verify raw assets, pre-render stills, and final rendered MP4s independently from production steps. Write all findings to `projects/<slug>/qa_report.md`.
 
-### Gate A — Raw Capture Audit (Wave 3)
-Inspect EVERY screenshot (`assets/screenshots/*.png`) and screen recording (`assets/recordings/*.mp4`) at full resolution (extract keyframes with ffmpeg for MP4s):
-- [ ] Matches exact `capture_list.json` step and URL (no 404s, redirects, or login walls).
-- [ ] Zero cookie banners, GDPR modals, newsletter popups, or chat widgets.
-- [ ] Crisp, readable UI text (no blurry scaling, clipped menus, or broken CSS).
-- [ ] Screen recordings have smooth cursor motion, no dead-air stalls, and valid `.events.json`.
-- **Action on fail:** Mark `FAIL` in `qa_report.md` with exact fix instructions and route back to `browser-screenshotter` or `screen-recorder`.
+### Gate A — Raw Real-Media & Capture Audit (Wave 3)
+Build Pillow contact sheets of EVERY downloaded real photo, official logo, live YouTube thumbnail/Short, and 2× primary-source web capture, and inspect with `view_file`:
+- [ ] **Real-media-first compliance:** Real people (e.g., CEOs), logos, HQs, awards, YouTube thumbnails, and vertical Shorts are genuine — no mismatched AI-generated art.
+- [ ] **Zero ads/popups/blank pages:** No leaderboard ads (e.g., CNET banners), cookie modals, chat widgets, 404s, or unloaded blank captures (`< 30 KB`).
+- [ ] **Exact narration match:** Quoted policy/article sentences match the narration and have accurate DOM bounding boxes (`v4_boxes.json`), and YouTube thumbnails actually match the niche being discussed (no off-topic reaction faces or unrelated stage banners).
+- [ ] **Privacy blurs:** Every private `uploads/` asset has 100% unreadable blur over emails, channel/account IDs, API keys, personal names, and private balances.
+- **Action on fail:** Mark `FAIL` in `qa_report.md` with exact fix instructions and route back to `browser-screenshotter` / `motion-designer` until 100% pass.
 
-### Gate B — Privacy & Stills Sheet Audit (Wave 3 & Wave 4)
-Inspect blurred `uploads/` assets and `build/stills_sheet.png`:
-- [ ] Every email, channel/account ID, API key, personal name, or private balance is completely unreadable.
-- [ ] No static visual persists longer than 4 seconds in `edit.json`.
-- [ ] All callouts, captions, and charts are legible (high contrast, safe margins, no overlapping text).
-- [ ] No Remotion mosaic/corrupted frames or blank transitions.
+### Gate B — Pre-Render Automated Spec & 16-Frame Stills Audit (Wave 4)
+Before launching full video rendering:
+1. Run the automated spec gate:
+   ```bash
+   python3 tutorial-studio/tools/qa_gate.py --spec <part_spec.json>
+   ```
+   Must PASS: **0 repeated assets**, **all headlines ≤ 5 words**, **every visual shot or split-screen beat interval ≤ 4.8s**.
+2. Render a **12–16 frame pre-render contact sheet** (`npx remotion still` → `ffmpeg tile=4x4`) covering every scene layout and inspect both the sheet and key full-res 1080p frames with `view_file`:
+   - [ ] Highlighter boxes sit dead-on the exact quoted text (never shifted onto bylines or empty margins).
+   - [ ] All thumbnails, charts, and browser frames sit cleanly above the caption safe margin (`bottom ≥ 112px`) with zero overlap and zero cropped thumbnail text.
+   - [ ] Varied visual designs across consecutive scenes (no repeated dark-box templates); calendar animations appear ONLY where no dated document is shown.
+   - [ ] Cleaned captions contain zero Whisper tokenization splits (`4.7`, `8,000`, `21%`, proper brand spelling).
 
-### Gate C — Final Master & Policy Compliance Audit (Wave 5)
-Run loudness check on `out/<slug>.mp4`:
+### Gate C — Post-Render Video Freeze, Loudness, Contact Sheet & Policy Audit (Wave 4 & 5)
+Run on every rendered part (`out/parts/part<N>.mp4`) and final master (`out/<slug>.mp4`):
 ```bash
-ffmpeg -i projects/<slug>/out/<slug>.mp4 -af ebur128=framelog=quiet -f null - 2>&1 | tail -n 15
+# 1. Automated freeze & spec gate (ZERO freezes > 1.5s!)
+python3 tutorial-studio/tools/qa_gate.py --spec <spec.json> --video <out.mp4> --max-still 1.5
+
+# 2. EBU R128 loudness check (-14.0 to -15.0 LUFS)
+ffmpeg -i <out.mp4> -af ebur128 -f null - 2>&1 | grep -E "^\s*(I:|LRA:)" | tail -n 4
+
+# 3. 24-frame final MP4 audit sheet (inspect with view_file!)
+ffmpeg -y -i <out.mp4> -vf "fps=24/<duration_sec>,scale=480:270,tile=4x6" -frames:v 1 /tmp/final_24frames.png
 ```
 Verify:
-- [ ] Integrated loudness is between **−14.0 and −15.0 LUFS**; no dead silence gaps > 1.5 s.
-- [ ] Audio/video sync holds through the end of the timeline.
+- [ ] **`qa_gate.py` PASSES** with **0 frozen stretches > 1.5s** and **0 repeated assets**.
+- [ ] **Loudness:** Integrated loudness between **−14.0 and −15.0 LUFS**, restrained SFX (~12–19 hits per 3 min, never noisy SFX on every cut/text), no dead silence > 1.5s.
+- [ ] **24-frame MP4 contact sheet:** Zero Remotion mosaic/tiled frames, zero clipped text, zero audio/video drift.
 - [ ] **YouTube Monetization Policy Compliance:**
-  - No deceptive income guarantees, fabricated earnings screenshots, or invented view/RPM numbers.
-  - Educational examples/projections are clearly labeled as examples.
-  - Original walkthrough/commentary adds genuine educational value (not repetitive/inauthentic).
-  - No copied characters, logos, or full re-uploaded footage from reference channels.
+  - Original script & commentary; verified primary-source facts only; never invent income claims, RPM numbers, or view stats.
+  - Educational projections/mockups clearly labeled; no fake earnings proof.
+  - Fair-use commentary thumbnails/press clippings only — never re-upload full third-party clips or copy reference characters.
   - Affiliate and educational/earnings disclaimers present in `metadata.md`.
+
+### Review Delivery to Owner (Part 1 First)
+Upload rendered review parts to Google Drive via the connected `gdrive` plugin (`gdrive mutate upload <mp4> --mime-type "video/mp4" --json` + `gdrive readonly url <id>`) and create a user-facing `.url.json` artifact for owner approval.
+
+---
 
 ## 2. Thumbnails, Titles & SEO Packaging (`packaging`)
 
 Follow [format-playbook.md](../../../tutorial-studio/references/format-playbook.md) for proven formulas.
 
 ### 3 High-CTR Thumbnail Options
-Use `tutorial-studio/tools/thumbnail.py` (`cards`, `face`, `versus` layouts):
-```bash
-cd tutorial-studio
-python3 tools/thumbnail.py --spec projects/<slug>/thumb_option1.json
-```
 Save 3 distinct options to `projects/<slug>/thumb/option1.png`, `option2.png`, `option3.png`:
-- Clean focal visual (UI result, revenue/RPM chart, or tilted showcase cards with real view counts).
-- Bold **2–4 word** curiosity hook, 1 strong accent color, tool logo/name prominent.
-- Always inspect the generated `_small` (25% scale) preview for mobile legibility.
+- Clean focal visual (real UI/policy proof, creator/CEO portrait, or tilted showcase cards with verified numbers).
+- Bold **2–4 word** curiosity hook, high contrast, recognizable brand mark.
+- Use `generate_image` or `tutorial-studio/tools/thumbnail.py` (note: if Pollinations returns 401, use `generate_image` + Pillow/Remotion typography composite).
+- Always inspect a 25% scale preview for mobile legibility.
 
 ### 3 Title Options & `metadata.md`
 Write `projects/<slug>/metadata.md` (and sync `out/description.md`) containing:
-1. **3 Title Options** (< 70 chars where possible, brand/tool + "FREE" or high-curiosity outcome early).
-2. **SEO Description:** 1–2 sentence keyword hook, free resource/skill link, tool links, exact chapter timestamps copied from `out/chapters.txt`, CTA, hashtags, and mandatory **earnings/educational + affiliate disclosure**.
+1. **3 Title Options** (< 70 chars, curiosity gap + concrete year/rule/tool early).
+2. **SEO Description:** 1–2 sentence hook, verified primary-source links, exact chapter timestamps copied from `out/chapters.txt` (`0:00` start, each chapter ≥ 10s), CTA, hashtags, and mandatory **earnings/educational + affiliate disclosure**.
 3. **Tags:** ~20 high-intent SEO tags.
-
-## Validation
-- `qa_report.md` shows 100% PASS across Gates A, B, and C.
-- All 3 thumbnails pass 25% mobile legibility check.
-- Chapter timestamps in `metadata.md` start at `0:00`, each chapter ≥ 10 s, and match `out/chapters.txt`.

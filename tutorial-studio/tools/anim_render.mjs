@@ -15,7 +15,15 @@ import { execFileSync } from 'child_process';
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 let chromium;
-try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(path.join(HERE, '../../aitrends-2d-studio/node_modules/playwright'))); }
+for (const c of [
+  'playwright',
+  path.join(HERE, '../node_modules/playwright'),
+  path.join(HERE, '../../whatif-3d-studio/node_modules/playwright'),
+  path.join(HERE, '../../aitrends-2d-studio/node_modules/playwright'),
+]) {
+  try { ({ chromium } = require(c)); break; } catch {}
+}
+if (!chromium) throw new Error('Playwright not found. Run ./setup.sh.');
 
 const argv = process.argv.slice(2); const arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const input = path.resolve(arg('in'));

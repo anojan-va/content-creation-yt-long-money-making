@@ -3,12 +3,20 @@ __pycache__/
 **/build/
 *.fc.txt
 .rec-*/
-# rendered / recorded media stays out of git (deliver via SendUserFile or Dropbox)
-tutorial-studio/projects/*/out/*.mp4
-tutorial-studio/projects/*/rec/*.mp4
-tutorial-studio/projects/*/rec/*.webm
-tutorial-studio/projects/*/assets/*.mp4
+# rendered / recorded / captured media stays out of git (deliver via Google Drive / SendUserFile)
+tutorial-studio/projects/*/out/**/*.mp4
+tutorial-studio/projects/*/out/**/*.png
+tutorial-studio/projects/*/rec/**/*.mp4
+tutorial-studio/projects/*/rec/**/*.webm
+tutorial-studio/projects/*/assets/**/*.mp4
+tutorial-studio/projects/*/assets/**/*.webm
+tutorial-studio/projects/*/assets/**/*.mov
+tutorial-studio/projects/*/assets/**/*.png
+tutorial-studio/projects/*/assets/**/*.jpg
+tutorial-studio/projects/*/thumb/*.png
+tutorial-studio/projects/*/thumb/*.jpg
 tutorial-studio/projects/*/voice/*.wav
+tutorial-studio/projects/*/shorts/*.mp4
 aitrends-2d-studio/projects/*/out/
 whatif-3d-studio/projects/*/out/
 tutorial-studio/assets/anim/*.mov
