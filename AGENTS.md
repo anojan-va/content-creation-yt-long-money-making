@@ -40,8 +40,8 @@ When running a full episode via `/swarm`, the **Coordinator (Channel Producer / 
 | **coordinator** | Channel Producer / Showrunner | `yt-channel-producer` | Episode brief, wave orchestration, human gates |
 | **niche-researcher** | Trend, Competitor & Fact Research | `tutorial-studio/tools/research.py` | `research.md` (≥3x outliers, verified facts) |
 | **scriptwriter** | Retention Script & Capture Planner | `yt-channel-producer` | `script.md`, `parts/p1..pN.txt`, `capture_list.json` |
-| **director** | Creative Director & Visual Showrunner | `.agents/agents/director.md` | `director_plan.md` (real-media-first, split-screens, varied designs, restrained SFX) |
-| **browser-screenshotter** | Live Web & UI Screenshot Capture | `web-capture`, `screenshot_browser.mjs` | `assets/screenshots/<id>.png`, `manifest.json` |
+| **director** | Creative Director & Visual Showrunner (shot plan before capture/editing: real media, split-screens, calendars, varied designs, restrained SFX) | `.agents/agents/director.md`, `fetch_v5_real_media.mjs`, `capture_v4_sources.mjs`, `page_capture.mjs` | `director_plan.md` / `director.md`, real-media `capture_list.json` |
+| **browser-screenshotter** | Real Media, Live Web & YouTube Capture | `web-capture`, `capture_v4_sources.mjs`, `fetch_v5_real_media.mjs`, `screenshot_browser.mjs` | `assets/screenshots/<id>.png`, `*_boxes.json`, live YouTube thumbs/Shorts |
 | **screen-recorder** | Automated 1080p Screen Recording | `web-capture`, `record_browser.mjs` | `assets/recordings/<id>.mp4`, `.events.json` |
 | **voice** | Narration & Whisper Timing Producer | `yt-video-editor`, `voice.py` | `voice/<id>.wav`, `voice/sections.json` |
 | **motion-designer** | UI Callouts, Charts, Blurs & B-Roll | `yt-video-editor`, `motion.py`, `anim_render.mjs`, `shot_render.mjs` | `assets/motion/`, `assets/shots/`, blurred `uploads/` |
@@ -58,7 +58,7 @@ When running a full episode via `/swarm`, the **Coordinator (Channel Producer / 
    - *Human Gate 1 (optional):* Approve script, director's plan, factual claims, and tool list; drop any private/logged-in dashboard clips or screenshots into `projects/<slug>/uploads/`.
 2. **Wave 2 — Parallel Production (4 agents concurrently):** `voice` (sequential TTS calls) + `browser-screenshotter` + `screen-recorder` + `packaging` (draft titles/concepts).
 3. **Wave 3 — Enhancement & Independent QA Gate (Parallel + Feedback Loop):** `motion-designer` builds zooms, charts, cards, and privacy blurs; `qa-inspector` audits every screenshot and recording at full resolution and rejects defective assets back to `browser-screenshotter` / `screen-recorder` until 100% pass.
-4. **Wave 4 — Edit, Stills QA & Part Rendering:** `editor` builds `edit.json` and renders `--stills` → `qa-inspector` checks `build/stills_sheet.png` → `editor` renders 5–8 reviewable parts (`part1.mp4`..`partN.mp4`).
+4. **Wave 4 — Director Pass, Edit, Stills QA & Part Rendering:** `director` writes `director.md` (shot plan) first; then `editor` builds `edit.json` from it and renders `--stills` → `qa-inspector` checks `build/stills_sheet.png` → `editor` renders 5–8 reviewable parts (`part1.mp4`..`partN.mp4`).
    - *Human Gate 2:* Owner reviews parts and flags any targeted fixes.
 5. **Wave 5 — Final Merge & Packaging (Parallel):** `editor` fixes only flagged parts and merges final 1080p master → `qa-inspector` runs final loudness (−14 to −15 LUFS), sync, and compliance check → `packaging` finalizes chapter timestamps in `metadata.md` and 3 thumbnails.
    - *Human Gate 3:* Owner selects final thumbnail and title.
