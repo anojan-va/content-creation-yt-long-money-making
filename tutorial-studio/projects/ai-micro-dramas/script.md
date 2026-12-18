@@ -122,8 +122,8 @@ And the knock on the door gets its own hit.
 <!-- VISUAL: Claude Code terminal (real recording): "render episode one, 9:16" → contact sheet of shots → progress → MP4 in folder. -->
 Then I tell Claude: render episode one, vertical, nine by sixteen.
 It builds the scenes, times every line to the voice, puts captions in the safe zone, and exports the video.
-On my machine, that took [[RESULT: real render time]].
-Total cost in tools: zero.
+And it all renders right on my own computer.
+Total cost in tools? Zero.
 The only thing you need is your Claude account.
 
 ## result | Episode One: Wrong Number
