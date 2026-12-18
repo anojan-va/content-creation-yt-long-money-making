@@ -528,6 +528,8 @@ def section_music(mus, plan, total, bdir, P):
                 want = float(spec.get("after_drop_from", s0 + d1))
                 r0 = min(beats, key=lambda b: abs(b - want))  # come back on a beat
                 add(src, r0, D - d1 + 1.0, a + d1, 0.05, 1.0, gain + float(spec.get("after_drop_gain_db", 1.5)))
+            elif i == len(plan) - 1:  # last section: fade out inside the video, not after it
+                add(src, s0, D, a, fin, min(2.2, D / 3), gain)
             else:
                 add(src, s0, D + 1.0, a, fin, 1.0, gain)
             print(f"  music [{pe['sid']}] {os.path.basename(src)} from {s0:.2f}s (beat-synced)")

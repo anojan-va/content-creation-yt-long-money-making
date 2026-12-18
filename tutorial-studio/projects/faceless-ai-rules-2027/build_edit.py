@@ -273,8 +273,12 @@ def at(sid, cue):
     raise SystemExit(f"[{sid}] cue '{cue}' not found")
 
 
+DROP = {"cta"}  # user: the video ends after "next" (no next-video talk); the outro holds on the last visual
+LAST = [k for k in S if k not in DROP][-1]
 tl = []
 for sid, vis in S.items():
+    if sid in DROP:
+        continue
     starts = [at(sid, c) for c, _ in vis]
     ws = secs[sid]["words"]
     for (c, v), s0 in zip(vis, starts):
@@ -287,7 +291,7 @@ for sid, vis in S.items():
             v["dur"] = round(starts[k + 1] - starts[k], 3)
             assert v["dur"] >= 1.2, (sid, k, v["dur"])
         out.append(v)
-    tl.append({"section": sid, "pad": 0.35, "visuals": out})
+    tl.append({"section": sid, "pad": 1.8 if sid == LAST else 0.35, "visuals": out})
 cfg = json.load(open("edit.json"))
 cfg.update({"captions": {"enabled": True, "size": 60}, "sfx_gain_db": -7, "music": {"mood": "mystery", "intensity": 0.35, "volume_db": -21,
     # a mood per section, following the story; the music cuts out right before the two reveals

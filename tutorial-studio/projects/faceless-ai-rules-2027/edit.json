@@ -2061,7 +2061,7 @@
   },
   {
    "section": "next",
-   "pad": 0.35,
+   "pad": 1.8,
    "visuals": [
     {
      "type": "motion",
@@ -2170,37 +2170,6 @@
        "sfx": ""
       }
      ]
-    }
-   ]
-  },
-  {
-   "section": "cta",
-   "pad": 0.35,
-   "visuals": [
-    {
-     "type": "motion",
-     "layout": "cta",
-     "text": "Free skill file *in the description*",
-     "sub": "Next: build a 2D explainer with Claude",
-     "t_click": "w:subscribe",
-     "items": [
-      {
-       "src": "assets/real/f_stickman_3.jpg"
-      },
-      {
-       "src": "assets/real/f_whatif_6.jpg"
-      },
-      {
-       "src": "assets/real/f_manim_6.jpg"
-      }
-     ],
-     "sfx": false,
-     "tr": "circleopen",
-     "fx": {
-      "punch": [
-       "w:free"
-      ]
-     }
     }
    ]
   }
