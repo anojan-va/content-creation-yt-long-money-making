@@ -222,30 +222,33 @@ S = {
  ],
  # ---------------- P5
  "deadline": [
-  (0, M(layout="calendar", style="tearoff", **{"from": "2026-12-15", "to": "2027-02-01"}, pages=15, t=0.5, t_end="w:coming", palette="red")),
-  ("from", M(layout="browser", src=PG + "sej.png", palette="dark", t_zoom=0.3, cursor=False, sfx=False, **CUT,
-        steps=[{"find": Q["sej_new"], "t_hl": "w:8", "zoom": 1.6}])),
-  ("8", M(layout="split", style="rows", palette="blue", header={"text": "New channels · *from Feb 1, 2027*", "t": 0.05}, sfx=["impact"], **CUT, panels=[
+  (0, M(layout="calendar", style="tearoff", **{"from": "2026-12-15", "to": "2027-02-01"}, pages=15, t=0.5, t_end="w:coming", palette="red", tr="fadeblack", fx={"punch": ["w:deadline"]})),
+  ("from", M(layout="browser", src=PG + "sej.png", palette="dark", t_zoom=0.3, cursor=False, sfx=False, tr="zoomin", fx={"punch": ["w:double"]},
+        steps=[{"find": Q["sej_new"], "t_hl": "w:double", "zoom": 1.6}])),
+  ("8", M(layout="split", style="rows", palette="blue", header={"text": "New channels · *from Feb 1, 2027*", "t": 0.05}, sfx=["impact"], tr="wipeleft", fx={"punch": ["w:hours", "w:views"]}, panels=[
       {"value": 4000, "from": 4000, "label": "Watch hours", "sub": "last 365 days", "t": 0.05, "tone": "blue", "to": {"value": 8000, "t": "w:hours", "badge": "2X", "old_text": "4,000"}},
       {"value": 10, "from": 10, "suffix": "M", "label": "Shorts views", "sub": "last 90 days", "t": 0.2, "tone": "blue", "to": {"value": 20, "t": "w:20", "badge": "2X", "old_text": "10"}}])),
-  ("and", M(layout="browser", src=PG + "sej.png", palette="blue", t_zoom=0.2, cursor=False, sfx=False, **CUT,
+  ("and", M(layout="browser", src=PG + "sej.png", palette="blue", t_zoom=0.2, cursor=False, sfx=False, tr="slideleft", fx={"punch": ["w:terms"]},
         steps=[{"find": Q["sej_jan"], "t_hl": "w:january", "zoom": 1.9}])),
-  ("so", M(layout="kinetic", text="Harder to *get in.*\nHarder to *stay in.*", palette="dark", sync=True, style="up", sfx=False, **CUT)),
-  ("if#2", M(layout="kinetic", text="Fix it *before*\nyou apply.", palette="paper", sync=True, style="type", sfx=False, **CUT)),
+  ("so", M(layout="kinetic", text="Harder to *get in.*\nHarder to *stay in.*", palette="dark", sync=True, style="up", sfx=False, tr="pixelize", fx={"punch": ["w:harder", "w:review"]})),
+  ("if#2", M(layout="kinetic", text="Fix it *before*\nyou apply.", palette="paper", sync=True, style="type", sfx=False, tr="fadewhite", fx={"punch": ["w:before"], "flash": ["w:before"]},
+        callouts=[{"text": "Fixing yours? Tell me *below*", "t": "w:email", "pos": "bottom", "dur": 1.4, "style": "pill", "sfx": "pop"}])),
  ],
  "next": [
-  (0, M(layout="media", src=CL + "plan.mp4", move="push", label="How I build mine", captions=False, sfx=False)),
-  ("a", M(layout="split", style="cols", palette="dark", sfx=False, **CUT, panels=[
+  (0, M(layout="media", src=CL + "plan.mp4", move="push", label="How I build mine", captions=False, sfx=False, tr="hblur", fx={"punch": ["w:code"]},
+        callouts=[{"text": "Built from *code*", "t": "w:built", "pos": "top-right", "dur": 1.8, "style": "tag", "sfx": ""}])),
+  ("a", M(layout="split", style="cols", palette="dark", sfx=False, tr="slideup", fx={"punch": ["w:story"]}, panels=[
       {"src": FR("plan", 3), "dim": .2, "label": "Script", "t": "w:script", "tone": "white"},
       {"src": FR("code", 3), "dim": .2, "label": "Shot plan", "t": "w:shot", "tone": "amber"},
       {"src": FR("stickman", 6), "dim": .1, "label": "Scenes rendered", "t": "w:scenes", "tone": "green"}])),
   ("no", M(layout="wall", srcs=[FR(k, p) for k in ("stickman", "whatif", "manim", "physics", "pixelfx", "stick2") for p in (3, 6)],
         tile_aspect=16 / 9, cols=4, rows=3, intro="zoomout", zoom_index=5, t_zoom=1.6, copy=False, palette="dark",
-        title="No two *look the same*", captions=False, sfx=False, **CUT)),
+        title="No two *look the same*", captions=False, sfx=False, tr="zoomin", fx={"punch": ["w:scripts"]},
+        callouts=[{"text": "Start *here* in 2027", "t": "w:start", "pos": "bottom", "dur": 2.2, "style": "pill", "sfx": ""}])),
  ],
  "cta": [
   (0, M(layout="cta", text="Free skill file *in the description*", sub="Next: build a 2D explainer with Claude", t_click="w:subscribe",
-        items=[{"src": FR("stickman", 3)}, {"src": FR("whatif", 6)}, {"src": FR("manim", 6)}], sfx=False)),
+        items=[{"src": FR("stickman", 3)}, {"src": FR("whatif", 6)}, {"src": FR("manim", 6)}], sfx=False, tr="circleopen", fx={"punch": ["w:free"]})),
  ],
 }
 
@@ -294,14 +297,17 @@ cfg.update({"captions": {"enabled": True, "size": 60}, "sfx_gain_db": -7, "music
                  "review": {"file": "assets/music/nerves.mp3", "from": 60},                                  # Kevin MacLeod, CC BY 4.0
                  "fail": {"file": "assets/music/hit_the_streets.mp3", "from": 5, "after_drop_from": 50},     # Kevin MacLeod, CC BY 4.0
                  "pass": {"file": "assets/music/inspired.mp3", "from": 30, "after_drop_from": 100},          # Kevin MacLeod, CC BY 4.0
-                 "test": {"file": "assets/music/klockworx.mp3", "from": 15, "after_drop_from": 60},          # Kevin MacLeod, CC BY 4.0 "deadline": {"mood": "epic", "intensity": 0.4},
-                 "next": {"mood": "wonder", "intensity": 0.4}, "cta": {"mood": "triumph", "intensity": 0.4}},
+                 "test": {"file": "assets/music/klockworx.mp3", "from": 15, "after_drop_from": 60},          # Kevin MacLeod, CC BY 4.0
+                 "deadline": {"file": "assets/music/impending_boom.mp3", "from": 10, "gain_db": 5, "after_drop_from": 60, "after_drop_gain_db": 6.5},  # Kevin MacLeod, CC BY 4.0
+                 "next": {"file": "assets/music/presenterator.mp3", "from": 5, "gain_db": -4},                  # Kevin MacLeod, CC BY 4.0
+                 "cta": {"file": "assets/music/presenterator.mp3", "from": 22, "gain_db": -4}},                  # Kevin MacLeod, CC BY 4.0
     "drops": [{"section": "hook", "at": "w:but", "lead": 0.35, "dur": 1.5},
               {"section": "proof", "at": "w:none", "lead": 0.9, "dur": 1.3},
               {"section": "rules", "at": "w:substance", "lead": 0.5, "dur": 7.0},
               {"section": "fail", "at": "w:none", "lead": 0.6, "dur": 1.3},
               {"section": "pass", "at": "w:secret", "lead": 0.6, "dur": 1.1},
-              {"section": "test", "at": "w:go", "lead": 0.5, "dur": 1.2}]}, "sfx": True,
+              {"section": "test", "at": "w:go", "lead": 0.5, "dur": 1.2},
+              {"section": "deadline", "at": "w:time#2", "lead": 0.4, "dur": 0.9}]}, "sfx": True,
             "brand": {"accent": "#FFD400", "accent2": "#22C55E", "channel": ""}, "grade": {"grain": 3, "vignette": True}, "timeline": tl})
 cfg["voice"]["provider"] = "recorded"
 json.dump(cfg, open("edit.json", "w"), indent=1, ensure_ascii=False)

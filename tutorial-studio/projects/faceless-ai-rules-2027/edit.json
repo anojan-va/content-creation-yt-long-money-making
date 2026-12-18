@@ -63,13 +63,22 @@
     "from": 15,
     "after_drop_from": 60
    },
+   "deadline": {
+    "file": "assets/music/impending_boom.mp3",
+    "from": 10,
+    "gain_db": 5,
+    "after_drop_from": 60,
+    "after_drop_gain_db": 6.5
+   },
    "next": {
-    "mood": "wonder",
-    "intensity": 0.4
+    "file": "assets/music/presenterator.mp3",
+    "from": 5,
+    "gain_db": -4
    },
    "cta": {
-    "mood": "triumph",
-    "intensity": 0.4
+    "file": "assets/music/presenterator.mp3",
+    "from": 22,
+    "gain_db": -4
    }
   },
   "drops": [
@@ -108,6 +117,12 @@
     "at": "w:go",
     "lead": 0.5,
     "dur": 1.2
+   },
+   {
+    "section": "deadline",
+    "at": "w:time#2",
+    "lead": 0.4,
+    "dur": 0.9
    }
   ]
  },
@@ -1891,7 +1906,13 @@
      "t": 0.5,
      "t_end": "w:coming",
      "palette": "red",
-     "dur": 3.99
+     "tr": "fadeblack",
+     "fx": {
+      "punch": [
+       "w:deadline"
+      ]
+     },
+     "dur": 3.17
     },
     {
      "type": "motion",
@@ -1901,15 +1922,20 @@
      "t_zoom": 0.3,
      "cursor": false,
      "sfx": false,
-     "tr": "cut",
+     "tr": "zoomin",
+     "fx": {
+      "punch": [
+       "w:double"
+      ]
+     },
      "steps": [
       {
        "find": "New creators will need at least 1,000 subscribers and either 8,000 qualified watch hours in the past year or 20 million qualified Shorts views in the last 90 days.",
-       "t_hl": "w:8",
+       "t_hl": "w:double",
        "zoom": 1.6
       }
      ],
-     "dur": 7.6
+     "dur": 6.16
     },
     {
      "type": "motion",
@@ -1923,7 +1949,13 @@
      "sfx": [
       "impact"
      ],
-     "tr": "cut",
+     "tr": "wipeleft",
+     "fx": {
+      "punch": [
+       "w:hours",
+       "w:views"
+      ]
+     },
      "panels": [
       {
        "value": 4000,
@@ -1955,7 +1987,7 @@
        }
       }
      ],
-     "dur": 4.68
+     "dur": 3.78
     },
     {
      "type": "motion",
@@ -1965,7 +1997,12 @@
      "t_zoom": 0.2,
      "cursor": false,
      "sfx": false,
-     "tr": "cut",
+     "tr": "slideleft",
+     "fx": {
+      "punch": [
+       "w:terms"
+      ]
+     },
      "steps": [
       {
        "find": "Current partners have until January 31, 2027 to accept three sets of terms in YouTube Studio.",
@@ -1973,7 +2010,7 @@
        "zoom": 1.9
       }
      ],
-     "dur": 5.96
+     "dur": 4.76
     },
     {
      "type": "motion",
@@ -1983,8 +2020,14 @@
      "sync": true,
      "style": "up",
      "sfx": false,
-     "tr": "cut",
-     "dur": 5.76
+     "tr": "pixelize",
+     "fx": {
+      "punch": [
+       "w:harder",
+       "w:review"
+      ]
+     },
+     "dur": 5.02
     },
     {
      "type": "motion",
@@ -1994,7 +2037,25 @@
      "sync": true,
      "style": "type",
      "sfx": false,
-     "tr": "cut"
+     "tr": "fadewhite",
+     "fx": {
+      "punch": [
+       "w:before"
+      ],
+      "flash": [
+       "w:before"
+      ]
+     },
+     "callouts": [
+      {
+       "text": "Fixing yours? Tell me *below*",
+       "t": "w:email",
+       "pos": "bottom",
+       "dur": 1.4,
+       "style": "pill",
+       "sfx": "pop"
+      }
+     ]
     }
    ]
   },
@@ -2010,7 +2071,23 @@
      "label": "How I build mine",
      "captions": false,
      "sfx": false,
-     "dur": 5.15
+     "tr": "hblur",
+     "fx": {
+      "punch": [
+       "w:code"
+      ]
+     },
+     "callouts": [
+      {
+       "text": "Built from *code*",
+       "t": "w:built",
+       "pos": "top-right",
+       "dur": 1.8,
+       "style": "tag",
+       "sfx": ""
+      }
+     ],
+     "dur": 3.63
     },
     {
      "type": "motion",
@@ -2018,7 +2095,12 @@
      "style": "cols",
      "palette": "dark",
      "sfx": false,
-     "tr": "cut",
+     "tr": "slideup",
+     "fx": {
+      "punch": [
+       "w:story"
+      ]
+     },
      "panels": [
       {
        "src": "assets/real/f_plan_3.jpg",
@@ -2042,7 +2124,7 @@
        "tone": "green"
       }
      ],
-     "dur": 4.8
+     "dur": 4.52
     },
     {
      "type": "motion",
@@ -2072,7 +2154,22 @@
      "title": "No two *look the same*",
      "captions": false,
      "sfx": false,
-     "tr": "cut"
+     "tr": "zoomin",
+     "fx": {
+      "punch": [
+       "w:scripts"
+      ]
+     },
+     "callouts": [
+      {
+       "text": "Start *here* in 2027",
+       "t": "w:start",
+       "pos": "bottom",
+       "dur": 2.2,
+       "style": "pill",
+       "sfx": ""
+      }
+     ]
     }
    ]
   },
@@ -2097,7 +2194,13 @@
        "src": "assets/real/f_manim_6.jpg"
       }
      ],
-     "sfx": false
+     "sfx": false,
+     "tr": "circleopen",
+     "fx": {
+      "punch": [
+       "w:free"
+      ]
+     }
     }
    ]
   }

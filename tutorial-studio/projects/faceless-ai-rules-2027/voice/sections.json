@@ -3953,8 +3953,6 @@
     "id": "pass",
     "title": "4 AI Styles Still Getting Paid",
     "text": "Okay, here's the good part. These four styles use AI heavily and still fit the policy, because each video is different by design. Style one: code-rendered 2D explainers. Not a template you fill in. You write the script, and every scene is built for that story: stick figures, data overlays, diagrams. Change the topic and the whole video changes, because the visuals come from the script, not from a preset. Style two: 3D \"what if\" and science stories. A real question, a fact-checked script, and a 3D world built for that one scenario. \"What if the Moon disappeared\" and \"what if Earth stopped spinning\" can't look the same, because the physics isn't the same. Style three: walkthroughs and tutorials. Like this one. Your screen, your process, your mistakes, your fixes. AI helps you make it, but the value is that you're showing how. Nobody can template your exact workflow. Style four: research-led faceless commentary. Documentary-style videos where you bring the sources and the opinion. Real documents on screen, real dates, your take. That's exactly the \"narrative, commentary, or educational value\" the policy keeps asking for. Different looks, same secret. Every one of these has a human decision you can see in the video.",
-    "source": "rec_file",
-    "dur": 77.32,
     "words": [
       {
         "w": "Okay,",
@@ -4992,14 +4990,14 @@
         "e": 77.04
       }
     ],
+    "dur": 77.32,
+    "source": "rec_file",
     "wav": "voice/pass.wav"
   },
   {
     "id": "test",
     "title": "The 5-Videos-In-A-Row Test",
     "text": "So how do you know if your channel is safe? Do this test tonight. It takes five minutes. Open your channel and play your last five videos back to back, like a reviewer would. Then ask four questions. One. If I swapped the titles, would anyone notice? Two. Does each video have its own story, with a start, a middle and a payoff? Three. Can I point to a choice I made in every video: the script, the research, the commentary? Four. Is there an AI person giving health, money or legal advice? If yes, that has to go. And one more thing, because a lot of people are scared of it. The AI label. If your video shows realistic AI people or events, you have to tick \"altered content\" when you upload. YouTube says that label alone doesn't change whether a video can earn money. Hiding it is the risky move, not using it.",
-    "source": "rec_file",
-    "dur": 49.1,
     "words": [
       {
         "w": "So",
@@ -5777,961 +5775,958 @@
         "e": 48.9
       }
     ],
+    "dur": 49.1,
+    "source": "rec_file",
     "wav": "voice/test.wav"
   },
   {
     "id": "deadline",
     "title": "What Changes On February 1st, 2027",
     "text": "Now, the timing, because there's a deadline coming. From February first, twenty twenty-seven, new channels applying to the Partner Program will need double the watch time: eight thousand hours, or twenty million Shorts views. And if you're already in, you'll need to accept the new terms by January thirty-first. So getting in is harder, and staying in means passing the review we just talked about. If you're going to fix your channel, now's the time, before you apply, not after you get the email.",
+    "source": "rec_file",
+    "dur": 28.18,
     "words": [
       {
         "w": "Now,",
         "s": 0.0,
-        "e": 0.44
+        "e": 0.26
       },
       {
         "w": "the",
-        "s": 0.7,
-        "e": 0.82
+        "s": 0.5,
+        "e": 0.58
       },
       {
-        "w": "timing,",
-        "s": 0.82,
-        "e": 1.28
+        "w": "timing?",
+        "s": 0.58,
+        "e": 0.88
       },
       {
-        "w": "because",
-        "s": 1.86,
-        "e": 2.3
+        "w": "Because",
+        "s": 1.52,
+        "e": 1.88
       },
       {
         "w": "there's",
-        "s": 2.3,
-        "e": 2.62
+        "s": 1.88,
+        "e": 2.12
       },
       {
         "w": "a",
-        "s": 2.62,
-        "e": 2.72
+        "s": 2.12,
+        "e": 2.22
       },
       {
         "w": "deadline",
-        "s": 2.72,
-        "e": 2.96
+        "s": 2.22,
+        "e": 2.42
       },
       {
         "w": "coming.",
-        "s": 2.96,
-        "e": 3.36
+        "s": 2.42,
+        "e": 2.76
       },
       {
         "w": "From",
-        "s": 4.14,
-        "e": 4.34
+        "s": 3.32,
+        "e": 3.46
       },
       {
         "w": "February",
-        "s": 4.34,
-        "e": 4.8
+        "s": 3.46,
+        "e": 3.74
       },
       {
         "w": "1st,",
-        "s": 4.8,
-        "e": 5.48
+        "s": 3.74,
+        "e": 4.38
       },
       {
         "w": "2027,",
-        "s": 5.48,
-        "e": 6.4
+        "s": 4.42,
+        "e": 5.18
       },
       {
         "w": "new",
-        "s": 7.06,
-        "e": 7.32
+        "s": 5.72,
+        "e": 5.84
       },
       {
         "w": "channels",
-        "s": 7.32,
-        "e": 7.72
+        "s": 5.84,
+        "e": 6.14
       },
       {
         "w": "applying",
-        "s": 7.72,
-        "e": 8.22
+        "s": 6.14,
+        "e": 6.52
       },
       {
         "w": "to",
-        "s": 8.22,
-        "e": 8.42
+        "s": 6.52,
+        "e": 6.68
       },
       {
         "w": "the",
-        "s": 8.42,
-        "e": 8.52
+        "s": 6.68,
+        "e": 6.76
       },
       {
-        "w": "Partner",
-        "s": 8.52,
-        "e": 8.76
+        "w": "partner",
+        "s": 6.76,
+        "e": 6.98
       },
       {
-        "w": "Program",
-        "s": 8.76,
-        "e": 9.14
+        "w": "program",
+        "s": 6.98,
+        "e": 7.44
       },
       {
         "w": "will",
-        "s": 9.14,
-        "e": 9.76
+        "s": 7.44,
+        "e": 7.64
       },
       {
         "w": "need",
-        "s": 9.76,
-        "e": 9.94
+        "s": 7.64,
+        "e": 7.78
       },
       {
         "w": "double",
-        "s": 9.94,
-        "e": 10.4
+        "s": 7.78,
+        "e": 8.08
       },
       {
         "w": "the",
-        "s": 10.4,
-        "e": 10.7
+        "s": 8.08,
+        "e": 8.24
       },
       {
         "w": "watch",
-        "s": 10.7,
-        "e": 10.96
+        "s": 8.24,
+        "e": 8.46
       },
       {
         "w": "time,",
-        "s": 10.96,
-        "e": 11.26
+        "s": 8.46,
+        "e": 8.72
       },
       {
         "w": "8",
-        "s": 11.74,
-        "e": 11.94
+        "s": 9.48,
+        "e": 9.82
       },
       {
         "w": ",000",
-        "s": 11.94,
-        "e": 12.52
+        "s": 9.82,
+        "e": 10.14
       },
       {
         "w": "hours,",
-        "s": 12.52,
-        "e": 12.88
+        "s": 10.14,
+        "e": 10.46
       },
       {
         "w": "or",
-        "s": 13.44,
-        "e": 13.76
+        "s": 11.24,
+        "e": 11.4
       },
       {
         "w": "20",
-        "s": 13.76,
-        "e": 14.28
+        "s": 11.4,
+        "e": 11.72
       },
       {
         "w": "million",
-        "s": 14.28,
-        "e": 14.68
+        "s": 11.72,
+        "e": 12.04
       },
       {
         "w": "shorts",
-        "s": 14.68,
-        "e": 15.04
+        "s": 12.04,
+        "e": 12.32
       },
       {
         "w": "views.",
-        "s": 15.04,
-        "e": 15.38
+        "s": 12.32,
+        "e": 12.64
       },
       {
         "w": "And",
-        "s": 16.42,
-        "e": 16.74
+        "s": 13.26,
+        "e": 13.42
       },
       {
         "w": "if",
-        "s": 16.74,
-        "e": 16.88
+        "s": 13.42,
+        "e": 13.52
       },
       {
         "w": "you're",
-        "s": 16.88,
-        "e": 17.0
+        "s": 13.52,
+        "e": 13.66
       },
       {
         "w": "already",
-        "s": 17.0,
-        "e": 17.3
+        "s": 13.66,
+        "e": 14.02
       },
       {
         "w": "in,",
-        "s": 17.3,
-        "e": 17.56
+        "s": 14.02,
+        "e": 14.28
       },
       {
         "w": "you'll",
-        "s": 18.04,
-        "e": 18.22
+        "s": 14.66,
+        "e": 14.84
       },
       {
         "w": "need",
-        "s": 18.22,
-        "e": 18.34
+        "s": 14.84,
+        "e": 14.98
       },
       {
         "w": "to",
-        "s": 18.34,
-        "e": 18.48
+        "s": 14.98,
+        "e": 15.12
       },
       {
         "w": "accept",
-        "s": 18.48,
-        "e": 18.88
+        "s": 15.12,
+        "e": 15.44
       },
       {
         "w": "the",
-        "s": 18.88,
-        "e": 19.08
+        "s": 15.44,
+        "e": 15.6
       },
       {
         "w": "new",
-        "s": 19.08,
-        "e": 19.22
+        "s": 15.6,
+        "e": 15.76
       },
       {
         "w": "terms",
-        "s": 19.22,
-        "e": 19.56
+        "s": 15.76,
+        "e": 16.06
       },
       {
         "w": "by",
-        "s": 19.56,
-        "e": 19.8
+        "s": 16.06,
+        "e": 16.32
       },
       {
         "w": "January",
-        "s": 19.8,
-        "e": 20.2
+        "s": 16.32,
+        "e": 16.66
       },
       {
         "w": "31st.",
-        "s": 20.2,
-        "e": 21.26
+        "s": 16.66,
+        "e": 17.64
       },
       {
         "w": "So",
-        "s": 22.38,
-        "e": 22.7
+        "s": 18.02,
+        "e": 18.24
       },
       {
         "w": "getting",
-        "s": 22.7,
-        "e": 23.06
+        "s": 18.24,
+        "e": 18.44
       },
       {
         "w": "in",
-        "s": 23.06,
-        "e": 23.34
+        "s": 18.44,
+        "e": 18.7
       },
       {
         "w": "is",
-        "s": 23.34,
-        "e": 23.56
+        "s": 18.7,
+        "e": 18.96
       },
       {
         "w": "harder,",
-        "s": 23.56,
-        "e": 23.88
+        "s": 18.96,
+        "e": 19.26
       },
       {
         "w": "and",
-        "s": 24.18,
-        "e": 24.54
+        "s": 19.74,
+        "e": 19.86
       },
       {
         "w": "staying",
-        "s": 24.54,
-        "e": 24.98
+        "s": 19.86,
+        "e": 20.18
       },
       {
         "w": "in",
-        "s": 24.98,
-        "e": 25.28
+        "s": 20.18,
+        "e": 20.46
       },
       {
         "w": "means",
-        "s": 25.28,
-        "e": 25.6
+        "s": 20.46,
+        "e": 20.7
       },
       {
         "w": "passing",
-        "s": 25.6,
-        "e": 25.96
+        "s": 20.7,
+        "e": 21.04
       },
       {
         "w": "the",
-        "s": 25.96,
-        "e": 26.18
+        "s": 21.04,
+        "e": 21.22
       },
       {
         "w": "review",
-        "s": 26.18,
-        "e": 26.44
+        "s": 21.22,
+        "e": 21.52
       },
       {
         "w": "we",
-        "s": 26.44,
-        "e": 26.62
+        "s": 21.52,
+        "e": 21.7
       },
       {
         "w": "just",
-        "s": 26.62,
-        "e": 26.8
+        "s": 21.7,
+        "e": 21.96
       },
       {
         "w": "talked",
-        "s": 26.8,
-        "e": 27.02
+        "s": 21.96,
+        "e": 22.24
       },
       {
         "w": "about.",
-        "s": 27.02,
-        "e": 27.28
+        "s": 22.24,
+        "e": 22.5
       },
       {
         "w": "If",
-        "s": 28.14,
-        "e": 28.64
+        "s": 23.04,
+        "e": 23.18
       },
       {
         "w": "you're",
-        "s": 28.64,
-        "e": 28.82
+        "s": 23.18,
+        "e": 23.3
       },
       {
         "w": "going",
-        "s": 28.82,
-        "e": 29.06
+        "s": 23.3,
+        "e": 23.46
       },
       {
         "w": "to",
-        "s": 29.06,
-        "e": 29.28
+        "s": 23.46,
+        "e": 23.6
       },
       {
         "w": "fix",
-        "s": 29.28,
-        "e": 29.52
+        "s": 23.6,
+        "e": 23.76
       },
       {
         "w": "your",
-        "s": 29.52,
-        "e": 29.7
+        "s": 23.76,
+        "e": 23.9
       },
       {
         "w": "channel,",
-        "s": 29.7,
-        "e": 30.08
+        "s": 23.9,
+        "e": 24.16
       },
       {
-        "w": "now",
-        "s": 30.34,
-        "e": 30.6
-      },
-      {
-        "w": "is",
-        "s": 30.6,
-        "e": 30.78
+        "w": "now's",
+        "s": 24.38,
+        "e": 24.58
       },
       {
         "w": "the",
-        "s": 30.78,
-        "e": 30.92
+        "s": 24.58,
+        "e": 24.66
       },
       {
-        "w": "time,",
-        "s": 30.92,
-        "e": 31.3
+        "w": "time.",
+        "s": 24.66,
+        "e": 24.94
       },
       {
-        "w": "before",
-        "s": 31.52,
-        "e": 31.94
+        "w": "Before",
+        "s": 24.94,
+        "e": 25.68
       },
       {
         "w": "you",
-        "s": 31.94,
-        "e": 32.26
+        "s": 25.68,
+        "e": 25.84
       },
       {
         "w": "apply,",
-        "s": 32.26,
-        "e": 32.58
+        "s": 25.84,
+        "e": 26.14
       },
       {
         "w": "not",
-        "s": 32.92,
-        "e": 33.06
+        "s": 26.54,
+        "e": 26.98
       },
       {
         "w": "after",
-        "s": 33.06,
-        "e": 33.6
+        "s": 26.98,
+        "e": 27.26
       },
       {
         "w": "you",
-        "s": 33.6,
-        "e": 33.78
+        "s": 27.26,
+        "e": 27.38
       },
       {
         "w": "get",
-        "s": 33.78,
-        "e": 33.92
+        "s": 27.38,
+        "e": 27.52
       },
       {
         "w": "the",
-        "s": 33.92,
-        "e": 34.02
+        "s": 27.52,
+        "e": 27.64
       },
       {
         "w": "email.",
-        "s": 34.02,
-        "e": 34.28
+        "s": 27.64,
+        "e": 27.84
       }
     ],
-    "dur": 34.707,
-    "source": "rec_file",
     "wav": "voice/deadline.wav"
   },
   {
     "id": "next",
     "title": "The Style I'm Betting On",
     "text": "Here's what I'm doing. Every video on this channel is built from code. A script, a shot plan, and scenes rendered for that one story. No two look the same, because no two scripts are the same. That's the style I'd start a faceless channel with in 2027.",
+    "source": "rec_file",
+    "dur": 14.74,
     "words": [
       {
         "w": "Here's",
         "s": 0.0,
-        "e": 0.66
+        "e": 0.24
       },
       {
         "w": "what",
-        "s": 0.66,
-        "e": 0.8
+        "s": 0.24,
+        "e": 0.34
       },
       {
         "w": "I'm",
-        "s": 0.8,
-        "e": 0.92
+        "s": 0.34,
+        "e": 0.44
       },
       {
         "w": "doing.",
-        "s": 0.92,
-        "e": 1.14
+        "s": 0.44,
+        "e": 0.62
       },
       {
         "w": "Every",
-        "s": 2.0,
-        "e": 2.52
+        "s": 1.2,
+        "e": 1.44
       },
       {
         "w": "video",
-        "s": 2.52,
-        "e": 2.9
+        "s": 1.44,
+        "e": 1.78
       },
       {
         "w": "on",
-        "s": 2.9,
-        "e": 3.1
+        "s": 1.78,
+        "e": 1.92
       },
       {
         "w": "this",
-        "s": 3.1,
-        "e": 3.24
+        "s": 1.92,
+        "e": 2.06
       },
       {
         "w": "channel",
-        "s": 3.24,
-        "e": 3.54
+        "s": 2.06,
+        "e": 2.32
       },
       {
         "w": "is",
-        "s": 3.54,
-        "e": 3.86
+        "s": 2.32,
+        "e": 2.52
       },
       {
         "w": "built",
-        "s": 3.86,
-        "e": 4.08
+        "s": 2.52,
+        "e": 2.7
       },
       {
         "w": "from",
-        "s": 4.08,
-        "e": 4.3
+        "s": 2.7,
+        "e": 2.88
       },
       {
-        "w": "code,",
-        "s": 4.3,
-        "e": 4.68
+        "w": "code.",
+        "s": 2.88,
+        "e": 3.18
       },
       {
-        "w": "a",
-        "s": 5.3,
-        "e": 5.4
+        "w": "A",
+        "s": 3.78,
+        "e": 3.88
       },
       {
         "w": "script,",
-        "s": 5.4,
-        "e": 5.66
+        "s": 3.88,
+        "e": 4.18
       },
       {
         "w": "a",
-        "s": 6.16,
-        "e": 6.28
+        "s": 4.76,
+        "e": 4.86
       },
       {
         "w": "shot",
-        "s": 6.28,
-        "e": 6.58
+        "s": 4.86,
+        "e": 5.16
       },
       {
         "w": "plan,",
-        "s": 6.58,
-        "e": 6.84
+        "s": 5.16,
+        "e": 5.46
       },
       {
         "w": "and",
-        "s": 7.24,
-        "e": 7.34
+        "s": 5.86,
+        "e": 6.02
       },
       {
         "w": "scenes",
-        "s": 7.34,
-        "e": 7.6
+        "s": 6.02,
+        "e": 6.3
       },
       {
         "w": "rendered",
-        "s": 7.6,
-        "e": 8.0
+        "s": 6.3,
+        "e": 6.7
       },
       {
         "w": "for",
-        "s": 8.0,
-        "e": 8.26
+        "s": 6.7,
+        "e": 6.96
       },
       {
         "w": "that",
-        "s": 8.26,
-        "e": 8.54
+        "s": 6.96,
+        "e": 7.12
       },
       {
         "w": "one",
-        "s": 8.54,
-        "e": 8.84
+        "s": 7.12,
+        "e": 7.34
       },
       {
         "w": "story.",
-        "s": 8.84,
-        "e": 9.32
+        "s": 7.34,
+        "e": 7.76
       },
       {
         "w": "No",
-        "s": 10.1,
-        "e": 10.2
+        "s": 8.3,
+        "e": 8.48
       },
       {
         "w": "two",
-        "s": 10.2,
-        "e": 10.36
+        "s": 8.48,
+        "e": 8.66
       },
       {
         "w": "look",
-        "s": 10.36,
-        "e": 10.5
+        "s": 8.66,
+        "e": 8.84
       },
       {
         "w": "the",
-        "s": 10.5,
-        "e": 10.66
+        "s": 8.84,
+        "e": 9.0
       },
       {
         "w": "same",
-        "s": 10.66,
-        "e": 10.92
+        "s": 9.0,
+        "e": 9.26
       },
       {
         "w": "because",
-        "s": 10.92,
-        "e": 11.34
+        "s": 9.26,
+        "e": 9.64
       },
       {
         "w": "no",
-        "s": 11.34,
-        "e": 11.64
+        "s": 9.64,
+        "e": 9.9
       },
       {
         "w": "two",
-        "s": 11.64,
-        "e": 11.84
+        "s": 9.9,
+        "e": 10.1
       },
       {
         "w": "scripts",
-        "s": 11.84,
-        "e": 12.12
+        "s": 10.1,
+        "e": 10.36
       },
       {
         "w": "are",
-        "s": 12.12,
-        "e": 12.42
+        "s": 10.36,
+        "e": 10.54
       },
       {
         "w": "the",
-        "s": 12.42,
-        "e": 12.58
+        "s": 10.54,
+        "e": 10.64
       },
       {
         "w": "same.",
-        "s": 12.58,
-        "e": 12.82
+        "s": 10.64,
+        "e": 10.9
       },
       {
         "w": "That's",
-        "s": 13.72,
-        "e": 14.24
+        "s": 11.26,
+        "e": 11.62
       },
       {
         "w": "the",
-        "s": 14.24,
-        "e": 14.38
+        "s": 11.62,
+        "e": 11.72
       },
       {
         "w": "style",
-        "s": 14.38,
-        "e": 14.58
+        "s": 11.72,
+        "e": 12.1
       },
       {
         "w": "I'd",
-        "s": 14.58,
-        "e": 14.8
+        "s": 12.1,
+        "e": 12.4
       },
       {
         "w": "start",
-        "s": 14.8,
-        "e": 14.96
+        "s": 12.4,
+        "e": 12.58
       },
       {
         "w": "a",
-        "s": 14.96,
-        "e": 15.12
+        "s": 12.58,
+        "e": 12.72
       },
       {
         "w": "faceless",
-        "s": 15.12,
-        "e": 15.5
+        "s": 12.72,
+        "e": 13.08
       },
       {
         "w": "channel",
-        "s": 15.5,
-        "e": 15.76
+        "s": 13.08,
+        "e": 13.36
       },
       {
         "w": "with",
-        "s": 15.76,
-        "e": 16.02
+        "s": 13.36,
+        "e": 13.58
       },
       {
         "w": "in",
-        "s": 16.02,
-        "e": 16.34
+        "s": 13.58,
+        "e": 13.68
       },
       {
         "w": "2027.",
-        "s": 16.34,
-        "e": 17.04
+        "s": 13.68,
+        "e": 14.34
       }
     ],
-    "dur": 17.533,
-    "source": "rec_file",
     "wav": "voice/next.wav"
   },
   {
     "id": "cta",
     "title": "Steal My Setup",
     "text": "In the next video I'll show you exactly how I build a 2D explainer like this with Claude, step by step, for free. And the skill file is in the description. If this saved your channel, or just saved you from starting the wrong one, subscribe. I'll see you in the next one.",
+    "source": "rec_file",
+    "dur": 14.4,
     "words": [
       {
         "w": "In",
         "s": 0.0,
-        "e": 0.3
+        "e": 0.14
       },
       {
         "w": "the",
-        "s": 0.3,
-        "e": 0.4
+        "s": 0.14,
+        "e": 0.2
       },
       {
         "w": "next",
-        "s": 0.4,
-        "e": 0.58
+        "s": 0.2,
+        "e": 0.34
       },
       {
         "w": "video,",
-        "s": 0.58,
-        "e": 0.9
+        "s": 0.34,
+        "e": 0.64
       },
       {
         "w": "I'll",
+        "s": 1.02,
+        "e": 1.18
+      },
+      {
+        "w": "show",
         "s": 1.18,
         "e": 1.34
       },
       {
-        "w": "show",
-        "s": 1.34,
-        "e": 1.54
-      },
-      {
         "w": "you",
-        "s": 1.54,
-        "e": 1.7
+        "s": 1.34,
+        "e": 1.46
       },
       {
         "w": "exactly",
-        "s": 1.7,
-        "e": 2.24
+        "s": 1.46,
+        "e": 1.76
       },
       {
         "w": "how",
-        "s": 2.24,
-        "e": 2.66
+        "s": 1.76,
+        "e": 2.1
       },
       {
         "w": "I",
-        "s": 2.66,
-        "e": 2.78
+        "s": 2.1,
+        "e": 2.22
       },
       {
         "w": "build",
-        "s": 2.78,
-        "e": 2.96
+        "s": 2.22,
+        "e": 2.42
       },
       {
         "w": "a",
-        "s": 2.96,
-        "e": 3.1
+        "s": 2.42,
+        "e": 2.58
       },
       {
         "w": "2D",
-        "s": 3.1,
-        "e": 3.42
+        "s": 2.58,
+        "e": 2.96
       },
       {
         "w": "explainer",
-        "s": 3.42,
-        "e": 3.94
+        "s": 2.96,
+        "e": 3.52
       },
       {
         "w": "like",
-        "s": 3.94,
-        "e": 4.1
+        "s": 3.52,
+        "e": 3.66
       },
       {
         "w": "this",
-        "s": 4.1,
-        "e": 4.32
+        "s": 3.66,
+        "e": 3.96
       },
       {
         "w": "with",
-        "s": 4.32,
-        "e": 4.46
+        "s": 3.96,
+        "e": 4.16
       },
       {
         "w": "Claude,",
-        "s": 4.46,
-        "e": 4.84
+        "s": 4.16,
+        "e": 4.68
       },
       {
         "w": "step",
+        "s": 4.86,
+        "e": 5.04
+      },
+      {
+        "w": "by",
         "s": 5.04,
-        "e": 5.28
+        "e": 5.22
       },
       {
-        "w": "-by",
-        "s": 5.28,
-        "e": 5.46
-      },
-      {
-        "w": "-step,",
-        "s": 5.46,
-        "e": 5.7
+        "w": "step,",
+        "s": 5.22,
+        "e": 5.54
       },
       {
         "w": "for",
-        "s": 6.08,
-        "e": 6.26
+        "s": 5.64,
+        "e": 5.78
       },
       {
-        "w": "free.",
-        "s": 6.26,
-        "e": 6.5
+        "w": "free,",
+        "s": 5.78,
+        "e": 6.06
       },
       {
-        "w": "And",
-        "s": 7.14,
-        "e": 7.26
+        "w": "and",
+        "s": 6.56,
+        "e": 6.7
       },
       {
         "w": "the",
-        "s": 7.26,
-        "e": 7.34
+        "s": 6.7,
+        "e": 6.76
       },
       {
         "w": "skill",
-        "s": 7.34,
-        "e": 7.54
+        "s": 6.76,
+        "e": 6.94
       },
       {
         "w": "file",
-        "s": 7.54,
-        "e": 7.82
+        "s": 6.94,
+        "e": 7.2
       },
       {
         "w": "is",
-        "s": 7.82,
-        "e": 8.1
+        "s": 7.2,
+        "e": 7.42
       },
       {
         "w": "in",
-        "s": 8.1,
-        "e": 8.18
+        "s": 7.42,
+        "e": 7.52
       },
       {
         "w": "the",
-        "s": 8.18,
-        "e": 8.26
+        "s": 7.52,
+        "e": 7.6
       },
       {
         "w": "description.",
-        "s": 8.26,
-        "e": 8.56
+        "s": 7.6,
+        "e": 7.9
       },
       {
         "w": "If",
-        "s": 9.46,
-        "e": 9.66
+        "s": 8.56,
+        "e": 8.68
       },
       {
         "w": "this",
-        "s": 9.66,
-        "e": 9.82
+        "s": 8.68,
+        "e": 8.86
       },
       {
         "w": "saved",
-        "s": 9.82,
-        "e": 10.04
+        "s": 8.86,
+        "e": 9.12
       },
       {
         "w": "your",
-        "s": 10.04,
-        "e": 10.14
+        "s": 9.12,
+        "e": 9.26
       },
       {
         "w": "channel,",
-        "s": 10.14,
-        "e": 10.42
+        "s": 9.26,
+        "e": 9.62
       },
       {
         "w": "or",
-        "s": 10.68,
-        "e": 10.8
+        "s": 10.14,
+        "e": 10.3
       },
       {
         "w": "just",
-        "s": 10.8,
-        "e": 11.12
+        "s": 10.3,
+        "e": 10.52
       },
       {
         "w": "saved",
-        "s": 11.12,
-        "e": 11.42
+        "s": 10.52,
+        "e": 10.78
       },
       {
         "w": "you",
-        "s": 11.42,
-        "e": 11.52
+        "s": 10.78,
+        "e": 10.88
       },
       {
         "w": "from",
-        "s": 11.52,
-        "e": 11.66
+        "s": 10.88,
+        "e": 11.04
       },
       {
         "w": "starting",
-        "s": 11.66,
-        "e": 11.94
+        "s": 11.04,
+        "e": 11.3
       },
       {
         "w": "the",
-        "s": 11.94,
-        "e": 12.08
+        "s": 11.3,
+        "e": 11.46
       },
       {
         "w": "wrong",
-        "s": 12.08,
-        "e": 12.26
+        "s": 11.46,
+        "e": 11.66
       },
       {
         "w": "one,",
-        "s": 12.26,
-        "e": 12.52
+        "s": 11.66,
+        "e": 11.9
       },
       {
         "w": "subscribe.",
-        "s": 12.9,
-        "e": 13.08
+        "s": 12.2,
+        "e": 12.44
       },
       {
         "w": "I'll",
-        "s": 13.88,
-        "e": 14.06
+        "s": 13.24,
+        "e": 13.44
       },
       {
         "w": "see",
-        "s": 14.06,
-        "e": 14.2
+        "s": 13.44,
+        "e": 13.58
       },
       {
         "w": "you",
-        "s": 14.2,
-        "e": 14.28
+        "s": 13.58,
+        "e": 13.68
       },
       {
         "w": "in",
-        "s": 14.28,
-        "e": 14.36
+        "s": 13.68,
+        "e": 13.74
       },
       {
         "w": "the",
-        "s": 14.36,
-        "e": 14.42
+        "s": 13.74,
+        "e": 13.82
       },
       {
         "w": "next",
-        "s": 14.42,
-        "e": 14.6
+        "s": 13.82,
+        "e": 13.98
       },
       {
         "w": "one.",
-        "s": 14.6,
-        "e": 14.76
+        "s": 13.98,
+        "e": 14.18
       }
     ],
-    "dur": 15.149,
-    "source": "rec_file",
     "wav": "voice/cta.wav"
   }
 ]
