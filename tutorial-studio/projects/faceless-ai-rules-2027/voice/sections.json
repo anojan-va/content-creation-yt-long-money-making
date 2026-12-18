@@ -1268,8 +1268,6 @@
     "id": "rules",
     "title": "What The Rule Actually Says",
     "text": "Most videos about this just scare you. So let's do something different and actually read the policy. It's public. The section is called inauthentic content. It used to be called \"repetitious content\". YouTube renamed it on July fifteenth, twenty twenty-five. In July this year they split it into three parts. Part one: generic or repetitive. YouTube's words: content that \"looks like it's made with a template, or that may feel repetitive to viewers after watching several videos in a row from the same channel.\" Part two: unsatisfying or off-putting. That includes videos that \"stitch together unrelated or inconsistent AI clips\" with no clear story. Part three is the one people miss: AI personas on sensitive topics. An AI \"doctor\" giving health advice. An AI podcast host giving you investment tips. Those don't get monetized. Full stop. And then there's the one sentence I want you to remember from this whole video. \"The substance of each video should be materially varied and deliver creative, educational, or other value.\" That's it. That's the test. Not \"did you use AI\". Did every video bring something new? In fact, the same page lists using AI to edit your scripts, or to generate a unique background visual, as allowed. And YouTube's trust and safety chief, Matt Halprin, put it like this in July: \"AI can actually allow people to make a lot of videos. Sometimes those videos are great.\"",
-    "source": "rec_file",
-    "dur": 85.62,
     "words": [
       {
         "w": "Most",
@@ -2442,14 +2440,14 @@
         "e": 85.26
       }
     ],
+    "dur": 85.62,
+    "source": "rec_file",
     "wav": "voice/rules.wav"
   },
   {
     "id": "review",
     "title": "How A Reviewer Sees Your Channel",
     "text": "Now here's how they actually check you, and this is where most faceless channels lose. A reviewer doesn't watch one video. The policy says they look at your channel's main theme, your most-viewed videos, your newest videos, the videos with the most watch time, your titles and descriptions, and your About section. And the reused content rule \"applies to your channel as a whole.\" So if your last thirty uploads look like the same video with the words swapped, it doesn't matter that one of them is great. The whole channel gets judged on the pattern.",
-    "source": "rec_file",
-    "dur": 29.301,
     "words": [
       {
         "w": "Now",
@@ -2937,1016 +2935,1018 @@
         "e": 28.26
       }
     ],
+    "dur": 29.301,
+    "source": "rec_file",
     "wav": "voice/review.wav"
   },
   {
     "id": "fail",
     "title": "5 Faceless Styles Getting Hit",
     "text": "So which styles are getting hit? From the policy text and the channels that went down, here are five. Number one: template story channels. Same plot, same voice, same music, new character names. Story channels that retell the same beat took some of the hardest hits in November. The rule they break: \"templated storylines.\" Number two: slideshow and scrolling-text videos. Stock images, a robot voice reading a Reddit post, no point of view. YouTube literally names \"image slideshows… or scrolling text with minimal or no narrative.\" Number three: random AI clip compilations. Ten generated clips that don't connect, stitched together because they look cool. That's the \"unrelated or inconsistent AI clips\" line, word for word. Number four: AI faces giving advice. The AI doctor, the AI finance guru, the AI lawyer. Even if the script is good, this category is out. Number five: reupload and compilation channels. Clips from shows, other creators, movie recaps with no real commentary. YouTube even says promoting other people's content doesn't count, \"even if you have permission.\" Notice what they have in common? None of them is banned because of AI. They're banned because you could swap any two videos and nobody would notice.",
+    "source": "rec_file",
+    "dur": 77.908,
     "words": [
       {
-        "w": "So,",
+        "w": "So",
         "s": 0.0,
-        "e": 0.48
+        "e": 0.2
       },
       {
         "w": "which",
-        "s": 0.66,
-        "e": 0.8
+        "s": 0.2,
+        "e": 0.36
       },
       {
         "w": "styles",
-        "s": 0.8,
-        "e": 1.08
+        "s": 0.36,
+        "e": 0.72
       },
       {
         "w": "are",
-        "s": 1.08,
-        "e": 1.28
+        "s": 0.72,
+        "e": 0.96
       },
       {
         "w": "getting",
-        "s": 1.28,
-        "e": 1.46
+        "s": 0.96,
+        "e": 1.12
       },
       {
         "w": "hit?",
-        "s": 1.46,
-        "e": 1.68
+        "s": 1.12,
+        "e": 1.32
       },
       {
         "w": "From",
-        "s": 2.26,
-        "e": 2.42
+        "s": 1.88,
+        "e": 1.98
       },
       {
         "w": "the",
-        "s": 2.42,
-        "e": 2.54
+        "s": 1.98,
+        "e": 2.1
       },
       {
         "w": "policy",
-        "s": 2.54,
-        "e": 2.82
+        "s": 2.1,
+        "e": 2.38
       },
       {
         "w": "text",
-        "s": 2.82,
-        "e": 3.14
+        "s": 2.38,
+        "e": 2.78
       },
       {
         "w": "and",
-        "s": 3.14,
-        "e": 3.46
+        "s": 2.78,
+        "e": 3.16
       },
       {
         "w": "the",
-        "s": 3.46,
-        "e": 3.58
+        "s": 3.16,
+        "e": 3.26
       },
       {
         "w": "channels",
-        "s": 3.58,
-        "e": 3.82
+        "s": 3.26,
+        "e": 3.52
       },
       {
         "w": "that",
-        "s": 3.82,
-        "e": 4.04
+        "s": 3.52,
+        "e": 3.7
       },
       {
         "w": "went",
-        "s": 4.04,
-        "e": 4.18
+        "s": 3.7,
+        "e": 3.86
       },
       {
         "w": "down,",
-        "s": 4.18,
-        "e": 4.48
+        "s": 3.86,
+        "e": 4.12
       },
       {
         "w": "here",
-        "s": 4.72,
-        "e": 4.92
+        "s": 4.42,
+        "e": 4.62
       },
       {
         "w": "are",
-        "s": 4.92,
-        "e": 5.1
+        "s": 4.62,
+        "e": 4.8
       },
       {
         "w": "five.",
-        "s": 5.1,
-        "e": 5.28
+        "s": 4.8,
+        "e": 5.14
       },
       {
         "w": "Number",
-        "s": 6.02,
-        "e": 6.18
+        "s": 5.76,
+        "e": 5.88
       },
       {
         "w": "one,",
-        "s": 6.18,
-        "e": 6.48
+        "s": 5.88,
+        "e": 6.18
       },
       {
         "w": "template",
-        "s": 6.9,
-        "e": 7.2
+        "s": 6.7,
+        "e": 7.04
       },
       {
         "w": "story",
-        "s": 7.2,
-        "e": 7.64
+        "s": 7.04,
+        "e": 7.42
       },
       {
         "w": "channels.",
-        "s": 7.64,
-        "e": 8.1
+        "s": 7.42,
+        "e": 7.9
       },
       {
         "w": "Same",
-        "s": 8.58,
-        "e": 8.86
+        "s": 8.44,
+        "e": 8.7
       },
       {
         "w": "plot,",
-        "s": 8.86,
-        "e": 9.2
+        "s": 8.7,
+        "e": 9.02
       },
       {
         "w": "same",
-        "s": 9.48,
-        "e": 9.7
+        "s": 9.7,
+        "e": 9.98
       },
       {
         "w": "voice,",
-        "s": 9.7,
-        "e": 10.08
+        "s": 9.98,
+        "e": 10.32
       },
       {
         "w": "same",
-        "s": 10.32,
-        "e": 10.48
+        "s": 11.04,
+        "e": 11.28
       },
       {
         "w": "music,",
-        "s": 10.48,
-        "e": 10.86
+        "s": 11.28,
+        "e": 11.62
       },
       {
         "w": "new",
-        "s": 11.26,
-        "e": 11.5
+        "s": 12.24,
+        "e": 12.42
       },
       {
         "w": "character",
-        "s": 11.5,
-        "e": 11.86
-      },
-      {
-        "w": "names.",
-        "s": 11.86,
-        "e": 12.3
-      },
-      {
-        "w": "Story",
-        "s": 12.7,
-        "e": 13.04
-      },
-      {
-        "w": "channels",
-        "s": 13.04,
-        "e": 13.34
-      },
-      {
-        "w": "that",
-        "s": 13.34,
-        "e": 13.52
-      },
-      {
-        "w": "retell",
-        "s": 13.52,
-        "e": 13.84
-      },
-      {
-        "w": "the",
-        "s": 13.84,
-        "e": 13.98
-      },
-      {
-        "w": "same",
-        "s": 13.98,
-        "e": 14.22
-      },
-      {
-        "w": "beat",
-        "s": 14.22,
-        "e": 14.44
-      },
-      {
-        "w": "took",
-        "s": 14.44,
-        "e": 14.78
-      },
-      {
-        "w": "some",
-        "s": 14.78,
-        "e": 14.96
-      },
-      {
-        "w": "of",
-        "s": 14.96,
-        "e": 15.1
-      },
-      {
-        "w": "the",
-        "s": 15.1,
-        "e": 15.18
-      },
-      {
-        "w": "hardest",
-        "s": 15.18,
-        "e": 15.6
-      },
-      {
-        "w": "hits",
-        "s": 15.6,
-        "e": 15.96
-      },
-      {
-        "w": "in",
-        "s": 15.96,
-        "e": 16.1
-      },
-      {
-        "w": "November.",
-        "s": 16.1,
-        "e": 16.4
-      },
-      {
-        "w": "The",
-        "s": 16.94,
-        "e": 17.14
-      },
-      {
-        "w": "rule",
-        "s": 17.14,
-        "e": 17.28
-      },
-      {
-        "w": "they",
-        "s": 17.28,
-        "e": 17.4
-      },
-      {
-        "w": "break?",
-        "s": 17.4,
-        "e": 17.58
-      },
-      {
-        "w": "Templated",
-        "s": 18.06,
-        "e": 18.4
-      },
-      {
-        "w": "storylines.",
-        "s": 18.4,
-        "e": 19.1
-      },
-      {
-        "w": "Number",
-        "s": 19.88,
-        "e": 20.24
-      },
-      {
-        "w": "two,",
-        "s": 20.24,
-        "e": 20.52
-      },
-      {
-        "w": "slideshow",
-        "s": 20.9,
-        "e": 21.62
-      },
-      {
-        "w": "and",
-        "s": 21.62,
-        "e": 21.78
-      },
-      {
-        "w": "scrolling",
-        "s": 21.78,
-        "e": 22.16
-      },
-      {
-        "w": "text",
-        "s": 22.16,
-        "e": 22.46
-      },
-      {
-        "w": "videos.",
-        "s": 22.46,
-        "e": 22.82
-      },
-      {
-        "w": "Stock",
-        "s": 23.4,
-        "e": 23.74
-      },
-      {
-        "w": "images,",
-        "s": 23.74,
-        "e": 24.04
-      },
-      {
-        "w": "a",
-        "s": 24.5,
-        "e": 24.62
-      },
-      {
-        "w": "robot",
-        "s": 24.62,
-        "e": 24.8
-      },
-      {
-        "w": "voice",
-        "s": 24.8,
-        "e": 25.2
-      },
-      {
-        "w": "reading",
-        "s": 25.2,
-        "e": 25.46
-      },
-      {
-        "w": "a",
-        "s": 25.46,
-        "e": 25.62
-      },
-      {
-        "w": "Reddit",
-        "s": 25.62,
-        "e": 25.74
-      },
-      {
-        "w": "post,",
-        "s": 25.74,
-        "e": 26.12
-      },
-      {
-        "w": "no",
-        "s": 26.56,
-        "e": 26.78
-      },
-      {
-        "w": "point",
-        "s": 26.78,
-        "e": 27.08
-      },
-      {
-        "w": "of",
-        "s": 27.08,
-        "e": 27.22
-      },
-      {
-        "w": "view.",
-        "s": 27.22,
-        "e": 27.46
-      },
-      {
-        "w": "YouTube",
-        "s": 27.98,
-        "e": 28.32
-      },
-      {
-        "w": "literally",
-        "s": 28.32,
-        "e": 28.78
+        "s": 12.42,
+        "e": 12.64
       },
       {
         "w": "names,",
-        "s": 28.78,
-        "e": 29.32
+        "s": 12.64,
+        "e": 13.06
       },
       {
-        "w": "image",
-        "s": 29.6,
-        "e": 29.82
+        "w": "story",
+        "s": 13.58,
+        "e": 13.98
       },
       {
-        "w": "slideshows",
-        "s": 29.82,
-        "e": 30.48
-      },
-      {
-        "w": "or",
-        "s": 30.48,
-        "e": 30.7
-      },
-      {
-        "w": "scrolling",
-        "s": 30.7,
-        "e": 31.08
-      },
-      {
-        "w": "text",
-        "s": 31.08,
-        "e": 31.4
-      },
-      {
-        "w": "with",
-        "s": 31.4,
-        "e": 31.6
-      },
-      {
-        "w": "minimal",
-        "s": 31.6,
-        "e": 31.94
-      },
-      {
-        "w": "or",
-        "s": 31.94,
-        "e": 32.22
-      },
-      {
-        "w": "no",
-        "s": 32.22,
-        "e": 32.52
-      },
-      {
-        "w": "narrative.",
-        "s": 32.52,
-        "e": 32.94
-      },
-      {
-        "w": "Number",
-        "s": 33.7,
-        "e": 34.2
-      },
-      {
-        "w": "three,",
-        "s": 34.2,
-        "e": 34.58
-      },
-      {
-        "w": "random",
-        "s": 35.12,
-        "e": 35.42
-      },
-      {
-        "w": "AI",
-        "s": 35.42,
-        "e": 35.78
-      },
-      {
-        "w": "clip",
-        "s": 35.78,
-        "e": 36.18
-      },
-      {
-        "w": "compilations.",
-        "s": 36.18,
-        "e": 36.86
-      },
-      {
-        "w": "Ten",
-        "s": 37.52,
-        "e": 37.86
-      },
-      {
-        "w": "generated",
-        "s": 37.86,
-        "e": 38.16
-      },
-      {
-        "w": "clips",
-        "s": 38.16,
-        "e": 38.58
+        "w": "channels",
+        "s": 13.98,
+        "e": 14.24
       },
       {
         "w": "that",
-        "s": 38.58,
-        "e": 38.78
+        "s": 14.24,
+        "e": 14.5
       },
       {
-        "w": "don't",
-        "s": 38.78,
-        "e": 39.04
-      },
-      {
-        "w": "connect,",
-        "s": 39.04,
-        "e": 39.44
-      },
-      {
-        "w": "stitch",
-        "s": 39.64,
-        "e": 39.92
-      },
-      {
-        "w": "together",
-        "s": 39.92,
-        "e": 40.26
-      },
-      {
-        "w": "because",
-        "s": 40.26,
-        "e": 40.58
-      },
-      {
-        "w": "they",
-        "s": 40.58,
-        "e": 40.78
-      },
-      {
-        "w": "look",
-        "s": 40.78,
-        "e": 40.96
-      },
-      {
-        "w": "cool.",
-        "s": 40.96,
-        "e": 41.22
-      },
-      {
-        "w": "That's",
-        "s": 42.02,
-        "e": 42.56
+        "w": "retell",
+        "s": 14.5,
+        "e": 14.88
       },
       {
         "w": "the",
-        "s": 42.56,
-        "e": 42.78
+        "s": 14.88,
+        "e": 15.04
       },
       {
-        "w": "unrelated",
-        "s": 42.78,
-        "e": 43.56
+        "w": "same",
+        "s": 15.04,
+        "e": 15.3
       },
       {
-        "w": "or",
-        "s": 43.56,
-        "e": 43.96
+        "w": "beat",
+        "s": 15.3,
+        "e": 15.6
       },
       {
-        "w": "inconsistent",
-        "s": 43.96,
-        "e": 44.5
+        "w": "took",
+        "s": 15.6,
+        "e": 16.06
       },
       {
-        "w": "AI",
-        "s": 44.5,
-        "e": 44.9
+        "w": "some",
+        "s": 16.06,
+        "e": 16.28
       },
       {
-        "w": "clips,",
-        "s": 44.9,
-        "e": 45.28
-      },
-      {
-        "w": "word",
-        "s": 45.6,
-        "e": 45.82
-      },
-      {
-        "w": "for",
-        "s": 45.82,
-        "e": 46.12
-      },
-      {
-        "w": "word.",
-        "s": 46.12,
-        "e": 46.5
-      },
-      {
-        "w": "Number",
-        "s": 47.18,
-        "e": 47.44
-      },
-      {
-        "w": "four,",
-        "s": 47.44,
-        "e": 47.8
-      },
-      {
-        "w": "AI",
-        "s": 48.42,
-        "e": 48.62
-      },
-      {
-        "w": "faces",
-        "s": 48.62,
-        "e": 49.1
-      },
-      {
-        "w": "giving",
-        "s": 49.1,
-        "e": 49.46
-      },
-      {
-        "w": "advice.",
-        "s": 49.46,
-        "e": 49.82
-      },
-      {
-        "w": "The",
-        "s": 50.5,
-        "e": 50.7
-      },
-      {
-        "w": "AI",
-        "s": 50.7,
-        "e": 51.0
-      },
-      {
-        "w": "doctor,",
-        "s": 51.0,
-        "e": 51.34
+        "w": "of",
+        "s": 16.28,
+        "e": 16.42
       },
       {
         "w": "the",
-        "s": 51.76,
-        "e": 51.88
+        "s": 16.42,
+        "e": 16.52
       },
       {
-        "w": "AI",
-        "s": 51.88,
-        "e": 52.18
+        "w": "hardest",
+        "s": 16.52,
+        "e": 16.76
       },
       {
-        "w": "finance",
-        "s": 52.18,
-        "e": 52.52
-      },
-      {
-        "w": "guru,",
-        "s": 52.52,
-        "e": 52.88
-      },
-      {
-        "w": "the",
-        "s": 53.22,
-        "e": 53.38
-      },
-      {
-        "w": "AI",
-        "s": 53.38,
-        "e": 53.68
-      },
-      {
-        "w": "lawyer.",
-        "s": 53.68,
-        "e": 54.02
-      },
-      {
-        "w": "Even",
-        "s": 54.7,
-        "e": 54.98
-      },
-      {
-        "w": "if",
-        "s": 54.98,
-        "e": 55.16
-      },
-      {
-        "w": "the",
-        "s": 55.16,
-        "e": 55.28
-      },
-      {
-        "w": "script",
-        "s": 55.28,
-        "e": 55.48
-      },
-      {
-        "w": "is",
-        "s": 55.48,
-        "e": 55.7
-      },
-      {
-        "w": "good,",
-        "s": 55.7,
-        "e": 55.98
-      },
-      {
-        "w": "this",
-        "s": 56.48,
-        "e": 56.62
-      },
-      {
-        "w": "category",
-        "s": 56.62,
-        "e": 56.94
-      },
-      {
-        "w": "is",
-        "s": 56.94,
-        "e": 57.24
-      },
-      {
-        "w": "out.",
-        "s": 57.24,
-        "e": 57.4
-      },
-      {
-        "w": "Number",
-        "s": 58.42,
-        "e": 58.64
-      },
-      {
-        "w": "five,",
-        "s": 58.64,
-        "e": 59.06
-      },
-      {
-        "w": "re",
-        "s": 59.74,
-        "e": 59.86
-      },
-      {
-        "w": "-upload",
-        "s": 59.86,
-        "e": 60.28
-      },
-      {
-        "w": "and",
-        "s": 60.28,
-        "e": 60.42
-      },
-      {
-        "w": "compilation",
-        "s": 60.42,
-        "e": 60.78
-      },
-      {
-        "w": "channels.",
-        "s": 60.78,
-        "e": 61.36
-      },
-      {
-        "w": "Clips",
-        "s": 61.78,
-        "e": 62.18
-      },
-      {
-        "w": "from",
-        "s": 62.18,
-        "e": 62.36
-      },
-      {
-        "w": "shows,",
-        "s": 62.36,
-        "e": 62.7
-      },
-      {
-        "w": "other",
-        "s": 63.04,
-        "e": 63.18
-      },
-      {
-        "w": "creators,",
-        "s": 63.18,
-        "e": 63.6
-      },
-      {
-        "w": "movie",
-        "s": 64.12,
-        "e": 64.34
-      },
-      {
-        "w": "recaps",
-        "s": 64.34,
-        "e": 64.92
-      },
-      {
-        "w": "with",
-        "s": 64.92,
-        "e": 65.14
-      },
-      {
-        "w": "no",
-        "s": 65.14,
-        "e": 65.36
-      },
-      {
-        "w": "real",
-        "s": 65.36,
-        "e": 65.56
-      },
-      {
-        "w": "commentary.",
-        "s": 65.56,
-        "e": 66.04
-      },
-      {
-        "w": "YouTube",
-        "s": 66.86,
-        "e": 67.22
-      },
-      {
-        "w": "even",
-        "s": 67.22,
-        "e": 67.54
-      },
-      {
-        "w": "says",
-        "s": 67.54,
-        "e": 67.84
-      },
-      {
-        "w": "promoting",
-        "s": 67.84,
-        "e": 68.24
-      },
-      {
-        "w": "other",
-        "s": 68.24,
-        "e": 68.5
-      },
-      {
-        "w": "people's",
-        "s": 68.5,
-        "e": 68.84
-      },
-      {
-        "w": "content",
-        "s": 68.84,
-        "e": 69.2
-      },
-      {
-        "w": "doesn't",
-        "s": 69.2,
-        "e": 69.62
-      },
-      {
-        "w": "count,",
-        "s": 69.62,
-        "e": 69.98
-      },
-      {
-        "w": "even",
-        "s": 70.3,
-        "e": 70.66
-      },
-      {
-        "w": "if",
-        "s": 70.66,
-        "e": 70.9
-      },
-      {
-        "w": "you",
-        "s": 70.9,
-        "e": 71.02
-      },
-      {
-        "w": "have",
-        "s": 71.02,
-        "e": 71.18
-      },
-      {
-        "w": "permission.",
-        "s": 71.18,
-        "e": 71.54
-      },
-      {
-        "w": "Notice",
-        "s": 72.5,
-        "e": 73.04
-      },
-      {
-        "w": "what",
-        "s": 73.04,
-        "e": 73.22
-      },
-      {
-        "w": "they",
-        "s": 73.22,
-        "e": 73.32
-      },
-      {
-        "w": "have",
-        "s": 73.32,
-        "e": 73.48
+        "w": "hits",
+        "s": 16.76,
+        "e": 17.14
       },
       {
         "w": "in",
-        "s": 73.48,
-        "e": 73.56
+        "s": 17.14,
+        "e": 17.34
       },
       {
-        "w": "common?",
-        "s": 73.56,
-        "e": 73.78
+        "w": "November.",
+        "s": 17.34,
+        "e": 17.58
       },
       {
-        "w": "None",
-        "s": 74.44,
-        "e": 74.78
+        "w": "The",
+        "s": 18.34,
+        "e": 18.44
       },
       {
-        "w": "of",
-        "s": 74.78,
-        "e": 74.88
+        "w": "rule",
+        "s": 18.44,
+        "e": 18.6
       },
       {
-        "w": "them",
-        "s": 74.88,
-        "e": 75.0
+        "w": "they",
+        "s": 18.6,
+        "e": 18.74
       },
       {
-        "w": "is",
-        "s": 75.0,
-        "e": 75.14
+        "w": "break,",
+        "s": 18.74,
+        "e": 19.1
       },
       {
-        "w": "banned",
-        "s": 75.14,
-        "e": 75.42
+        "w": "templated",
+        "s": 19.6,
+        "e": 20.06
       },
       {
-        "w": "because",
-        "s": 75.42,
-        "e": 75.68
+        "w": "storylines.",
+        "s": 20.06,
+        "e": 20.76
       },
       {
-        "w": "of",
-        "s": 75.68,
-        "e": 75.86
+        "w": "Number",
+        "s": 21.28,
+        "e": 21.54
       },
       {
-        "w": "AI.",
-        "s": 75.86,
-        "e": 76.04
+        "w": "two,",
+        "s": 21.54,
+        "e": 22.02
       },
       {
-        "w": "They're",
-        "s": 76.76,
-        "e": 76.96
-      },
-      {
-        "w": "banned",
-        "s": 76.96,
-        "e": 77.24
-      },
-      {
-        "w": "because",
-        "s": 77.24,
-        "e": 77.52
-      },
-      {
-        "w": "you",
-        "s": 77.52,
-        "e": 77.66
-      },
-      {
-        "w": "could",
-        "s": 77.66,
-        "e": 77.78
-      },
-      {
-        "w": "swap",
-        "s": 77.78,
-        "e": 78.04
-      },
-      {
-        "w": "any",
-        "s": 78.04,
-        "e": 78.36
-      },
-      {
-        "w": "two",
-        "s": 78.36,
-        "e": 78.6
-      },
-      {
-        "w": "videos",
-        "s": 78.6,
-        "e": 78.96
+        "w": "slideshow",
+        "s": 22.58,
+        "e": 23.14
       },
       {
         "w": "and",
-        "s": 78.96,
-        "e": 79.46
+        "s": 23.14,
+        "e": 23.32
+      },
+      {
+        "w": "scrolling",
+        "s": 23.32,
+        "e": 23.7
+      },
+      {
+        "w": "text",
+        "s": 23.7,
+        "e": 24.08
+      },
+      {
+        "w": "videos.",
+        "s": 24.08,
+        "e": 24.54
+      },
+      {
+        "w": "Stock",
+        "s": 25.24,
+        "e": 25.6
+      },
+      {
+        "w": "images,",
+        "s": 25.6,
+        "e": 25.92
+      },
+      {
+        "w": "a",
+        "s": 26.42,
+        "e": 26.54
+      },
+      {
+        "w": "robot",
+        "s": 26.54,
+        "e": 26.82
+      },
+      {
+        "w": "voice",
+        "s": 26.82,
+        "e": 27.24
+      },
+      {
+        "w": "reading",
+        "s": 27.24,
+        "e": 27.6
+      },
+      {
+        "w": "a",
+        "s": 27.6,
+        "e": 27.76
+      },
+      {
+        "w": "Reddit",
+        "s": 27.76,
+        "e": 27.94
+      },
+      {
+        "w": "post,",
+        "s": 27.94,
+        "e": 28.36
+      },
+      {
+        "w": "no",
+        "s": 28.74,
+        "e": 29.06
+      },
+      {
+        "w": "point",
+        "s": 29.06,
+        "e": 29.34
+      },
+      {
+        "w": "of",
+        "s": 29.34,
+        "e": 29.48
+      },
+      {
+        "w": "view.",
+        "s": 29.48,
+        "e": 29.7
+      },
+      {
+        "w": "YouTube",
+        "s": 30.18,
+        "e": 30.52
+      },
+      {
+        "w": "literally",
+        "s": 30.52,
+        "e": 30.98
+      },
+      {
+        "w": "names",
+        "s": 30.98,
+        "e": 31.42
+      },
+      {
+        "w": "image",
+        "s": 31.42,
+        "e": 31.72
+      },
+      {
+        "w": "slideshows",
+        "s": 31.72,
+        "e": 32.24
+      },
+      {
+        "w": "or",
+        "s": 32.24,
+        "e": 32.54
+      },
+      {
+        "w": "scrolling",
+        "s": 32.54,
+        "e": 32.88
+      },
+      {
+        "w": "text",
+        "s": 32.88,
+        "e": 33.2
+      },
+      {
+        "w": "with",
+        "s": 33.2,
+        "e": 33.42
+      },
+      {
+        "w": "minimal",
+        "s": 33.42,
+        "e": 33.66
+      },
+      {
+        "w": "or",
+        "s": 33.66,
+        "e": 33.92
+      },
+      {
+        "w": "no",
+        "s": 33.92,
+        "e": 34.16
+      },
+      {
+        "w": "narrative.",
+        "s": 34.16,
+        "e": 34.5
+      },
+      {
+        "w": "Number",
+        "s": 35.04,
+        "e": 35.26
+      },
+      {
+        "w": "three,",
+        "s": 35.26,
+        "e": 35.64
+      },
+      {
+        "w": "random",
+        "s": 36.16,
+        "e": 36.44
+      },
+      {
+        "w": "AI",
+        "s": 36.44,
+        "e": 36.78
+      },
+      {
+        "w": "clip",
+        "s": 36.78,
+        "e": 37.12
+      },
+      {
+        "w": "compilations.",
+        "s": 37.12,
+        "e": 37.82
+      },
+      {
+        "w": "10",
+        "s": 38.66,
+        "e": 38.92
+      },
+      {
+        "w": "generated",
+        "s": 38.92,
+        "e": 39.28
+      },
+      {
+        "w": "clips",
+        "s": 39.28,
+        "e": 39.68
+      },
+      {
+        "w": "that",
+        "s": 39.68,
+        "e": 39.9
+      },
+      {
+        "w": "don't",
+        "s": 39.9,
+        "e": 40.18
+      },
+      {
+        "w": "connect,",
+        "s": 40.18,
+        "e": 40.6
+      },
+      {
+        "w": "stitched",
+        "s": 41.0,
+        "e": 41.28
+      },
+      {
+        "w": "together",
+        "s": 41.28,
+        "e": 41.74
+      },
+      {
+        "w": "because",
+        "s": 41.74,
+        "e": 42.06
+      },
+      {
+        "w": "they",
+        "s": 42.06,
+        "e": 42.3
+      },
+      {
+        "w": "look",
+        "s": 42.3,
+        "e": 42.5
+      },
+      {
+        "w": "cool.",
+        "s": 42.5,
+        "e": 42.86
+      },
+      {
+        "w": "That's",
+        "s": 43.34,
+        "e": 43.68
+      },
+      {
+        "w": "the",
+        "s": 43.68,
+        "e": 43.8
+      },
+      {
+        "w": "unrelated",
+        "s": 43.8,
+        "e": 44.16
+      },
+      {
+        "w": "or",
+        "s": 44.16,
+        "e": 44.52
+      },
+      {
+        "w": "inconsistent",
+        "s": 44.52,
+        "e": 45.04
+      },
+      {
+        "w": "AI",
+        "s": 45.04,
+        "e": 45.46
+      },
+      {
+        "w": "clips",
+        "s": 45.46,
+        "e": 45.8
+      },
+      {
+        "w": "line,",
+        "s": 45.8,
+        "e": 46.18
+      },
+      {
+        "w": "word",
+        "s": 46.44,
+        "e": 46.56
+      },
+      {
+        "w": "for",
+        "s": 46.56,
+        "e": 46.76
+      },
+      {
+        "w": "word.",
+        "s": 46.76,
+        "e": 47.08
+      },
+      {
+        "w": "Number",
+        "s": 47.6,
+        "e": 47.84
+      },
+      {
+        "w": "four,",
+        "s": 47.84,
+        "e": 48.22
+      },
+      {
+        "w": "AI",
+        "s": 48.72,
+        "e": 49.0
+      },
+      {
+        "w": "faces",
+        "s": 49.0,
+        "e": 49.4
+      },
+      {
+        "w": "giving",
+        "s": 49.4,
+        "e": 49.68
+      },
+      {
+        "w": "advice.",
+        "s": 49.68,
+        "e": 50.02
+      },
+      {
+        "w": "The",
+        "s": 50.4,
+        "e": 50.52
+      },
+      {
+        "w": "AI",
+        "s": 50.52,
+        "e": 50.8
+      },
+      {
+        "w": "doctor,",
+        "s": 50.8,
+        "e": 51.16
+      },
+      {
+        "w": "the",
+        "s": 51.48,
+        "e": 51.52
+      },
+      {
+        "w": "AI",
+        "s": 51.52,
+        "e": 51.82
+      },
+      {
+        "w": "finance",
+        "s": 51.82,
+        "e": 52.14
+      },
+      {
+        "w": "guru,",
+        "s": 52.14,
+        "e": 52.5
+      },
+      {
+        "w": "the",
+        "s": 52.84,
+        "e": 52.94
+      },
+      {
+        "w": "AI",
+        "s": 52.94,
+        "e": 53.2
+      },
+      {
+        "w": "lawyer,",
+        "s": 53.2,
+        "e": 53.52
+      },
+      {
+        "w": "even",
+        "s": 53.82,
+        "e": 54.2
+      },
+      {
+        "w": "if",
+        "s": 54.2,
+        "e": 54.36
+      },
+      {
+        "w": "the",
+        "s": 54.36,
+        "e": 54.5
+      },
+      {
+        "w": "script",
+        "s": 54.5,
+        "e": 54.74
+      },
+      {
+        "w": "is",
+        "s": 54.74,
+        "e": 54.94
+      },
+      {
+        "w": "good,",
+        "s": 54.94,
+        "e": 55.14
+      },
+      {
+        "w": "this",
+        "s": 55.4,
+        "e": 55.6
+      },
+      {
+        "w": "category",
+        "s": 55.6,
+        "e": 55.96
+      },
+      {
+        "w": "is",
+        "s": 55.96,
+        "e": 56.26
+      },
+      {
+        "w": "out.",
+        "s": 56.26,
+        "e": 56.42
+      },
+      {
+        "w": "Number",
+        "s": 56.93,
+        "e": 57.2
+      },
+      {
+        "w": "five,",
+        "s": 57.2,
+        "e": 57.68
+      },
+      {
+        "w": "reupload",
+        "s": 58.26,
+        "e": 58.68
+      },
+      {
+        "w": "and",
+        "s": 58.68,
+        "e": 58.76
+      },
+      {
+        "w": "compilation",
+        "s": 58.76,
+        "e": 59.08
+      },
+      {
+        "w": "channels.",
+        "s": 59.08,
+        "e": 59.72
+      },
+      {
+        "w": "Clips",
+        "s": 60.28,
+        "e": 60.72
+      },
+      {
+        "w": "from",
+        "s": 60.72,
+        "e": 60.86
+      },
+      {
+        "w": "shows,",
+        "s": 60.86,
+        "e": 61.16
+      },
+      {
+        "w": "other",
+        "s": 61.56,
+        "e": 61.7
+      },
+      {
+        "w": "creators,",
+        "s": 61.7,
+        "e": 62.12
+      },
+      {
+        "w": "movie",
+        "s": 62.7,
+        "e": 62.92
+      },
+      {
+        "w": "recaps",
+        "s": 62.92,
+        "e": 63.44
+      },
+      {
+        "w": "with",
+        "s": 63.44,
+        "e": 63.62
+      },
+      {
+        "w": "no",
+        "s": 63.62,
+        "e": 63.82
+      },
+      {
+        "w": "real",
+        "s": 63.82,
+        "e": 64.04
+      },
+      {
+        "w": "commentary.",
+        "s": 64.04,
+        "e": 64.56
+      },
+      {
+        "w": "YouTube",
+        "s": 65.24,
+        "e": 65.46
+      },
+      {
+        "w": "even",
+        "s": 65.46,
+        "e": 65.76
+      },
+      {
+        "w": "says",
+        "s": 65.76,
+        "e": 65.98
+      },
+      {
+        "w": "promoting",
+        "s": 65.98,
+        "e": 66.34
+      },
+      {
+        "w": "other",
+        "s": 66.34,
+        "e": 66.6
+      },
+      {
+        "w": "people's",
+        "s": 66.6,
+        "e": 66.96
+      },
+      {
+        "w": "content",
+        "s": 66.96,
+        "e": 67.28
+      },
+      {
+        "w": "doesn't",
+        "s": 67.28,
+        "e": 67.76
+      },
+      {
+        "w": "count,",
+        "s": 67.76,
+        "e": 68.06
+      },
+      {
+        "w": "even",
+        "s": 68.52,
+        "e": 68.78
+      },
+      {
+        "w": "if",
+        "s": 68.78,
+        "e": 68.92
+      },
+      {
+        "w": "you",
+        "s": 68.92,
+        "e": 69.02
+      },
+      {
+        "w": "have",
+        "s": 69.02,
+        "e": 69.18
+      },
+      {
+        "w": "permission.",
+        "s": 69.18,
+        "e": 69.56
+      },
+      {
+        "w": "Notice",
+        "s": 70.16,
+        "e": 70.38
+      },
+      {
+        "w": "what",
+        "s": 70.38,
+        "e": 70.6
+      },
+      {
+        "w": "they",
+        "s": 70.6,
+        "e": 70.72
+      },
+      {
+        "w": "have",
+        "s": 70.72,
+        "e": 70.9
+      },
+      {
+        "w": "in",
+        "s": 70.9,
+        "e": 70.98
+      },
+      {
+        "w": "common,",
+        "s": 70.98,
+        "e": 71.28
+      },
+      {
+        "w": "none",
+        "s": 71.66,
+        "e": 71.84
+      },
+      {
+        "w": "of",
+        "s": 71.84,
+        "e": 71.96
+      },
+      {
+        "w": "them",
+        "s": 71.96,
+        "e": 72.12
+      },
+      {
+        "w": "is",
+        "s": 72.12,
+        "e": 72.32
+      },
+      {
+        "w": "banned",
+        "s": 72.32,
+        "e": 72.56
+      },
+      {
+        "w": "because",
+        "s": 72.56,
+        "e": 72.86
+      },
+      {
+        "w": "of",
+        "s": 72.86,
+        "e": 73.04
+      },
+      {
+        "w": "AI.",
+        "s": 73.04,
+        "e": 73.2
+      },
+      {
+        "w": "They're",
+        "s": 73.9,
+        "e": 74.08
+      },
+      {
+        "w": "banned",
+        "s": 74.08,
+        "e": 74.34
+      },
+      {
+        "w": "because",
+        "s": 74.34,
+        "e": 74.6
+      },
+      {
+        "w": "you",
+        "s": 74.6,
+        "e": 74.74
+      },
+      {
+        "w": "could",
+        "s": 74.74,
+        "e": 74.86
+      },
+      {
+        "w": "swap",
+        "s": 74.86,
+        "e": 75.1
+      },
+      {
+        "w": "any",
+        "s": 75.1,
+        "e": 75.4
+      },
+      {
+        "w": "two",
+        "s": 75.4,
+        "e": 75.66
+      },
+      {
+        "w": "videos",
+        "s": 75.66,
+        "e": 76.12
+      },
+      {
+        "w": "and",
+        "s": 76.51,
+        "e": 76.78
       },
       {
         "w": "nobody",
-        "s": 79.46,
-        "e": 79.74
+        "s": 76.78,
+        "e": 77.08
       },
       {
         "w": "would",
-        "s": 79.74,
-        "e": 79.9
+        "s": 77.08,
+        "e": 77.28
       },
       {
         "w": "notice.",
-        "s": 79.9,
-        "e": 80.14
+        "s": 77.28,
+        "e": 77.56
       }
     ],
-    "dur": 80.545,
-    "source": "rec_file",
     "wav": "voice/fail.wav"
   },
   {

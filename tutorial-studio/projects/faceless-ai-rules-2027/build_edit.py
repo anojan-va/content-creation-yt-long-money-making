@@ -140,32 +140,33 @@ S = {
  ],
  # ---------------- P3
  "fail": [
-  (0, M(layout="kinetic", text="*5* faceless styles\ngetting hit", palette="red", sync=True, style="pop", sfx=False)),
-  ("number", M(layout="media", src=PG + "ys_story_crop.jpg", move="push", fit="contain", label="#1 · Template story channels", captions=False, sfx=False, **CUT,
-        callouts=[TAG_FMT, {"text": "Same plot · same voice · *new names*", "t": "w:same", "pos": "top", "dur": 3.6, "style": "pill", "sfx": ""}])),
-  ("rule", M(layout="browser", src=PG + "pol_slideshow.png", palette="paper", t_zoom=0.3, cursor=False, sfx=False, **CUT,
-        steps=[{"find": Q["slideshow"], "t_hl": "w:storylines", "zoom": 2.0}])),
-  ("number#2", M(layout="split", style="rows", palette="dark", sfx=False, **CUT, header={"text": "#2 · *Slideshows & scrolling text*", "t": 0.1}, panels=[
+  (0, M(layout="kinetic", text="*5* faceless styles\ngetting hit", palette="red", sync=True, style="pop", sfx=False, tr="circleopen",
+        fx={"punch": ["w:five"]}, callouts=[{"text": "Is *yours* on this list?", "t": "w:five", "pos": "bottom", "dur": 1.6, "style": "pill", "sfx": "pop"}])),
+  ("number", M(layout="media", src=PG + "ys_story_crop.jpg", move="push", fit="contain", label="#1 · Template story channels", captions=False, sfx=False, tr="zoomin",
+        callouts=[TAG_FMT, {"text": "Same plot · same voice · *new names*", "t": "w:same", "pos": "top", "dur": 3.6, "style": "pill", "sfx": ""}], fx={"punch": ["w:names"]})),
+  ("rule", M(layout="browser", src=PG + "pol_slideshow.png", palette="paper", t_zoom=0.3, cursor=False, sfx=False, tr="slideleft",
+        steps=[{"find": Q["slideshow"], "t_hl": "w:storylines", "zoom": 2.0}], fx={"punch": ["w:storylines"]})),
+  ("number#2", M(layout="split", style="rows", palette="dark", sfx=False, tr="wipeup", header={"text": "#2 · *Slideshows & scrolling text*", "t": 0.1}, panels=[
       {"src": PG + "ys_reddit_crop.jpg", "fit": "cover", "pos": "50% 30%", "dim": .15, "label": "Reddit-story Shorts", "sub": "real search results", "t": 0.3, "tone": "white"},
       {"src": PG + "pol_slideshow.png", "fit": "cover", "pos": "50% 92%", "dim": .1, "label": "“…with *minimal or no* narrative”", "t": "w:literally", "tone": "red"}])),
-  ("number#3", M(layout="split", style="angle", palette="dark", sfx=False, **CUT, panels=[
+  ("number#3", M(layout="split", style="angle", palette="dark", sfx=False, tr="pixelize", panels=[
       {"src": PG + "ys_clips_crop.jpg", "pos": "50% 35%", "dim": .2, "label": "#3 · AI clip mashups", "sub": "real search results", "t": 0.2, "tone": "white"},
-      {"src": PG + "pol_clips.png", "pos": "50% 55%", "dim": .15, "label": "“*inconsistent* AI clips”", "t": "w:unrelated", "tone": "red"}])),
-  ("number#4", M(layout="split", style="cols", palette="red", sfx=["impact"], **CUT,
+      {"src": PG + "pol_clips.png", "pos": "50% 55%", "dim": .15, "label": "“*inconsistent* AI clips”", "t": "w:unrelated", "tone": "red"}], fx={"glitch": ["w:cool"]})),
+  ("number#4", M(layout="split", style="cols", palette="red", sfx=["impact"], tr="radial",
         header={"text": "#4 · *AI faces* giving advice", "t": 0.1},
-        badge={"text": "NOT MONETIZED", "sub": "YouTube: AI personas on sensitive topics", "t": "w:out"}, panels=[
+        badge={"text": "NOT MONETIZED", "sub": "YouTube: AI personas on sensitive topics", "t": "w:out"}, fx={"punch": ["w:out"]}, panels=[
       {"src": PG + "pol_personas.png", "pos": "30% 45%", "dim": .75, "big": "AI DOCTOR", "big_size": 110, "t": "w:doctor", "tone": "white"},
       {"src": PG + "pol_personas.png", "pos": "50% 50%", "dim": .75, "big": "AI FINANCE GURU", "big_size": 90, "t": "w:finance", "tone": "amber"},
       {"src": PG + "pol_personas.png", "pos": "70% 55%", "dim": .75, "big": "AI LAWYER", "big_size": 110, "t": "w:lawyer", "tone": "white"}])),
-  ("number#5", M(layout="doc", title="REUSED CONTENT · NOT ALLOWED", note="YouTube Help · channel monetization policies", palette="blue", sfx=False, **CUT,
+  ("number#5", M(layout="doc", title="REUSED CONTENT · NOT ALLOWED", note="YouTube Help · channel monetization policies", palette="blue", sfx=False, tr="smoothleft",
         lines=[{"text": "#5 · Reupload & compilation channels", "t": 0.3, "hl": False},
-               {"text": "“Clips of moments from your favorite show", "t": "w:clips", "hl": False},
+               {"text": "“Clips of moments from your favorite show", "t": "w:clips#3", "hl": False},
                {"text": "edited together with little or no narrative”", "t": "w:commentary", "hl": True},
                {"text": "“Promotion of other people's content", "t": "w:promoting", "hl": False},
-               {"text": "(even if you have permission)”", "t": "w:permission", "hl": True}])),
+               {"text": "(even if you have permission)”", "t": "w:permission", "hl": True}], fx={"punch": ["w:permission"]})),
   ("notice", M(layout="fan", title="Swap any two · *nobody notices*", palette="dark", aspect="16:9", stagger=0.25, sfx=False, captions=False,
         items=[{"src": PG + "ys_story_crop.jpg", "label": "AI stories"}, {"src": PG + "ys_reddit_crop.jpg", "label": "Reddit stories"},
-               {"src": PG + "ys_clips_crop.jpg", "label": "AI clip rankings"}], **CUT)),
+               {"src": PG + "ys_clips_crop.jpg", "label": "AI clip rankings"}], tr="hblur", fx={"punch": ["w:nobody"]})),
  ],
  # ---------------- P4
  "pass": [
@@ -287,12 +288,13 @@ cfg.update({"captions": {"enabled": True, "size": 60}, "sfx_gain_db": -7, "music
                  "proof": {"file": "assets/music/cipher.mp3", "from": 5, "after_drop_from": 60},       # Kevin MacLeod, CC BY 4.0
                  "rules": {"file": "assets/music/deliberate_thought.mp3", "from": 0, "after_drop_from": 35, "after_drop_gain_db": -7},  # Kevin MacLeod, CC BY 4.0
                  "review": {"file": "assets/music/nerves.mp3", "from": 60},                                  # Kevin MacLeod, CC BY 4.0
-                 "fail": {"mood": "tension", "intensity": 0.5}, "pass": {"mood": "hopeful", "intensity": 0.45},
+                 "fail": {"file": "assets/music/hit_the_streets.mp3", "from": 5, "after_drop_from": 50},     # Kevin MacLeod, CC BY 4.0 "pass": {"mood": "hopeful", "intensity": 0.45},
                  "test": {"mood": "calm", "intensity": 0.45}, "deadline": {"mood": "epic", "intensity": 0.4},
                  "next": {"mood": "wonder", "intensity": 0.4}, "cta": {"mood": "triumph", "intensity": 0.4}},
     "drops": [{"section": "hook", "at": "w:but", "lead": 0.35, "dur": 1.5},
               {"section": "proof", "at": "w:none", "lead": 0.9, "dur": 1.3},
-              {"section": "rules", "at": "w:substance", "lead": 0.5, "dur": 7.0}]}, "sfx": True,
+              {"section": "rules", "at": "w:substance", "lead": 0.5, "dur": 7.0},
+              {"section": "fail", "at": "w:none", "lead": 0.6, "dur": 1.3}]}, "sfx": True,
             "brand": {"accent": "#FFD400", "accent2": "#22C55E", "channel": ""}, "grade": {"grain": 3, "vignette": True}, "timeline": tl})
 cfg["voice"]["provider"] = "recorded"
 json.dump(cfg, open("edit.json", "w"), indent=1, ensure_ascii=False)
