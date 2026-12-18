@@ -463,6 +463,39 @@ def caption_on(v):
 
 
 # ---------------------------------------------------------------- main
+def section_music(mus, plan, total, bdir):
+    """Music bed that follows the story: a mood per section (crossfaded) and 'drops' (music cut out before a reveal).
+    edit.json music: {"sections": {"hook": {"mood": "tension", "intensity": 0.5}, ...}, "mood": <fallback>,
+                      "drops": [{"section": "hook", "at": "w:but#1", "dur": 1.5, "lead": 0.4}]}"""
+    parts, filt, inputs = [], [], []
+    for pe in plan:
+        spec = mus["sections"].get(pe["sid"]) or {"mood": mus.get("mood", "mystery"), "intensity": mus.get("intensity", 0.35)}
+        mood, inten = spec["mood"], float(spec.get("intensity", 0.4))
+        src = os.path.join(bdir, f"music_{mood}_{int(inten * 100)}_{int(total) + 4}.wav")
+        if not os.path.exists(src):
+            print(f"generating music ({mood} {inten})...")
+            run([sys.executable, MUSIC_PY, "--mood", mood, "--intensity", str(inten), "--dur", f"{total + 4:.1f}", "--out", src])
+        k = len(inputs); inputs += ["-i", src]
+        a, d = pe["start"], pe["dur"] + 1.0
+        fi = "" if k == 0 else "afade=t=in:d=0.8,"
+        filt.append(f"[{k}:a]atrim={a:.3f}:{a + d:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
+                    f"{fi}afade=t=out:st={d - 1.0:.3f}:d=1.0,adelay={int(a * 1000)}|{int(a * 1000)}[m{k}]")
+        parts.append(f"[m{k}]")
+    dips = []
+    for dr in mus.get("drops", []):
+        pe = next((x for x in plan if x["sid"] == dr["section"]), None)
+        if not pe:
+            continue
+        t0 = pe["start"] + tval(dr["at"], pe["words"], 0) - float(dr.get("lead", 0.4))
+        dips.append((t0, t0 + float(dr.get("dur", 1.5))))
+    vol = "+".join(f"between(t,{x:.3f},{y:.3f})" for x, y in dips)
+    tail = f",volume='if({vol},0.04,1)':eval=frame" if dips else ""
+    filt.append(f"{''.join(parts)}amix=inputs={len(parts)}:normalize=0:dropout_transition=0,atrim=0:{total + 1:.3f}{tail}[out]")
+    out = os.path.join(bdir, "music_bed.wav")
+    run(["ffmpeg", "-y", "-v", "error"] + inputs + ["-filter_complex", ";".join(filt), "-map", "[out]", out])
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--project", required=True)
@@ -630,7 +663,10 @@ def main():
             vlabels.append(f"[v{idx}]")
             idx += 1
     mpath = None
-    if mus.get("file"):
+    if mus.get("sections"):
+        mpath = section_music(mus, plan, total, bdir)
+        ain += ["-i", mpath]
+    elif mus.get("file"):
         mpath = os.path.join(P, mus["file"])
         ain += ["-stream_loop", "-1", "-i", mpath]
     elif mus.get("mood"):
@@ -651,7 +687,7 @@ def main():
     n_voice = len(vlabels)
     if vlabels:
         af.append(f"{''.join(vlabels)}amix=inputs={n_voice}:normalize=0:dropout_transition=0,apad[vo]")
-        af.append("[vo]asplit=2[vox][vsc]" if (mus.get("file") or mus.get("mood")) else "[vo]anull[vox]")
+        af.append("[vo]asplit=2[vox][vsc]" if (mus.get("file") or mus.get("mood") or mus.get("sections")) else "[vo]anull[vox]")
     else:
         af.append("anullsrc=r=48000:cl=stereo[vox];anullsrc=r=48000:cl=stereo[vsc]")
     mix = ["[vox]"]

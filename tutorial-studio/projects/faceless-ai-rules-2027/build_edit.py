@@ -39,9 +39,10 @@ S = {
  # ---------------- P1
  "hook": [
   (0, M(layout="calendar", style="wall", year=2026, month=11, mark=[16], palette="red",
-        stamp={"text": "DEMONETIZED", "t": "w:demonetized"}, sfx=["impact"])),
+        stamp={"text": "DEMONETIZED", "t": "w:demonetized"}, sfx=["impact"], fx={"punch": ["w:demonetized"]})),
   ("creator", M(layout="browser", src=PG + "slop.png", palette="dark", t_zoom=0.5, cursor=False, sfx=False, **CUT,
-        steps=[{"find": "November 25, 2026", "zoom": 2.4}, {"find": Q["slop_nexus"], "t": "w:18", "t_hl": "w:october", "zoom": 1.7}])),
+        steps=[{"find": "November 25, 2026", "zoom": 2.4}, {"find": Q["slop_nexus"], "t": "w:18", "t_hl": "w:october", "zoom": 1.7}], fx={"punch": ["w:disappeared"]},
+        callouts=[{"text": "*$18,277* · gone", "t": "w:disappeared", "pos": "top-right", "dur": 2.4, "style": "pill", "sfx": ""}])),
   ("whole", M(layout="wall", srcs=SLOP + SLOP[:6], tile_aspect=9 / 16, cols=8, rows=2, intro="grid", copy=False, palette="red",
         title="One week · *Nov 16–23*", vanish={"t": "w:another", "dur": 0.7}, captions=False, sfx=["glitch"], **CUT)),
   ("here's", M(layout="kinetic", text="The part *nobody's*\ntalking about", icon="pause", palette="paper", sync=True, style="type", sfx=False, **CUT)),
@@ -49,26 +50,28 @@ S = {
       {"src": SLOP[4], "dim": .45, "label": "Faceless · AI", "sub": "same week", "t": 0.1, "tone": "white",
        "stamp": {"text": "DEMONETIZED", "t": "w:same", "tone": "red"}},
       {"src": FR("stick2", 6), "dim": .3, "label": "Faceless · AI", "sub": "same week", "t": 0.3, "tone": "white",
-       "stamp": {"text": "APPROVED", "t": "w:approved", "tone": "green"}}])),
-  ("so", M(layout="kinetic", text="It's not *AI.*", sub="It's something else.", palette="red", sync=True, style="strike", sfx=False, **CUT)),
+       "stamp": {"text": "APPROVED", "t": "w:approved", "tone": "green"}}], fx={"punch": ["w:approved"]})),
+  ("so", M(layout="kinetic", text="It's not *AI.*", sub="It's something else.", palette="red", sync=True, style="strike", sfx=False, **CUT, fx={"punch": ["w:else"]})),
   ("by", M(layout="list", title="By the end of this video", palette="blue", sfx=False, **CUT, items=[
       {"text": "What actually gets channels hit", "t": "w:exactly", "icon": "q"},
       {"text": "5 faceless styles getting hit", "t": "w:which", "icon": "x"},
-      {"text": "4 styles still paid in 2027", "t": "w:four", "icon": "check"}])),
+      {"text": "4 styles still paid in 2027", "t": "w:four", "icon": "check"}],
+      callouts=[{"text": "Got hit? Tell me *when* in the comments", "t": "w:paid", "pos": "bottom", "dur": 3.0, "style": "pill", "sfx": "pop"}])),
  ],
  "proof": [
   (0, M(layout="fan", title="Receipts, *not rumours*", palette="blue", aspect="9:10", stagger=0.3, sfx=False, captions=False,
         items=[{"src": PG + "ceo_letter_card.jpg", "label": "CEO letter"}, {"src": PG + "pol_varied.png", "label": "YouTube policy"},
                {"src": PG + "slop.png", "label": "Nov 2026 wave"}, {"src": PG + "sej.png", "label": "YPP 2027"}])),
   ("january", M(layout="photo", src=RL + "neal_mohan.png", name="Neal Mohan", role="CEO, YouTube", t_name="w:mohan", sfx=False, **CUT,
-        card={"src": RL + "letter_video.jpg", "label": "Official: YouTube's 2026 priorities", "t": "w:letter"})),
+        card={"src": RL + "letter_video.jpg", "label": "Official: YouTube's 2026 priorities", "t": "w:letter"}, fx={"punch": ["w:slop"]},
+        callouts=[{"text": "Fighting *AI slop* · top priority", "t": "w:slop", "pos": "top-left", "dur": 2.6, "style": "tag", "sfx": ""}])),
   ("same", M(layout="browser", src=PG + "ibtimes.png", palette="dark", t_zoom=0.4, cursor=False, sfx=False, **CUT,
         steps=[{"find": Q["ibt"], "t_hl": "w:16", "zoom": 1.6}])),
   ("together", M(layout="split", style="rows", palette="dark", sfx=False, **CUT, panels=[
       {"src": SLOP[0], "pos": "50% 35%", "dim": .55, "value": 35, "suffix": "M", "label": "Subscribers", "t": "w:35", "tone": "white"},
       {"src": SLOP[2], "pos": "50% 35%", "dim": .55, "value": 4.7, "decimals": 1, "suffix": "B", "label": "Lifetime views", "t": "w:billion", "tone": "amber"}])),
   ("then", M(layout="browser", src=PG + "kapwing_21.png", palette="blue", t_zoom=0.4, cursor=False, sfx=False, **CUT,
-        steps=[{"find": Q["kap21"], "t_hl": "w:21", "zoom": 2.0}])),
+        steps=[{"find": Q["kap21"], "t_hl": "w:21", "zoom": 2.0}], fx={"punch": ["w:21"]})),
   ("so", M(layout="browser", src=PG + "tubefilter.png", palette="dark", t_zoom=0.3, cursor=False, sfx=False, **CUT,
         steps=[{"find": "07/13/2026", "t": "w:july", "zoom": 2.6}, {"find": Q["tube_lede"], "t": "w:rewrote", "zoom": 1.5}])),
   ("and#5", M(layout="calendar", style="desk", year=2026, month=11, t_flip="w:november", palette="dark", label="The enforcement wave", sfx=["swish"], **CUT)),
@@ -78,8 +81,9 @@ S = {
         bars=[{"label": "Generic or repetitive", "value": 33, "tone": "red", "t": "w:generic"},
               {"label": "Unsatisfying", "value": 25, "tone": "amber", "t": "w:unsatisfying"},
               {"label": "Reused content", "value": 2, "tone": "blue", "t": "w:unsatisfying"},
-              {"label": "“You used AI”", "value": 0, "tone": "white", "t": "w:none"}])),
-  ("hold", M(layout="kinetic", text="It changes\n*everything.*", palette="purple", sync=True, style="pop", sfx=False, **CUT)),
+              {"label": "“You used AI”", "value": 0, "tone": "white", "t": "w:none"}], fx={"punch": ["w:none"], "flash": ["w:none"]},
+        callouts=[{"text": "Pause · *guess* first", "t": "w:guess", "pos": "top-right", "dur": 2.2, "style": "tag", "sfx": ""}])),
+  ("hold", M(layout="kinetic", text="It changes\n*everything.*", palette="purple", sync=True, style="pop", sfx=False, **CUT, fx={"punch": ["w:everything"]})),
  ],
  # ---------------- P2
  "rules": [
@@ -267,7 +271,15 @@ for sid, vis in S.items():
         out.append(v)
     tl.append({"section": sid, "pad": 0.35, "visuals": out})
 cfg = json.load(open("edit.json"))
-cfg.update({"captions": {"enabled": True, "size": 60}, "music": {"mood": "mystery", "intensity": 0.3, "volume_db": -27}, "sfx": True,
+cfg.update({"captions": {"enabled": True, "size": 60}, "music": {"mood": "mystery", "intensity": 0.35, "volume_db": -23,
+    # a mood per section, following the story; the music cuts out right before the two reveals
+    "sections": {"hook": {"mood": "tension", "intensity": 0.45}, "proof": {"mood": "mystery", "intensity": 0.5},
+                 "rules": {"mood": "dark", "intensity": 0.35}, "review": {"mood": "mystery", "intensity": 0.4},
+                 "fail": {"mood": "tension", "intensity": 0.5}, "pass": {"mood": "hopeful", "intensity": 0.45},
+                 "test": {"mood": "calm", "intensity": 0.45}, "deadline": {"mood": "epic", "intensity": 0.4},
+                 "next": {"mood": "wonder", "intensity": 0.4}, "cta": {"mood": "triumph", "intensity": 0.4}},
+    "drops": [{"section": "hook", "at": "w:but", "lead": 0.35, "dur": 1.5},
+              {"section": "proof", "at": "w:none", "lead": 0.9, "dur": 1.3}]}, "sfx": True,
             "brand": {"accent": "#FFD400", "accent2": "#22C55E", "channel": ""}, "grade": {"grain": 3, "vignette": True}, "timeline": tl})
 cfg["voice"]["provider"] = "recorded"
 json.dump(cfg, open("edit.json", "w"), indent=1, ensure_ascii=False)
