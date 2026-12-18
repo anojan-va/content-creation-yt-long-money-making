@@ -1,0 +1,16 @@
+hook_01|In the first half of this year, micro dramas on YouTube passed six and a half billion views.|0.52
+hook_02|Tiny soap operas.|0.3
+hook_03|A minute or two per episode, and a cliffhanger, every single time.|0.52
+hook_04|But at the same time, the apps that made them famous were earning less money.|0.3
+hook_05|Every quarter this year.|0.45
+hook_06|More viewers, less money.|0.6
+hook_07|That sounds like a trend that's dying.|0.3
+hook_08|It's actually the opposite.|0.45
+hook_09|The money isn't leaving micro dramas.|0.3
+hook_10|It's moving.|0.45
+hook_11|And in September, YouTube quietly built it a new home.|0.68
+hook_12|So in this video, I'll show you where that money is going.|0.3
+hook_13|The one mistake that gets AI drama channels demonetized, before they even start.|0.38
+hook_14|And I'm going to make episode one of a real AI micro drama, right here, with Claude, without paying for a single tool.|0.52
+hook_16|Stay to the end.|0.3
+hook_17|Because the thing that makes people binge a drama, is the one thing AI can't do for you.|0.75

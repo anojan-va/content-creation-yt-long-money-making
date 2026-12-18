@@ -1,0 +1,135 @@
+hook_01|In the first half of this year, micro dramas on YouTube passed six and a half billion views.|0.52
+hook_02|Tiny soap operas.|0.3
+hook_03|A minute or two per episode, and a cliffhanger, every single time.|0.52
+hook_04|But at the same time, the apps that made them famous were earning less money.|0.3
+hook_05|Every quarter this year.|0.45
+hook_06|More viewers, less money.|0.6
+hook_07|That sounds like a trend that's dying.|0.3
+hook_08|It's actually the opposite.|0.45
+hook_09|The money isn't leaving micro dramas.|0.3
+hook_10|It's moving.|0.45
+hook_11|And in September, YouTube quietly built it a new home.|0.68
+hook_12|So in this video, I'll show you where that money is going.|0.3
+hook_13|The one mistake that gets AI drama channels demonetized, before they even start.|0.38
+hook_14|And I'm going to make episode one of a real AI micro drama, right here, with Claude, without paying for a single tool.|0.52
+hook_16|Stay to the end.|0.3
+hook_17|Because the thing that makes people binge a drama, is the one thing AI can't do for you.|0.75
+shift_01|Here's what happened.|0.38
+shift_02|Sensor Tower tracked eight of the biggest drama apps in America.|0.25
+shift_03|Reel Short, Drama Box, and six more.|0.45
+shift_04|This year, their monthly users went up ninety three percent.|0.45
+shift_05|But their in app revenue went down.|0.38
+shift_06|Seven percent in the first quarter.|0.25
+shift_07|Thirty three in the second.|0.25
+shift_08|Twenty eight in the third.|0.52
+shift_09|How?|0.38
+shift_10|Two out of every three downloads came from paid ads.|0.38
+shift_11|People install the app, watch the free episodes, and hit a paywall.|0.38
+shift_12|And nearly sixty percent of them leave.|0.52
+shift_13|So the apps buy even more ads, to replace them.|0.38
+shift_14|That's a treadmill.|0.68
+shift_15|Now look at YouTube.|0.38
+shift_16|On September twenty third, YouTube launched Shorts series.|0.38
+shift_17|You can now put your Shorts into seasons and episodes, with custom thumbnails, and they play one after the other.|0.3
+shift_19|On your phone, on the web, and on the TV.|0.45
+shift_20|YouTube says microdrama watch time grew more than fifty percent in a year.|0.45
+shift_21|So the viewers are already there.|0.3
+shift_22|No app to install. No paywall to quit at.|0.52
+shift_23|Sounds like free money, right?|0.45
+shift_24|It's not. There's a trap.|0.75
+trap_01|Picture this. It's an illustration, not a real channel.|0.45
+trap_02|It's one in the morning.|0.3
+trap_03|You've just found a tool that turns one prompt into a whole drama.|0.38
+trap_04|You type, billionaire, secret twin, revenge.|0.45
+trap_05|Ninety seconds later, episode one is done.|0.38
+trap_06|And you think, I'm posting ten of these a day.|0.45
+trap_07|So you do. Thirty episodes in a week.|0.38
+trap_08|Same rich guy. Same betrayal. Same slap at second forty.|0.6
+trap_09|Then the email arrives.|0.45
+trap_10|Your channel isn't eligible for monetization.|0.75
+trap_11|The reason I'm telling you this, is that YouTube's policy describes that channel almost word for word.|0.52
+trap_13|In my last video, we read the inauthentic content policy line by line.|0.38
+trap_14|It names characters put in the same situation, over and over, with the same outcome.|0.38
+trap_15|And it names stitching together unrelated or inconsistent AI clips.|0.52
+trap_16|That's most AI dramas right now.|0.3
+trap_17|A template, and a face that changes every shot.|0.6
+trap_18|So the problem isn't AI.|0.3
+trap_19|The problem is a drama with no writer.|0.6
+trap_20|Therefore, we're building this the other way round.|0.3
+trap_21|Story first. AI second.|0.75
+story_01|I open Claude, and I don't ask it for a drama.|0.3
+story_02|I ask it a question.|0.45
+story_03|What's the scariest text you could get, from your own phone number?|0.68
+story_04|That's our series. It's called Wrong Number.|0.45
+story_05|A night shift nurse called Maya gets a message from her own number.|0.38
+story_06|It says, don't open the door.|0.6
+story_07|Then someone knocks.|0.75
+story_08|That's all of episode one. Setup, twist, cliffhanger.|0.45
+story_09|And here's the rule that makes it a series, and not a template.|0.38
+story_10|Every episode answers one question, and asks a new one.|0.45
+story_11|The situation never repeats. The outcome always changes.|0.52
+story_12|So I ask Claude for three things.|0.3
+story_13|A one page series bible. The characters.|0.25
+story_14|And the cliffhanger for each of the first five episodes.|0.45
+story_15|Then I cut anything that sounds like a thousand other dramas.|0.45
+story_16|Honestly? That cut is your job. Not the AI's.|0.75
+cast_01|But a great script still dies if Maya looks different in every shot.|0.38
+cast_02|That's the inconsistent clips problem.|0.45
+cast_03|So instead of generating random video clips, I use a free 2D animation kit that runs inside Claude Code.|0.38
+cast_05|Every character is drawn by code.|0.38
+cast_06|Same face. Same scrubs. Same voice.|0.25
+cast_07|In every shot, in every episode.|0.45
+cast_08|You describe a character once, and it's locked.|0.45
+cast_09|That's what makes viewers feel they know Maya by episode three.|0.75
+voice_01|Now she needs a voice.|0.38
+voice_02|You've got two free options.|0.3
+voice_03|Record it yourself on your phone.|0.3
+voice_04|Or use Ko-ko-ro, a free, open source voice model that runs on your own computer.|0.45
+voice_05|A drama has more than one voice, so give every character their own, and never swap them.|0.45
+voice_07|Then the kit adds music and sound effects.|0.3
+voice_08|And the knock on the door gets its own hit.|0.75
+render_01|Then I tell Claude, render episode one, vertical, nine by sixteen.|0.45
+render_02|It builds the scenes, times every line to the voice, puts captions in the safe zone, and exports the video.|0.45
+render_04|And it all renders right on my own computer.|0.45
+render_05|Total cost in tools? Zero.|0.45
+render_06|The only thing you need is your Claude account.|0.75
+result_01|Here it is.|0.75
+result_02|So, who sent that message?|0.52
+result_03|That one question is what makes someone tap episode two.|0.75
+money_01|Now, money. Straight answers.|0.45
+money_02|One. Ad revenue.|0.38
+money_03|Shorts in a series still count as Shorts.|0.3
+money_04|To join the Partner Program, you need a thousand subscribers, and ten million Shorts views in ninety days.|0.38
+money_06|And from February first, twenty twenty seven, new channels will need twenty million.|0.6
+money_07|Two. Memberships.|0.38
+money_08|YouTube's launch post doesn't mention payment.|0.3
+money_09|But when YouTube's Kurt Wilms was asked about it, his answer, as reported by Business Insider, was simple.|0.38
+money_11|Give viewers a few episodes for free, and put the rest behind memberships.|0.45
+money_12|And memberships open much earlier.|0.3
+money_13|Five hundred subscribers, and three million Shorts views in ninety days.|0.38
+money_14|That bar isn't going up in February.|0.45
+money_15|That's the app model, without the ad treadmill.|0.6
+money_16|Three. The story itself.|0.38
+money_17|Once a series works, Maya is a character people know.|0.3
+money_18|That opens doors. More seasons. Spin offs. Sponsors.|0.45
+money_19|I won't promise you numbers here.|0.3
+money_20|Anyone who does is guessing.|0.75
+missing_01|So, the thing I promised at the start.|0.38
+missing_02|Why do people binge one drama, and quit another after ten seconds?|0.52
+missing_03|Look at those apps again.|0.3
+missing_04|Users up ninety three percent. And nearly sixty percent of them leave.|0.52
+missing_05|People don't quit because the animation is cheap.|0.3
+missing_06|They quit when they can guess what happens next.|0.52
+missing_07|And a template is, by definition, something you can guess.|0.6
+missing_08|AI can draw Maya.|0.25
+missing_09|It can give her a voice.|0.25
+missing_10|It can render a hundred episodes.|0.38
+missing_11|But it can't decide who's at that door.|0.6
+missing_12|That's yours.|0.75
+recap_01|So here's the whole thing.|0.38
+recap_02|The viewers are on YouTube, and Shorts series gives them a season to binge.|0.45
+recap_03|Don't template it.|0.38
+recap_04|Write one real question per episode, lock your characters, and let the kit do the drawing.|0.45
+recap_06|The series bible prompt I used is in the description.|0.6
+recap_07|AI is the camera crew.|0.38
+recap_08|The story still has to be yours.|0.75
