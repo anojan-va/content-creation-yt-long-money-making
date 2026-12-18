@@ -143,12 +143,12 @@ S = {
   (0, M(layout="kinetic", text="*5* faceless styles\ngetting hit", palette="red", sync=True, style="pop", sfx=False, tr="circleopen",
         fx={"punch": ["w:five"]}, callouts=[{"text": "Is *yours* on this list?", "t": "w:five", "pos": "bottom", "dur": 1.6, "style": "pill", "sfx": "pop"}])),
   ("number", M(layout="media", src="assets/real/clips/ai_story.mp4", move="push", label="#1 · Template story channels", captions=False, sfx=False, tr="zoomin",
-        callouts=[TAG_FMT, {"text": "Same plot · same voice · *new names*", "t": "w:same", "pos": "top", "dur": 3.6, "style": "pill", "sfx": ""}], fx={"punch": ["w:names"]})),
+        callouts=[{"text": "Real upload · *AI story channel*", "t": 0.3, "pos": "top-right", "dur": 99, "style": "tag", "sfx": ""}, {"text": "Same plot · same voice · *new names*", "t": "w:same", "pos": "top", "dur": 3.6, "style": "pill", "sfx": ""}], fx={"punch": ["w:names"]})),
   ("rule", M(layout="browser", src=PG + "pol_slideshow.png", palette="paper", t_zoom=0.3, cursor=False, sfx=False, tr="slideleft",
         steps=[{"find": Q["slideshow"], "t_hl": "w:storylines", "zoom": 2.0}], fx={"punch": ["w:storylines"]})),
   ("number#2", M(layout="split", style="cols", palette="dark", sfx=False, tr="wipeup", header={"text": "#2 · *Slideshows & scrolling text*", "t": 0.1}, panels=[
-      {"src": "assets/real/clips/reddit_story.mp4", "fit": "cover", "pos": "50% 50%", "dim": .1, "label": "Reddit-story channels", "sub": "real upload", "t": 0.3, "tone": "white"},
-      {"src": PG + "pol_slideshow.png", "fit": "cover", "pos": "30% 92%", "dim": .1, "label": "“…with *minimal or no* narrative”", "t": "w:literally", "tone": "red"}])),
+      {"src": "assets/real/clips/reddit_story.mp4", "fit": "contain", "pos": "50% 12%", "dim": .02, "cpos": "bottom", "label": "Reddit-story channels", "sub": "real upload", "t": 0.3, "tone": "white"},
+      {"src": PG + "pol_slideshow.png", "fit": "cover", "pos": "30% 92%", "dim": .1, "label": "“*minimal or no* narrative”", "t": "w:literally", "tone": "red"}])),
   ("number#3", M(layout="split", style="angle", palette="dark", sfx=False, tr="pixelize", panels=[
       {"src": PG + "ys_clips_crop.jpg", "pos": "50% 35%", "dim": .2, "label": "#3 · AI clip mashups", "sub": "real search results", "t": 0.2, "tone": "white"},
       {"src": PG + "pol_clips.png", "pos": "50% 55%", "dim": .15, "label": "“*inconsistent* AI clips”", "t": "w:unrelated", "tone": "red"}], fx={"glitch": ["w:cool"]})),

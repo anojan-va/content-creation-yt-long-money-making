@@ -1063,7 +1063,8 @@ class Scene:
             badge = ""
             if p.get("to") and p["to"].get("badge"):
                 badge = f'<div class="spbadge" id="{i}b">{esc(p["to"]["badge"])}</div>'
-            content = f'<div class="spc" style="left:{cx0}px;width:{cw0}px">{old}{num}{lab}{sub}{stamp}</div>{badge}'
+            cjust = {"bottom": "justify-content:flex-end;padding-bottom:60px;", "top": "justify-content:flex-start;padding-top:60px;"}.get(p.get("cpos"), "")
+            content = f'<div class="spc" style="left:{cx0}px;width:{cw0}px;{cjust}">{old}{num}{lab}{sub}{stamp}</div>{badge}'
             self.html.append(f'<div id="{i}" class="spanel{" spa" if style == "angle" else ""}" style="left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;{clip}border-color:{tone}55">{bg}{content}</div>')
             # entrance
             if style == "angle":

@@ -1138,9 +1138,9 @@
      "tr": "zoomin",
      "callouts": [
       {
-       "text": "Real YouTube search · *format examples*",
-       "t": 0.2,
-       "pos": "bottom-left",
+       "text": "Real upload · *AI story channel*",
+       "t": 0.3,
+       "pos": "top-right",
        "dur": 99,
        "style": "tag",
        "sfx": ""
@@ -1198,9 +1198,10 @@
      "panels": [
       {
        "src": "assets/real/clips/reddit_story.mp4",
-       "fit": "cover",
-       "pos": "50% 50%",
-       "dim": 0.1,
+       "fit": "contain",
+       "pos": "50% 12%",
+       "dim": 0.02,
+       "cpos": "bottom",
        "label": "Reddit-story channels",
        "sub": "real upload",
        "t": 0.3,
@@ -1211,7 +1212,7 @@
        "fit": "cover",
        "pos": "30% 92%",
        "dim": 0.1,
-       "label": "“…with *minimal or no* narrative”",
+       "label": "“*minimal or no* narrative”",
        "t": "w:literally",
        "tone": "red"
       }
