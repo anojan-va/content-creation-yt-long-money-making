@@ -56,7 +56,7 @@ S = {
       {"text": "What actually gets channels hit", "t": "w:exactly", "icon": "q"},
       {"text": "5 faceless styles getting hit", "t": "w:which", "icon": "x"},
       {"text": "4 styles still paid in 2027", "t": "w:four", "icon": "check"}],
-      callouts=[{"text": "Got hit? Tell me *when* in the comments", "t": "w:paid", "pos": "top-right", "dur": 3.0, "style": "pill", "sfx": "pop"}])),
+      callouts=[{"text": "Got hit? Comment *below*", "t": "w:paid", "pos": "top-right", "dur": 3.0, "style": "pill", "sfx": "pop"}])),
  ],
  "proof": [
   (0, M(layout="fan", title="Receipts, *not rumours*", palette="blue", aspect="9:10", stagger=0.3, sfx=False, captions=False,
