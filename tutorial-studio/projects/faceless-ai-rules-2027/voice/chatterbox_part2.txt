@@ -4,8 +4,7 @@ rules_03|In July this year, they split it into three parts. Part one... generic 
 rules_04|YouTube's words: content that looks like it's made with a template, or that may feel repetitive to viewers after watching several videos in a row from the same channel.
 rules_05|Part two... unsatisfying or off-putting. That includes videos that stitch together unrelated or inconsistent AI clips, with no clear story.
 rules_06|Part three is the one people miss. AI personas on sensitive topics. An AI doctor giving health advice. An AI podcast host giving you investment tips.
-rules_07|Those don't get monetized. [dramatic] Full stop.
-rules_08|And then there's the one sentence I want you to remember from this whole video.
+rules_07|Those don't get monetized... full stop. And then there's the one sentence I want you to remember from this whole video.
 rules_09|The substance of each video should be materially varied... and deliver creative, educational, or other value.
 rules_10|That's it. That's the test. Not, did you use AI. Did every video bring something new?
 rules_11|In fact, the same page lists using AI to edit your scripts, or to generate a unique background visual, as allowed.

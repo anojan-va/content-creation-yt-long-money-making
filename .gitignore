@@ -36,3 +36,4 @@ tutorial-studio/showcase/manim/media/
 tutorial-studio/projects/*/assets/**/*.mp4
 tutorial-studio/projects/*/voice/**/*.wav
 tutorial-studio/projects/*/voice/**/*.mp3
+tutorial-studio/projects/*/voice/chatterbox/*.json
