@@ -886,7 +886,11 @@ class Scene:
             self.sfx.append((tz + 0.75, "swish", -15))
             # slow drift along the quote while it is read (keeps the frame alive)
             dx = -min(80, w * s1 * 0.04)
-            self.js.append(f"tl.to('#bpage',{{x:'+={dx:.1f}',y:'-=10',duration:2.6,ease:'sine.inOut'}},{n3(tz + 0.95)});")
+            # the drift must end before the next step moves the page, or the two tweens fight (visible shake)
+            nxt = self.t(steps[si + 1].get("t"), tz + 3.6) if si + 1 < len(steps) else self.T
+            ddur = min(2.6, max(nxt, tz + 0.4) - (tz + 0.95) - 0.05)
+            if ddur > 0.3:
+                self.js.append(f"tl.to('#bpage',{{x:'+={dx * ddur / 2.6:.1f}',y:'-={10 * ddur / 2.6:.1f}',duration:{n3(ddur)},ease:'sine.inOut'}},{n3(tz + 0.95)});")
             if si == 0 and v.get("cursor", True):
                 cx, cy = x + min(w * 0.35, 120), y + h + 6
                 cs = 26 / s1
