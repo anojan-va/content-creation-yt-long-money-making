@@ -26,15 +26,17 @@
  "music": {
   "mood": "mystery",
   "intensity": 0.35,
-  "volume_db": -23,
+  "volume_db": -21,
   "sections": {
    "hook": {
-    "mood": "tension",
-    "intensity": 0.45
+    "file": "assets/music/interloper.mp3",
+    "from": 5,
+    "after_drop_from": 55
    },
    "proof": {
-    "mood": "mystery",
-    "intensity": 0.5
+    "file": "assets/music/cipher.mp3",
+    "from": 5,
+    "after_drop_from": 60
    },
    "rules": {
     "mood": "dark",
@@ -127,7 +129,7 @@
      "t_zoom": 0.5,
      "cursor": false,
      "sfx": false,
-     "tr": "cut",
+     "tr": "slideleft",
      "steps": [
       {
        "find": "November 25, 2026",
@@ -193,7 +195,7 @@
      "sfx": [
       "glitch"
      ],
-     "tr": "cut",
+     "tr": "pixelize",
      "dur": 4.24
     },
     {
@@ -205,7 +207,8 @@
      "sync": true,
      "style": "type",
      "sfx": false,
-     "tr": "cut",
+     "tr": "fadeblack",
+     "tr_sfx": "",
      "dur": 2.12
     },
     {
@@ -216,7 +219,7 @@
      "sfx": [
       "impact"
      ],
-     "tr": "cut",
+     "tr": "zoomin",
      "panels": [
       {
        "src": "assets/real/slop_HT49iue0_4w.jpg",
@@ -261,7 +264,7 @@
      "sync": true,
      "style": "strike",
      "sfx": false,
-     "tr": "cut",
+     "tr": "hblur",
      "fx": {
       "punch": [
        "w:else"
@@ -275,7 +278,7 @@
      "title": "By the end of this video",
      "palette": "blue",
      "sfx": false,
-     "tr": "cut",
+     "tr": "smoothup",
      "items": [
       {
        "text": "What actually gets channels hit",
@@ -313,6 +316,7 @@
     {
      "type": "motion",
      "layout": "fan",
+     "tr": "circleopen",
      "title": "Receipts, *not rumours*",
      "palette": "blue",
      "aspect": "9:10",
@@ -347,7 +351,7 @@
      "role": "CEO, YouTube",
      "t_name": "w:mohan",
      "sfx": false,
-     "tr": "cut",
+     "tr": "smoothleft",
      "card": {
       "src": "assets/real/letter_video.jpg",
       "label": "Official: YouTube's 2026 priorities",
@@ -378,7 +382,7 @@
      "t_zoom": 0.4,
      "cursor": false,
      "sfx": false,
-     "tr": "cut",
+     "tr": "slideup",
      "steps": [
       {
        "find": "Is YouTube Finally Cracking Down on AI? 16 Channels With 35 Million Subs Just Got Wiped Out",
@@ -394,7 +398,7 @@
      "style": "rows",
      "palette": "dark",
      "sfx": false,
-     "tr": "cut",
+     "tr": "zoomin",
      "panels": [
       {
        "src": "assets/real/slop_3DGRgFBl1qs.jpg",
@@ -428,7 +432,7 @@
      "t_zoom": 0.4,
      "cursor": false,
      "sfx": false,
-     "tr": "cut",
+     "tr": "wipeleft",
      "steps": [
       {
        "find": "104 (21%) of the first 500 videos were AI-generated",
@@ -451,7 +455,7 @@
      "t_zoom": 0.3,
      "cursor": false,
      "sfx": false,
-     "tr": "cut",
+     "tr": "smoothright",
      "steps": [
       {
        "find": "07/13/2026",
@@ -478,7 +482,7 @@
      "sfx": [
       "swish"
      ],
-     "tr": "cut",
+     "tr": "fadewhite",
      "dur": 2.66
     },
     {
@@ -489,7 +493,7 @@
      "sub": "from Team YouTube to creators who got hit · tallied by Cliptude",
      "palette": "blue",
      "sfx": false,
-     "tr": "cut",
+     "tr": "circleopen",
      "callouts": [
       {
        "text": "Nov 20–24, 2026",
@@ -508,7 +512,7 @@
      "title": "*65* Team YouTube replies · the reason given",
      "palette": "dark",
      "sfx": false,
-     "tr": "cut",
+     "tr": "hblur",
      "max": 33,
      "bars": [
       {
@@ -564,7 +568,7 @@
      "sync": true,
      "style": "pop",
      "sfx": false,
-     "tr": "cut",
+     "tr": "zoomin",
      "fx": {
       "punch": [
        "w:everything"
@@ -1819,5 +1823,6 @@
  "grade": {
   "grain": 3,
   "vignette": true
- }
+ },
+ "sfx_gain_db": -7
 }

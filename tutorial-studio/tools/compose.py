@@ -463,34 +463,82 @@ def caption_on(v):
 
 
 # ---------------------------------------------------------------- main
-def section_music(mus, plan, total, bdir):
-    """Music bed that follows the story: a mood per section (crossfaded) and 'drops' (music cut out before a reveal).
-    edit.json music: {"sections": {"hook": {"mood": "tension", "intensity": 0.5}, ...}, "mood": <fallback>,
-                      "drops": [{"section": "hook", "at": "w:but#1", "dur": 1.5, "lead": 0.4}]}"""
-    parts, filt, inputs = [], [], []
-    for pe in plan:
-        spec = mus["sections"].get(pe["sid"]) or {"mood": mus.get("mood", "mystery"), "intensity": mus.get("intensity", 0.35)}
-        mood, inten = spec["mood"], float(spec.get("intensity", 0.4))
-        src = os.path.join(bdir, f"music_{mood}_{int(inten * 100)}_{int(total) + 4}.wav")
-        if not os.path.exists(src):
-            print(f"generating music ({mood} {inten})...")
-            run([sys.executable, MUSIC_PY, "--mood", mood, "--intensity", str(inten), "--dur", f"{total + 4:.1f}", "--out", src])
-        k = len(inputs) // 2; inputs += ["-i", src]
-        a, d = pe["start"], pe["dur"] + 1.0
-        fi = "" if k == 0 else "afade=t=in:d=0.8,"
-        filt.append(f"[{k}:a]atrim={a:.3f}:{a + d:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
-                    f"{fi}afade=t=out:st={d - 1.0:.3f}:d=1.0,adelay={int(a * 1000)}|{int(a * 1000)}[m{k}]")
-        parts.append(f"[m{k}]")
-    dips = []
+def _beats(path, bdir):
+    """Beat times of a music file (cached)."""
+    cj = os.path.join(bdir, "beats_" + os.path.basename(path) + ".json")
+    if os.path.exists(cj) and os.path.getmtime(cj) > os.path.getmtime(path):
+        return load_json(cj)
+    import librosa
+    y, sr = librosa.load(path, sr=22050, mono=True)
+    _, bt = librosa.beat.beat_track(y=y, sr=sr)
+    out = [float(x) for x in librosa.frames_to_time(bt, sr=sr)]
+    save_json(cj, out)
+    return out
+
+
+def _sync_start(want, cuts, beats, span=1.5):
+    """Shift the track start (within +-span s) so the edit's cuts land on beats."""
+    import numpy as np
+    B = np.array(beats); best, bs = want, -1
+    for s0 in np.arange(max(0, want - span), want + span, 0.01):
+        d = np.array([np.min(np.abs(B - (s0 + c))) for c in cuts]) if cuts else np.zeros(1)
+        sc = float(np.sum(np.exp(-d ** 2 / (2 * 0.04 ** 2))))
+        if sc > bs:
+            best, bs = float(s0), sc
+    return best
+
+
+def section_music(mus, plan, total, bdir, P):
+    """Music bed that follows the story.
+    edit.json music.sections[sid]: {"file": "assets/music/x.mp3", "from": 5, "after_drop_from": 55, "gain_db": 0}
+                                   or {"mood": "tension", "intensity": 0.5} (generated)
+    music.drops: [{"section": "hook", "at": "w:but", "dur": 1.5, "lead": 0.35}]: the music stops before a reveal and
+    comes back on a beat, from a later (bigger) part of the track. File tracks start where the edit's cuts land on beats."""
+    import numpy as np
+    filt, inputs, parts = [], [], []
+    drops = {}
     for dr in mus.get("drops", []):
         pe = next((x for x in plan if x["sid"] == dr["section"]), None)
-        if not pe:
-            continue
-        t0 = pe["start"] + tval(dr["at"], pe["words"], 0) - float(dr.get("lead", 0.4))
-        dips.append((t0, t0 + float(dr.get("dur", 1.5))))
-    vol = "+".join(f"between(t,{x:.3f},{y:.3f})" for x, y in dips)
-    tail = f",volume='if({vol},0.04,1)':eval=frame" if dips else ""
-    filt.append(f"{''.join(parts)}amix=inputs={len(parts)}:normalize=0:dropout_transition=0,atrim=0:{total + 1:.3f}{tail}[out]")
+        if pe:
+            t0 = tval(dr["at"], pe["words"], 0) - float(dr.get("lead", 0.4))
+            drops[pe["sid"]] = (t0, t0 + float(dr.get("dur", 1.5)))
+
+    def add(src, a_src, seg_len, at, fin, fout, gain):
+        k = len(inputs) // 2; inputs.extend(["-i", src])
+        f = (f"[{k}:a]atrim={a_src:.3f}:{a_src + seg_len:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
+             f"volume={gain:.2f}dB,")
+        if fin:
+            f += f"afade=t=in:d={fin:.2f},"
+        f += f"afade=t=out:st={max(0, seg_len - fout):.3f}:d={fout:.2f},adelay={int(at * 1000)}|{int(at * 1000)}[m{k}]"
+        filt.append(f); parts.append(f"[m{k}]")
+
+    for i, pe in enumerate(plan):
+        spec = mus["sections"].get(pe["sid"]) or {"mood": mus.get("mood", "mystery"), "intensity": mus.get("intensity", 0.35)}
+        a, D = pe["start"], pe["dur"]
+        fin = 0 if i == 0 else 0.8
+        if spec.get("file"):
+            src = os.path.join(P, spec["file"])
+            beats = _beats(src, bdir)
+            cuts = [vt for (_, _, vt) in pe["visuals"]]
+            s0 = _sync_start(float(spec.get("from", 0)), cuts, beats)
+            gain = float(spec.get("gain_db", 0))
+            if pe["sid"] in drops:
+                d0, d1 = drops[pe["sid"]]
+                add(src, s0, d0 + 0.15, a, fin, 0.15, gain)
+                want = float(spec.get("after_drop_from", s0 + d1))
+                r0 = min(beats, key=lambda b: abs(b - want))  # come back on a beat
+                add(src, r0, D - d1 + 1.0, a + d1, 0.05, 1.0, gain + float(spec.get("after_drop_gain_db", 1.5)))
+            else:
+                add(src, s0, D + 1.0, a, fin, 1.0, gain)
+            print(f"  music [{pe['sid']}] {os.path.basename(src)} from {s0:.2f}s (beat-synced)")
+        else:
+            mood, inten = spec["mood"], float(spec.get("intensity", 0.4))
+            src = os.path.join(bdir, f"music_{mood}_{int(inten * 100)}_{int(total) + 4}.wav")
+            if not os.path.exists(src):
+                print(f"generating music ({mood} {inten})...")
+                run([sys.executable, MUSIC_PY, "--mood", mood, "--intensity", str(inten), "--dur", f"{total + 4:.1f}", "--out", src])
+            add(src, a, D + 1.0, a, fin, 1.0, 0)
+    filt.append(f"{''.join(parts)}amix=inputs={len(parts)}:normalize=0:dropout_transition=0,atrim=0:{total + 1:.3f}[out]")
     out = os.path.join(bdir, "music_bed.wav")
     run(["ffmpeg", "-y", "-v", "error"] + inputs + ["-filter_complex", ";".join(filt), "-map", "[out]", out])
     return out
@@ -607,8 +655,9 @@ def main():
                 render_clip(v, d + tail, brand, out, bdir, local_sfx, t_abs, pe["words"], vst, P)
         if typ in ("card",):
             local_sfx = [x for x in local_sfx if not (x[1] == "whoosh" and abs(x[0] - t_abs) < 0.01)]
-        if f["tr"] and TR_SFX.get(f["tr"], ("whoosh", -12)):
-            nm, db = TR_SFX.get(f["tr"], ("whoosh", -12))
+        trs = v.get("tr_sfx", TR_SFX.get(f["tr"], ("whoosh", -12)) if f["tr"] else None)  # "tr_sfx": "" = silent transition
+        if trs:
+            nm, db = (trs, -12) if isinstance(trs, str) else trs
             local_sfx.append((max(0, t_abs - 0.12), nm, db))
         sfx += local_sfx
         if a.stills:
@@ -664,7 +713,7 @@ def main():
             idx += 1
     mpath = None
     if mus.get("sections"):
-        mpath = section_music(mus, plan, total, bdir)
+        mpath = section_music(mus, plan, total, bdir, P)
         ain += ["-i", mpath]
     elif mus.get("file"):
         mpath = os.path.join(P, mus["file"])
@@ -708,7 +757,7 @@ def main():
             if not os.path.exists(p) or st >= total:
                 continue
             ms = int(max(0, st) * 1000)
-            af.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume={db}dB,adelay={ms}|{ms}[s{k}]")
+            af.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume={db + float(cfg.get('sfx_gain_db', 0))}dB,adelay={ms}|{ms}[s{k}]")
             mix.append(f"[s{k}]")
             idx += 1; k += 1
     for (sp, st) in clip_audio:
