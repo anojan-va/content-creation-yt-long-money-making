@@ -133,7 +133,7 @@ S = {
         callouts=[{"text": "Not *one* video", "t": 0.2, "pos": "top-right", "dur": 2.6, "style": "tag", "sfx": ""}])),
   ("and#4", M(layout="browser", src=PG + "pol_whole.png", palette="dark", t_zoom=0.3, cursor=False, sfx=False, tr="smoothup",
         steps=[{"find": Q["whole"], "t_hl": "w:whole", "zoom": 2.4}])),
-  ("so", M(layout="wall", src=TMPL[0], srcs=TMPL, cols=8, rows=4, t_clone=0.6, intro="clone", palette="red", title="30 uploads · *one template*",
+  ("so", M(layout="wall", src=TMPL[0], srcs=TMPL[:30], cols=10, rows=3, tile_aspect=9 / 16, copy=False, t_clone=0.6, intro="clone", palette="red", title="30 uploads · *one template*",
         sfx=False, captions=False, tr="radial",
         callouts=[{"text": "*One* great video?", "t": "w:great", "pos": "top-left", "dur": 1.0, "style": "tag", "sfx": ""},
                   {"text": "The *pattern* gets judged", "t": "w:pattern", "pos": "center", "dur": 1.2, "style": "big", "sfx": ""}], fx={"punch": ["w:pattern"]})),

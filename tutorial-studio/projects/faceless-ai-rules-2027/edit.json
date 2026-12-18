@@ -1055,12 +1055,12 @@
       "assets/real/tmpl/tmpl_26.jpg",
       "assets/real/tmpl/tmpl_27.jpg",
       "assets/real/tmpl/tmpl_28.jpg",
-      "assets/real/tmpl/tmpl_29.jpg",
-      "assets/real/tmpl/tmpl_30.jpg",
-      "assets/real/tmpl/tmpl_31.jpg"
+      "assets/real/tmpl/tmpl_29.jpg"
      ],
-     "cols": 8,
-     "rows": 4,
+     "cols": 10,
+     "rows": 3,
+     "tile_aspect": 0.5625,
+     "copy": false,
      "t_clone": 0.6,
      "intro": "clone",
      "palette": "red",
