@@ -1759,7 +1759,7 @@
       },
       {
        "text": "AI person giving health / money / legal advice?",
-       "t": "w:4",
+       "t": "w:4#2",
        "icon": "num"
       }
      ],
@@ -1775,7 +1775,7 @@
       {
        "text": "Nobody? That's a *template*",
        "t": "w:anyone",
-       "pos": "bottom-right",
+       "pos": "bottom",
        "dur": 2.0,
        "style": "pill",
        "sfx": ""
@@ -1783,15 +1783,15 @@
       {
        "text": "Script · research · *commentary*",
        "t": "w:research",
-       "pos": "bottom-right",
-       "dur": 2.4,
+       "pos": "bottom",
+       "dur": 1.5,
        "style": "pill",
        "sfx": ""
       },
       {
        "text": "It has to *go*",
        "t": "w:yes",
-       "pos": "bottom-right",
+       "pos": "top-right",
        "dur": 1.6,
        "style": "big",
        "sfx": ""

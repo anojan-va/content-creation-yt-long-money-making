@@ -1,7 +1,12 @@
 [
   {
-    "section": "fail",
+    "section": "pass",
     "start": 0.0,
-    "dur": 78.26
+    "dur": 77.67
+  },
+  {
+    "section": "test",
+    "start": 77.67,
+    "dur": 49.45
   }
 ]
