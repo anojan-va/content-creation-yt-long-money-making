@@ -56,7 +56,7 @@ S = {
       {"text": "What actually gets channels hit", "t": "w:exactly", "icon": "q"},
       {"text": "5 faceless styles getting hit", "t": "w:which", "icon": "x"},
       {"text": "4 styles still paid in 2027", "t": "w:four", "icon": "check"}],
-      callouts=[{"text": "Got hit? Tell me *when* in the comments", "t": "w:paid", "pos": "bottom", "dur": 3.0, "style": "pill", "sfx": "pop"}])),
+      callouts=[{"text": "Got hit? Tell me *when* in the comments", "t": "w:paid", "pos": "top-right", "dur": 3.0, "style": "pill", "sfx": "pop"}])),
  ],
  "proof": [
   (0, M(layout="fan", title="Receipts, *not rumours*", palette="blue", aspect="9:10", stagger=0.3, sfx=False, captions=False,
@@ -82,7 +82,7 @@ S = {
               {"label": "Unsatisfying", "value": 25, "tone": "amber", "t": "w:unsatisfying"},
               {"label": "Reused content", "value": 2, "tone": "blue", "t": "w:unsatisfying"},
               {"label": "“You used AI”", "value": 0, "tone": "white", "t": "w:none"}], fx={"punch": ["w:none"], "flash": ["w:none"]},
-        callouts=[{"text": "Pause · *guess* first", "t": "w:guess", "pos": "top-right", "dur": 2.2, "style": "tag", "sfx": ""}])),
+        callouts=[{"text": "Your *guess?*", "t": "w:guess", "pos": "center", "dur": 2.0, "style": "big", "sfx": ""}])),
   ("hold", M(layout="kinetic", text="It changes\n*everything.*", palette="purple", sync=True, style="pop", sfx=False, **CUT, fx={"punch": ["w:everything"]})),
  ],
  # ---------------- P2

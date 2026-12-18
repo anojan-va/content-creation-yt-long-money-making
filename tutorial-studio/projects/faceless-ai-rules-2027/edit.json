@@ -297,7 +297,7 @@
       {
        "text": "Got hit? Tell me *when* in the comments",
        "t": "w:paid",
-       "pos": "bottom",
+       "pos": "top-right",
        "dur": 3.0,
        "style": "pill",
        "sfx": "pop"
@@ -546,11 +546,11 @@
      },
      "callouts": [
       {
-       "text": "Pause · *guess* first",
+       "text": "Your *guess?*",
        "t": "w:guess",
-       "pos": "top-right",
-       "dur": 2.2,
-       "style": "tag",
+       "pos": "center",
+       "dur": 2.0,
+       "style": "big",
        "sfx": ""
       }
      ],
