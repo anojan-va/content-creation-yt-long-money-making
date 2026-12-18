@@ -41,7 +41,8 @@
    "rules": {
     "file": "assets/music/deliberate_thought.mp3",
     "from": 0,
-    "after_drop_from": 35
+    "after_drop_from": 35,
+    "after_drop_gain_db": -7
    },
    "review": {
     "file": "assets/music/nerves.mp3",

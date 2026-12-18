@@ -280,7 +280,7 @@ cfg.update({"captions": {"enabled": True, "size": 60}, "sfx_gain_db": -7, "music
     # a mood per section, following the story; the music cuts out right before the two reveals
     "sections": {"hook": {"file": "assets/music/interloper.mp3", "from": 5, "after_drop_from": 55},   # Kevin MacLeod, CC BY 4.0
                  "proof": {"file": "assets/music/cipher.mp3", "from": 5, "after_drop_from": 60},       # Kevin MacLeod, CC BY 4.0
-                 "rules": {"file": "assets/music/deliberate_thought.mp3", "from": 0, "after_drop_from": 35},  # Kevin MacLeod, CC BY 4.0
+                 "rules": {"file": "assets/music/deliberate_thought.mp3", "from": 0, "after_drop_from": 35, "after_drop_gain_db": -7},  # Kevin MacLeod, CC BY 4.0
                  "review": {"file": "assets/music/nerves.mp3", "from": 60},                                  # Kevin MacLeod, CC BY 4.0
                  "fail": {"mood": "tension", "intensity": 0.5}, "pass": {"mood": "hopeful", "intensity": 0.45},
                  "test": {"mood": "calm", "intensity": 0.45}, "deadline": {"mood": "epic", "intensity": 0.4},

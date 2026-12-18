@@ -1,12 +1,12 @@
 [
   {
-    "section": "hook",
+    "section": "rules",
     "start": 0.0,
-    "dur": 41.68
+    "dur": 85.97
   },
   {
-    "section": "proof",
-    "start": 41.68,
-    "dur": 50.57
+    "section": "review",
+    "start": 85.97,
+    "dur": 29.65
   }
 ]
