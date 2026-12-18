@@ -21,8 +21,8 @@ def clean(path):
     ws = [w for s in m.transcribe(str(path), word_timestamps=True)[0] for w in s.words]
     sp = np.sqrt(np.mean(a ** 2)) + 1e-9; cuts = []
     for x, y in zip(ws, ws[1:]):
-        i, j = int((x.end + .08) * sr), int((y.start - .06) * sr)
-        if j - i > int(.15 * sr) and np.sqrt(np.mean(a[i:j] ** 2)) / sp > 0.25:
+        i, j = int((x.end + .18) * sr), int((y.start - .18) * sr)  # wide margins: Whisper word edges are loose
+        if j - i > int(.2 * sr) and np.sqrt(np.mean(a[i:j] ** 2)) / sp > 0.25:
             fd = int(.02 * sr); a[i - fd:i] *= np.linspace(1, 0, fd); a[j:j + fd] *= np.linspace(0, 1, fd); a[i:j] = 0
             print(f"  cleaned pause after '{x.word.strip()}'", flush=True)
         if j - i > int(.6 * sr): cuts.append((i + int(.6 * sr), j))
@@ -47,5 +47,10 @@ for line in open(src):
         print(f"{sid} try{k} {sc:.3f} | {got.strip()}", flush=True)
         if sc > best[0]: best = (sc, tmp)
         if sc >= 0.95: break
-    best[1].rename(outdir / f"{sid}.wav"); clean(outdir / f"{sid}.wav")
+    final = outdir / f"{sid}.wav"; best[1].rename(final)
+    import shutil; shutil.copy(final, outdir / f"{sid}.orig.wav"); clean(final)
+    after = difflib.SequenceMatcher(None, want, norm(" ".join(s.text for s in m.transcribe(str(final))[0]))).ratio()
+    if after < best[0] - 0.01:  # cleaning clipped a word: keep the uncleaned take
+        shutil.copy(outdir / f"{sid}.orig.wav", final); print(f"  clean reverted ({after:.3f} < {best[0]:.3f})", flush=True)
+    (outdir / f"{sid}.orig.wav").unlink()
     for f in outdir.glob(f"{sid}.try*.wav"): f.unlink()
