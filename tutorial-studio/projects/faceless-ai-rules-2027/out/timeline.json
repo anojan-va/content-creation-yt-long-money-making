@@ -1,12 +1,47 @@
 [
   {
-    "section": "deadline",
+    "section": "hook",
     "start": 0.0,
+    "dur": 41.68
+  },
+  {
+    "section": "proof",
+    "start": 41.68,
+    "dur": 50.57
+  },
+  {
+    "section": "rules",
+    "start": 92.25,
+    "dur": 85.97
+  },
+  {
+    "section": "review",
+    "start": 178.22,
+    "dur": 29.65
+  },
+  {
+    "section": "fail",
+    "start": 207.87,
+    "dur": 78.26
+  },
+  {
+    "section": "pass",
+    "start": 286.12,
+    "dur": 77.67
+  },
+  {
+    "section": "test",
+    "start": 363.79,
+    "dur": 49.45
+  },
+  {
+    "section": "deadline",
+    "start": 413.24,
     "dur": 28.53
   },
   {
     "section": "next",
-    "start": 28.53,
+    "start": 441.77,
     "dur": 16.54
   }
 ]
