@@ -912,7 +912,7 @@
     {
      "type": "motion",
      "layout": "browser",
-     "src": "assets/pages/techcrunch.png",
+     "src": "assets/pages/techcrunch2.png",
      "palette": "dark",
      "t_zoom": 0.3,
      "cursor": false,
@@ -921,12 +921,18 @@
      "steps": [
       {
        "find": "July 20, 2026",
-       "t": "w:july",
-       "zoom": 2.6
+       "t": 0.2,
+       "zoom": 2.2
+      },
+      {
+       "find": "As YouTube’s trust and safety chief Matt Halprin explained",
+       "t": "w:chief",
+       "t_hl": "w:matt",
+       "zoom": 1.8
       },
       {
        "find": "“AI can actually allow people to make a lot of videos,” said Halprin. “Sometimes those videos are great",
-       "t": "w:ai",
+       "t": "w:ai#7",
        "t_hl": "w:sometimes",
        "zoom": 1.6
       }
@@ -1018,7 +1024,41 @@
     {
      "type": "motion",
      "layout": "wall",
-     "src": "assets/real/slop_cHEnZV7p0OQ.jpg",
+     "src": "assets/real/tmpl/tmpl_00.jpg",
+     "srcs": [
+      "assets/real/tmpl/tmpl_00.jpg",
+      "assets/real/tmpl/tmpl_01.jpg",
+      "assets/real/tmpl/tmpl_02.jpg",
+      "assets/real/tmpl/tmpl_03.jpg",
+      "assets/real/tmpl/tmpl_04.jpg",
+      "assets/real/tmpl/tmpl_05.jpg",
+      "assets/real/tmpl/tmpl_06.jpg",
+      "assets/real/tmpl/tmpl_07.jpg",
+      "assets/real/tmpl/tmpl_08.jpg",
+      "assets/real/tmpl/tmpl_09.jpg",
+      "assets/real/tmpl/tmpl_10.jpg",
+      "assets/real/tmpl/tmpl_11.jpg",
+      "assets/real/tmpl/tmpl_12.jpg",
+      "assets/real/tmpl/tmpl_13.jpg",
+      "assets/real/tmpl/tmpl_14.jpg",
+      "assets/real/tmpl/tmpl_15.jpg",
+      "assets/real/tmpl/tmpl_16.jpg",
+      "assets/real/tmpl/tmpl_17.jpg",
+      "assets/real/tmpl/tmpl_18.jpg",
+      "assets/real/tmpl/tmpl_19.jpg",
+      "assets/real/tmpl/tmpl_20.jpg",
+      "assets/real/tmpl/tmpl_21.jpg",
+      "assets/real/tmpl/tmpl_22.jpg",
+      "assets/real/tmpl/tmpl_23.jpg",
+      "assets/real/tmpl/tmpl_24.jpg",
+      "assets/real/tmpl/tmpl_25.jpg",
+      "assets/real/tmpl/tmpl_26.jpg",
+      "assets/real/tmpl/tmpl_27.jpg",
+      "assets/real/tmpl/tmpl_28.jpg",
+      "assets/real/tmpl/tmpl_29.jpg",
+      "assets/real/tmpl/tmpl_30.jpg",
+      "assets/real/tmpl/tmpl_31.jpg"
+     ],
      "cols": 8,
      "rows": 4,
      "t_clone": 0.6,

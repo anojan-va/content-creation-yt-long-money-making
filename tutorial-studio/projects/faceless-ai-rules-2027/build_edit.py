@@ -10,6 +10,8 @@ M = lambda **k: dict(type="motion", **k)
 CUT = {"tr": "cut"}
 SLOP = [RL + f"slop_{i}.jpg" for i in ("3DGRgFBl1qs", "ci1WpXXaKZk", "Tnh5p1rIwBk", "t6A9i9PEs_w", "HT49iue0_4w",
                                         "WYKzUb8sSj0", "cHEnZV7p0OQ", "3Rs7K6U8m40", "ooOakLk0BHI", "25wOWF_vyjU")]
+# same thumbnail, tiny per-upload changes (shirt colour, crop, mirror, PART n badge): made by tools_make_template_thumbs.py
+TMPL = [RL + f"tmpl/tmpl_{k:02d}.jpg" for k in range(32)]
 FR = lambda k, p=3: RL + f"f_{k}_{p}.jpg"
 TAG_FMT = {"text": "Real YouTube search · *format examples*", "t": 0.2, "pos": "bottom-left", "dur": 99, "style": "tag", "sfx": ""}
 
@@ -117,8 +119,11 @@ S = {
   ("in#3", M(layout="browser", src=PG + "pol_allowed.png", palette="green", t_zoom=0.3, cursor=False, sfx=False, tr="smoothright",
         steps=[{"find": Q["allowed"], "t_hl": "w:background", "zoom": 2.2}],
         callouts=[{"text": "AI use · *allowed*", "t": "w:allowed", "pos": "top-right", "dur": 1.4, "style": "tag", "sfx": ""}])),
-  ("and#4", M(layout="browser", src=PG + "techcrunch.png", palette="dark", t_zoom=0.3, cursor=False, sfx=False, tr="slideleft",
-        steps=[{"find": "July 20, 2026", "t": "w:july", "zoom": 2.6}, {"find": Q["halprin"], "t": "w:ai", "t_hl": "w:sometimes", "zoom": 1.6}], fx={"punch": ["w:great"]})),
+  ("and#4", M(layout="browser", src=PG + "techcrunch2.png", palette="dark", t_zoom=0.3, cursor=False, sfx=False, tr="slideleft",
+        # fresh capture (quote mid-page). Cues use the right occurrence: "july"/"ai" also appear earlier in the section
+        steps=[{"find": "July 20, 2026", "t": 0.2, "zoom": 2.2},
+               {"find": "As YouTube’s trust and safety chief Matt Halprin explained", "t": "w:chief", "t_hl": "w:matt", "zoom": 1.8},
+               {"find": Q["halprin"], "t": "w:ai#7", "t_hl": "w:sometimes", "zoom": 1.6}], fx={"punch": ["w:great"]})),
  ],
  "review": [
   (0, M(layout="kinetic", text="How they *check* you", palette="dark", sync=True, style="up", sfx=False, tr="fadeblack")),
@@ -128,7 +133,7 @@ S = {
         callouts=[{"text": "Not *one* video", "t": 0.2, "pos": "top-right", "dur": 2.6, "style": "tag", "sfx": ""}])),
   ("and#4", M(layout="browser", src=PG + "pol_whole.png", palette="dark", t_zoom=0.3, cursor=False, sfx=False, tr="smoothup",
         steps=[{"find": Q["whole"], "t_hl": "w:whole", "zoom": 2.4}])),
-  ("so", M(layout="wall", src=SLOP[6], cols=8, rows=4, t_clone=0.6, intro="clone", palette="red", title="30 uploads · *one template*",
+  ("so", M(layout="wall", src=TMPL[0], srcs=TMPL, cols=8, rows=4, t_clone=0.6, intro="clone", palette="red", title="30 uploads · *one template*",
         sfx=False, captions=False, tr="radial",
         callouts=[{"text": "*One* great video?", "t": "w:great", "pos": "top-left", "dur": 1.0, "style": "tag", "sfx": ""},
                   {"text": "The *pattern* gets judged", "t": "w:pattern", "pos": "center", "dur": 1.2, "style": "big", "sfx": ""}], fx={"punch": ["w:pattern"]})),
