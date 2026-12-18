@@ -155,9 +155,9 @@ S = {
   ("number#4", M(layout="split", style="cols", palette="red", sfx=["impact"], tr="radial",
         header={"text": "#4 · *AI faces* giving advice", "t": 0.1},
         badge={"text": "NOT MONETIZED", "sub": "YouTube: AI personas on sensitive topics", "t": "w:out"}, fx={"punch": ["w:out"]}, panels=[
-      {"src": PG + "pol_personas.png", "pos": "30% 45%", "dim": .75, "big": "AI DOCTOR", "big_size": 110, "t": "w:doctor", "tone": "white"},
-      {"src": PG + "pol_personas.png", "pos": "50% 50%", "dim": .75, "big": "AI FINANCE GURU", "big_size": 90, "t": "w:finance", "tone": "amber"},
-      {"src": PG + "pol_personas.png", "pos": "70% 55%", "dim": .75, "big": "AI LAWYER", "big_size": 110, "t": "w:lawyer", "tone": "white"}])),
+      {"src": "assets/gen/ai_doctor.jpg", "pos": "50% 50%", "dim": .05, "big": "AI DOCTOR", "big_size": 110, "t": "w:doctor", "tone": "white"},
+      {"src": "assets/gen/ai_finance.jpg", "pos": "50% 50%", "dim": .05, "big": "AI FINANCE GURU", "big_size": 90, "t": "w:finance", "tone": "amber"},
+      {"src": "assets/gen/ai_lawyer.jpg", "pos": "50% 50%", "dim": .05, "big": "AI LAWYER", "big_size": 110, "t": "w:lawyer", "tone": "white"}])),
   ("number#5", M(layout="doc", title="REUSED CONTENT · NOT ALLOWED", note="YouTube Help · channel monetization policies", palette="blue", sfx=False, tr="smoothleft",
         lines=[{"text": "#5 · Reupload & compilation channels", "t": 0.3, "hl": False},
                {"text": "“Clips of moments from your favorite show", "t": "w:clips#3", "hl": False},

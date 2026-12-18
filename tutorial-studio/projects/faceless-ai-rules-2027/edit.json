@@ -1277,27 +1277,27 @@
      },
      "panels": [
       {
-       "src": "assets/pages/pol_personas.png",
-       "pos": "30% 45%",
-       "dim": 0.75,
+       "src": "assets/gen/ai_doctor.jpg",
+       "pos": "50% 50%",
+       "dim": 0.05,
        "big": "AI DOCTOR",
        "big_size": 110,
        "t": "w:doctor",
        "tone": "white"
       },
       {
-       "src": "assets/pages/pol_personas.png",
+       "src": "assets/gen/ai_finance.jpg",
        "pos": "50% 50%",
-       "dim": 0.75,
+       "dim": 0.05,
        "big": "AI FINANCE GURU",
        "big_size": 90,
        "t": "w:finance",
        "tone": "amber"
       },
       {
-       "src": "assets/pages/pol_personas.png",
-       "pos": "70% 55%",
-       "dim": 0.75,
+       "src": "assets/gen/ai_lawyer.jpg",
+       "pos": "50% 50%",
+       "dim": 0.05,
        "big": "AI LAWYER",
        "big_size": 110,
        "t": "w:lawyer",
