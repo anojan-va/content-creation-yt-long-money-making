@@ -170,26 +170,28 @@ S = {
  ],
  # ---------------- P4
  "pass": [
-  (0, M(layout="kinetic", text="Here's the *good* part", sub="4 AI styles that fit the policy", palette="paper", sync=True, style="up", sfx=False)),
-  ("style", M(layout="media", src=CL + "stickman.mp4", move="push", label="Style 1 · Code-rendered 2D explainers", captions=False, sfx=False, **CUT,
+  (0, M(layout="kinetic", text="Here's the *good* part", sub="4 AI styles that fit the policy", palette="paper", sync=True, style="up", sfx=False, tr="fadewhite",
+        fx={"punch": ["w:good"]})),
+  ("style", M(layout="media", src=CL + "stickman.mp4", move="push", label="Style 1 · Code-rendered 2D explainers", captions=False, sfx=False, tr="smoothup", fx={"punch": ["w:built"]},
         callouts=[{"text": "Built for *this* story", "t": "w:built", "pos": "top-right", "dur": 2.6, "style": "tag", "sfx": ""}])),
-  ("change", M(layout="split", style="cols", palette="dark", sfx=["impact"], **CUT, panels=[
+  ("change", M(layout="split", style="cols", palette="dark", sfx=["impact"], tr="wipeleft", fx={"punch": ["w:changes"]}, panels=[
       {"src": PG + "ys_reddit_crop.jpg", "dim": .35, "label": "Preset template", "sub": "any topic, same video", "t": 0.1, "tone": "white",
        "stamp": {"text": "FAILS", "t": "w:preset", "tone": "red"}},
       {"src": FR("stickman", 3), "dim": .1, "label": "Visuals from the script", "sub": "our 2D render", "t": 0.3, "tone": "white",
-       "stamp": {"text": "PASSES", "t": "w:script", "tone": "green"}}])),
-  ("style#2", {"type": "clip", "src": CL + "whatif.mp4", "in": 2, "fit": "blur", "tr": "cut",
+       "stamp": {"text": "PASSES", "t": "w:script#2", "tone": "green"}}])),
+  ("style#2", {"type": "clip", "src": CL + "whatif.mp4", "in": 2, "fit": "blur", "tr": "zoomin",
         "callouts": [{"t": 0.2, "dur": 3.5, "text": "Style 2 · *3D what-if* stories", "pos": "top-left", "style": "dark"},
                      {"t": "w:moon", "dur": 2.6, "text": "Our 3D render: *What if the Moon disappeared?*", "pos": "bottom", "style": "dark"}]}),
-  ("style#3", M(layout="media", src=CL + "code.mp4", move="pull", label="Style 3 · Walkthroughs & tutorials", captions=False, sfx=False, **CUT,
+  ("style#3", M(layout="media", src=CL + "code.mp4", move="pull", label="Style 3 · Walkthroughs & tutorials", captions=False, sfx=False, tr="slideleft", fx={"punch": ["w:mistakes"]},
         callouts=[{"text": "Your screen · your *process*", "t": "w:screen", "pos": "top-right", "dur": 3.0, "style": "tag", "sfx": ""}])),
-  ("helps", M(layout="media", src=CL + "plan.mp4", move="push", captions=False, sfx=False, **CUT,
+  ("helps", M(layout="media", src=CL + "plan.mp4", move="push", captions=False, sfx=False, tr="hblur", fx={"punch": ["w:nobody"]},
         callouts=[{"text": "AI helps · *you* decide", "t": 0.2, "pos": "top-left", "dur": 2.6, "style": "tag", "sfx": ""},
                   {"text": "Can't be *templated*", "t": "w:nobody", "pos": "center", "dur": 1.6, "style": "big", "sfx": ""}])),
-  ("style#4", M(layout="fan", title="Style 4 · *Research-led* commentary", palette="gold", aspect="9:10", stagger=0.3, sfx=False, captions=False, **CUT,
+  ("style#4", M(layout="fan", title="Style 4 · *Research-led* commentary", palette="gold", aspect="9:10", stagger=0.3, sfx=False, captions=False, tr="circleopen", fx={"punch": ["w:take"]},
         items=[{"src": PG + "pol_varied.png", "label": "Policy"}, {"src": PG + "ibtimes.png", "label": "News"},
                {"src": PG + "techcrunch.png", "label": "Interview"}, {"src": PG + "sej.png", "label": "Dates"}])),
-  ("different#2", M(layout="split", style="cols", palette="dark", sfx=["impact"], **CUT,
+  ("different#2", M(layout="split", style="cols", palette="dark", sfx=["impact"], tr="radial", fx={"punch": ["w:secret", "w:human"], "flash": ["w:human"]},
+        callouts=[{"text": "Which one is *yours?* Comment *1–4*", "t": "w:every#2", "pos": "top", "dur": 2.6, "style": "pill", "sfx": "pop"}],
         badge={"text": "PAID", "sub": "a human decision in every video", "t": "w:human"}, panels=[
       {"src": FR("stick2", 3), "dim": .25, "label": "2D explainers", "t": 0.05, "tone": "white"},
       {"src": FR("whatif", 6), "dim": .2, "label": "3D what-if", "t": 0.2, "tone": "white"},
@@ -197,24 +199,26 @@ S = {
       {"src": PG + "pol_varied.png", "pos": "50% 50%", "dim": .3, "label": "Commentary", "t": 0.5, "tone": "white"}])),
  ],
  "test": [
-  (0, M(layout="kinetic", text="The *5-video* test", sub="tonight · five minutes", palette="blue", sync=True, style="type", sfx=False)),
+  (0, M(layout="kinetic", text="The *5-video* test", sub="tonight · five minutes", palette="blue", sync=True, style="type", sfx=False, tr="fadeblack", tr_sfx="",
+        fx={"punch": ["w:tonight"]})),
   ("open", M(layout="wall", srcs=[FR("stickman", 3), FR("whatif", 3), FR("code", 6), FR("manim", 6), FR("physics", 6)], tile_aspect=16 / 9,
-        cols=5, rows=1, intro="grid", copy=False, palette="dark", title="Last 5 uploads · *back to back*", captions=False, sfx=False, **CUT)),
-  ("then", M(layout="list", title="Ask four questions", palette="gold", sfx=False, **CUT, items=[
+        cols=5, rows=1, intro="grid", copy=False, palette="dark", title="Last 5 uploads · *back to back*", captions=False, sfx=False, tr="smoothright",
+        callouts=[{"text": "Watch like a *reviewer*", "t": "w:reviewer", "pos": "bottom", "dur": 1.8, "style": "pill", "sfx": ""}])),
+  ("then", M(layout="list", title="Ask four questions", palette="gold", sfx=False, tr="wipeup", fx={"punch": ["w:go"], "flash": ["w:go"]}, items=[
       {"text": "Swap the titles. Would anyone notice?", "t": "w:1", "icon": "num"},
       {"text": "Own story: start, middle, payoff?", "t": "w:2", "icon": "num"},
       {"text": "A choice I made in every video?", "t": "w:3", "icon": "num"},
       {"text": "AI person giving health / money / legal advice?", "t": "w:4", "icon": "num"}],
-      callouts=[{"text": "Be the *reviewer*", "t": 0.9, "pos": "top-right", "dur": 2.2, "style": "tag", "sfx": ""},
+      callouts=[{"text": "Pause · *score* yours", "t": 0.9, "pos": "top-right", "dur": 2.2, "style": "tag", "sfx": ""},
                 {"text": "Nobody? That's a *template*", "t": "w:anyone", "pos": "bottom-right", "dur": 2.0, "style": "pill", "sfx": ""},
                 {"text": "Script · research · *commentary*", "t": "w:research", "pos": "bottom-right", "dur": 2.4, "style": "pill", "sfx": ""},
                 {"text": "It has to *go*", "t": "w:yes", "pos": "bottom-right", "dur": 1.6, "style": "big", "sfx": ""}])),
-  ("and#3", M(layout="kinetic", text="One more thing:\n*the AI label*", palette="purple", style="up", sfx=False, **CUT)),
-  ("label", M(layout="browser", src=PG + "disclosure.png", palette="dark", t_zoom=0.3, cursor=False, sfx=False, **CUT,
+  ("and#3", M(layout="kinetic", text="One more thing:\n*the AI label*", palette="purple", style="up", sfx=False, tr="zoomin", fx={"punch": ["w:scared"]})),
+  ("label", M(layout="browser", src=PG + "disclosure.png", palette="dark", t_zoom=0.3, cursor=False, sfx=False, tr="slideup", fx={"punch": ["w:altered"]},
         steps=[{"find": Q["disclose"], "t_hl": "w:realistic", "zoom": 2.0}])),
-  ("youtube", M(layout="browser", src=PG + "ailabels.png", palette="blue", t_zoom=0.3, cursor=False, sfx=False, **CUT,
+  ("youtube", M(layout="browser", src=PG + "ailabels.png", palette="blue", t_zoom=0.3, cursor=False, sfx=False, tr="smoothleft", fx={"punch": ["w:money#2"]},
         steps=[{"find": Q["label"], "t_hl": "w:alone", "zoom": 2.0}])),
-  ("hiding", M(layout="kinetic", text="Hiding it is *the risk.*", palette="red", sync=True, style="strike", sfx=False, **CUT)),
+  ("hiding", M(layout="kinetic", text="Hiding it is *the risk.*", palette="red", sync=True, style="strike", sfx=False, tr="pixelize", fx={"punch": ["w:risky"]})),
  ],
  # ---------------- P5
  "deadline": [
@@ -288,13 +292,16 @@ cfg.update({"captions": {"enabled": True, "size": 60}, "sfx_gain_db": -7, "music
                  "proof": {"file": "assets/music/cipher.mp3", "from": 5, "after_drop_from": 60},       # Kevin MacLeod, CC BY 4.0
                  "rules": {"file": "assets/music/deliberate_thought.mp3", "from": 0, "after_drop_from": 35, "after_drop_gain_db": -7},  # Kevin MacLeod, CC BY 4.0
                  "review": {"file": "assets/music/nerves.mp3", "from": 60},                                  # Kevin MacLeod, CC BY 4.0
-                 "fail": {"file": "assets/music/hit_the_streets.mp3", "from": 5, "after_drop_from": 50},     # Kevin MacLeod, CC BY 4.0 "pass": {"mood": "hopeful", "intensity": 0.45},
-                 "test": {"mood": "calm", "intensity": 0.45}, "deadline": {"mood": "epic", "intensity": 0.4},
+                 "fail": {"file": "assets/music/hit_the_streets.mp3", "from": 5, "after_drop_from": 50},     # Kevin MacLeod, CC BY 4.0
+                 "pass": {"file": "assets/music/inspired.mp3", "from": 30, "after_drop_from": 100},          # Kevin MacLeod, CC BY 4.0
+                 "test": {"file": "assets/music/klockworx.mp3", "from": 15, "after_drop_from": 60},          # Kevin MacLeod, CC BY 4.0 "deadline": {"mood": "epic", "intensity": 0.4},
                  "next": {"mood": "wonder", "intensity": 0.4}, "cta": {"mood": "triumph", "intensity": 0.4}},
     "drops": [{"section": "hook", "at": "w:but", "lead": 0.35, "dur": 1.5},
               {"section": "proof", "at": "w:none", "lead": 0.9, "dur": 1.3},
               {"section": "rules", "at": "w:substance", "lead": 0.5, "dur": 7.0},
-              {"section": "fail", "at": "w:none", "lead": 0.6, "dur": 1.3}]}, "sfx": True,
+              {"section": "fail", "at": "w:none", "lead": 0.6, "dur": 1.3},
+              {"section": "pass", "at": "w:secret", "lead": 0.6, "dur": 1.1},
+              {"section": "test", "at": "w:go", "lead": 0.5, "dur": 1.2}]}, "sfx": True,
             "brand": {"accent": "#FFD400", "accent2": "#22C55E", "channel": ""}, "grade": {"grain": 3, "vignette": True}, "timeline": tl})
 cfg["voice"]["provider"] = "recorded"
 json.dump(cfg, open("edit.json", "w"), indent=1, ensure_ascii=False)

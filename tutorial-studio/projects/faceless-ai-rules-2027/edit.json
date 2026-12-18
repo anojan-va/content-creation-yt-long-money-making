@@ -53,13 +53,15 @@
     "from": 5,
     "after_drop_from": 50
    },
-   "test": {
-    "mood": "calm",
-    "intensity": 0.45
+   "pass": {
+    "file": "assets/music/inspired.mp3",
+    "from": 30,
+    "after_drop_from": 100
    },
-   "deadline": {
-    "mood": "epic",
-    "intensity": 0.4
+   "test": {
+    "file": "assets/music/klockworx.mp3",
+    "from": 15,
+    "after_drop_from": 60
    },
    "next": {
     "mood": "wonder",
@@ -94,6 +96,18 @@
     "at": "w:none",
     "lead": 0.6,
     "dur": 1.3
+   },
+   {
+    "section": "pass",
+    "at": "w:secret",
+    "lead": 0.6,
+    "dur": 1.1
+   },
+   {
+    "section": "test",
+    "at": "w:go",
+    "lead": 0.5,
+    "dur": 1.2
    }
   ]
  },
@@ -1395,7 +1409,13 @@
      "sync": true,
      "style": "up",
      "sfx": false,
-     "dur": 9.75
+     "tr": "fadewhite",
+     "fx": {
+      "punch": [
+       "w:good"
+      ]
+     },
+     "dur": 7.39
     },
     {
      "type": "motion",
@@ -1405,7 +1425,12 @@
      "label": "Style 1 · Code-rendered 2D explainers",
      "captions": false,
      "sfx": false,
-     "tr": "cut",
+     "tr": "smoothup",
+     "fx": {
+      "punch": [
+       "w:built"
+      ]
+     },
      "callouts": [
       {
        "text": "Built for *this* story",
@@ -1416,7 +1441,7 @@
        "sfx": ""
       }
      ],
-     "dur": 12.56
+     "dur": 12.02
     },
     {
      "type": "motion",
@@ -1426,7 +1451,12 @@
      "sfx": [
       "impact"
      ],
-     "tr": "cut",
+     "tr": "wipeleft",
+     "fx": {
+      "punch": [
+       "w:changes"
+      ]
+     },
      "panels": [
       {
        "src": "assets/pages/ys_reddit_crop.jpg",
@@ -1450,19 +1480,19 @@
        "tone": "white",
        "stamp": {
         "text": "PASSES",
-        "t": "w:script",
+        "t": "w:script#2",
         "tone": "green"
        }
       }
      ],
-     "dur": 6.56
+     "dur": 6.16
     },
     {
      "type": "clip",
      "src": "assets/clips/whatif.mp4",
      "in": 2,
      "fit": "blur",
-     "tr": "cut",
+     "tr": "zoomin",
      "callouts": [
       {
        "t": 0.2,
@@ -1479,7 +1509,7 @@
        "style": "dark"
       }
      ],
-     "dur": 16.9
+     "dur": 15.9
     },
     {
      "type": "motion",
@@ -1489,7 +1519,12 @@
      "label": "Style 3 · Walkthroughs & tutorials",
      "captions": false,
      "sfx": false,
-     "tr": "cut",
+     "tr": "slideleft",
+     "fx": {
+      "punch": [
+       "w:mistakes"
+      ]
+     },
      "callouts": [
       {
        "text": "Your screen · your *process*",
@@ -1500,7 +1535,7 @@
        "sfx": ""
       }
      ],
-     "dur": 8.92
+     "dur": 8.32
     },
     {
      "type": "motion",
@@ -1509,7 +1544,12 @@
      "move": "push",
      "captions": false,
      "sfx": false,
-     "tr": "cut",
+     "tr": "hblur",
+     "fx": {
+      "punch": [
+       "w:nobody"
+      ]
+     },
      "callouts": [
       {
        "text": "AI helps · *you* decide",
@@ -1528,7 +1568,7 @@
        "sfx": ""
       }
      ],
-     "dur": 7.1
+     "dur": 5.64
     },
     {
      "type": "motion",
@@ -1539,7 +1579,12 @@
      "stagger": 0.3,
      "sfx": false,
      "captions": false,
-     "tr": "cut",
+     "tr": "circleopen",
+     "fx": {
+      "punch": [
+       "w:take"
+      ]
+     },
      "items": [
       {
        "src": "assets/pages/pol_varied.png",
@@ -1558,7 +1603,7 @@
        "label": "Dates"
       }
      ],
-     "dur": 17.7
+     "dur": 16.46
     },
     {
      "type": "motion",
@@ -1568,7 +1613,26 @@
      "sfx": [
       "impact"
      ],
-     "tr": "cut",
+     "tr": "radial",
+     "fx": {
+      "punch": [
+       "w:secret",
+       "w:human"
+      ],
+      "flash": [
+       "w:human"
+      ]
+     },
+     "callouts": [
+      {
+       "text": "Which one is *yours?* Comment *1–4*",
+       "t": "w:every#2",
+       "pos": "top",
+       "dur": 2.6,
+       "style": "pill",
+       "sfx": "pop"
+      }
+     ],
      "badge": {
       "text": "PAID",
       "sub": "a human decision in every video",
@@ -1621,7 +1685,14 @@
      "sync": true,
      "style": "type",
      "sfx": false,
-     "dur": 6.45
+     "tr": "fadeblack",
+     "tr_sfx": "",
+     "fx": {
+      "punch": [
+       "w:tonight"
+      ]
+     },
+     "dur": 4.89
     },
     {
      "type": "motion",
@@ -1642,8 +1713,18 @@
      "title": "Last 5 uploads · *back to back*",
      "captions": false,
      "sfx": false,
-     "tr": "cut",
-     "dur": 5.5
+     "tr": "smoothright",
+     "callouts": [
+      {
+       "text": "Watch like a *reviewer*",
+       "t": "w:reviewer",
+       "pos": "bottom",
+       "dur": 1.8,
+       "style": "pill",
+       "sfx": ""
+      }
+     ],
+     "dur": 4.38
     },
     {
      "type": "motion",
@@ -1651,7 +1732,15 @@
      "title": "Ask four questions",
      "palette": "gold",
      "sfx": false,
-     "tr": "cut",
+     "tr": "wipeup",
+     "fx": {
+      "punch": [
+       "w:go"
+      ],
+      "flash": [
+       "w:go"
+      ]
+     },
      "items": [
       {
        "text": "Swap the titles. Would anyone notice?",
@@ -1676,7 +1765,7 @@
      ],
      "callouts": [
       {
-       "text": "Be the *reviewer*",
+       "text": "Pause · *score* yours",
        "t": 0.9,
        "pos": "top-right",
        "dur": 2.2,
@@ -1708,7 +1797,7 @@
        "sfx": ""
       }
      ],
-     "dur": 25.16
+     "dur": 22.3
     },
     {
      "type": "motion",
@@ -1717,8 +1806,13 @@
      "palette": "purple",
      "style": "up",
      "sfx": false,
-     "tr": "cut",
-     "dur": 4.36
+     "tr": "zoomin",
+     "fx": {
+      "punch": [
+       "w:scared"
+      ]
+     },
+     "dur": 3.68
     },
     {
      "type": "motion",
@@ -1728,7 +1822,12 @@
      "t_zoom": 0.3,
      "cursor": false,
      "sfx": false,
-     "tr": "cut",
+     "tr": "slideup",
+     "fx": {
+      "punch": [
+       "w:altered"
+      ]
+     },
      "steps": [
       {
        "find": "We require creators to disclose AI-generated or altered content that seems realistic.",
@@ -1736,7 +1835,7 @@
        "zoom": 2.0
       }
      ],
-     "dur": 8.32
+     "dur": 6.78
     },
     {
      "type": "motion",
@@ -1746,7 +1845,12 @@
      "t_zoom": 0.3,
      "cursor": false,
      "sfx": false,
-     "tr": "cut",
+     "tr": "smoothleft",
+     "fx": {
+      "punch": [
+       "w:money#2"
+      ]
+     },
      "steps": [
       {
        "find": "a disclosure label alone does not change how a video is recommended or whether it’s eligible to earn money",
@@ -1754,7 +1858,7 @@
        "zoom": 2.0
       }
      ],
-     "dur": 4.2
+     "dur": 4.44
     },
     {
      "type": "motion",
@@ -1764,7 +1868,12 @@
      "sync": true,
      "style": "strike",
      "sfx": false,
-     "tr": "cut"
+     "tr": "pixelize",
+     "fx": {
+      "punch": [
+       "w:risky"
+      ]
+     }
     }
    ]
   },
