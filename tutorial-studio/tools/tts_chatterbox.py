@@ -15,6 +15,7 @@ def norm(t):
 for line in open(src):
     if "|" not in line: continue
     sid, text = line.rstrip("\n").split("|", 1)
+    text = re.sub(r"\s*\[(sigh|groan|crying|sniff)\]", "", text)  # house rule: never sigh-type tags
     if only and sid not in only: continue
     want = norm(text); best = (-1, None)
     for k in range(4):
