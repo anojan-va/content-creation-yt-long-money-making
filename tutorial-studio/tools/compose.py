@@ -475,7 +475,7 @@ def section_music(mus, plan, total, bdir):
         if not os.path.exists(src):
             print(f"generating music ({mood} {inten})...")
             run([sys.executable, MUSIC_PY, "--mood", mood, "--intensity", str(inten), "--dur", f"{total + 4:.1f}", "--out", src])
-        k = len(inputs); inputs += ["-i", src]
+        k = len(inputs) // 2; inputs += ["-i", src]
         a, d = pe["start"], pe["dur"] + 1.0
         fi = "" if k == 0 else "afade=t=in:d=0.8,"
         filt.append(f"[{k}:a]atrim={a:.3f}:{a + d:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
