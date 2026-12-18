@@ -1043,7 +1043,7 @@ class Scene:
             bg = ""
             if p.get("src"):
                 fit = p.get("fit", "cover")
-                bg = (f'<div class="spbg" id="{i}bg"><img src="{self.asset(p["src"])}" style="object-fit:{fit};object-position:{p.get("pos", "50% 30%")}"></div>'
+                bg = (f'<div class="spbg" id="{i}bg">' + self.media_el(p["src"], 0, self.T, float(p.get("in", 0)), "", f'object-fit:{fit};object-position:{p.get("pos", "50% 30%")}') + '</div>'
                       f'<div class="spdim" style="background:linear-gradient(180deg,rgba(0,0,0,{p.get("dim", .35)}) 0%,rgba(0,0,0,{min(.92, p.get("dim", .35) + .45)}) 100%)"></div>')
             num = ""
             if "value" in p:
@@ -1391,7 +1391,7 @@ html,body{margin:0;background:#000}
 .shead{position:absolute;left:0;right:0;top:46px;text-align:center;font:84px/1.1 Anton;text-transform:uppercase;text-shadow:0 8px 30px rgba(0,0,0,.5);z-index:5}
 .spanel{position:absolute;overflow:hidden;border-radius:30px;border:3px solid;background:rgba(12,16,28,.9);box-shadow:0 40px 90px rgba(0,0,0,.55)}
 .spanel.spa{border:none;border-radius:0;background:#0b0f1a}
-.spbg{position:absolute;inset:0}.spbg img{width:100%;height:100%;display:block}
+.spbg{position:absolute;inset:0}.spbg img,.spbg video{width:100%;height:100%;display:block}
 .spdim{position:absolute;inset:0}
 .spc{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 30px;box-sizing:border-box}
 .spnum{font:170px/1 Anton;text-shadow:0 10px 40px rgba(0,0,0,.6)}.spnum .suf,.spnum .pre{font-size:.62em;margin:0 6px}

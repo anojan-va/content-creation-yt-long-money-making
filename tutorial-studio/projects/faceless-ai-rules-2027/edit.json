@@ -1130,9 +1130,8 @@
     {
      "type": "motion",
      "layout": "media",
-     "src": "assets/pages/ys_story_crop.jpg",
+     "src": "assets/real/clips/ai_story.mp4",
      "move": "push",
-     "fit": "contain",
      "label": "#1 · Template story channels",
      "captions": false,
      "sfx": false,
@@ -1188,7 +1187,7 @@
     {
      "type": "motion",
      "layout": "split",
-     "style": "rows",
+     "style": "cols",
      "palette": "dark",
      "sfx": false,
      "tr": "wipeup",
@@ -1198,19 +1197,19 @@
      },
      "panels": [
       {
-       "src": "assets/pages/ys_reddit_crop.jpg",
+       "src": "assets/real/clips/reddit_story.mp4",
        "fit": "cover",
-       "pos": "50% 30%",
-       "dim": 0.15,
-       "label": "Reddit-story Shorts",
-       "sub": "real search results",
+       "pos": "50% 50%",
+       "dim": 0.1,
+       "label": "Reddit-story channels",
+       "sub": "real upload",
        "t": 0.3,
        "tone": "white"
       },
       {
        "src": "assets/pages/pol_slideshow.png",
        "fit": "cover",
-       "pos": "50% 92%",
+       "pos": "30% 92%",
        "dim": 0.1,
        "label": "“…with *minimal or no* narrative”",
        "t": "w:literally",
@@ -1278,7 +1277,7 @@
      "panels": [
       {
        "src": "assets/gen/ai_doctor.jpg",
-       "pos": "50% 50%",
+       "pos": "50% 20%",
        "dim": 0.05,
        "big": "AI DOCTOR",
        "big_size": 110,
@@ -1287,7 +1286,7 @@
       },
       {
        "src": "assets/gen/ai_finance.jpg",
-       "pos": "50% 50%",
+       "pos": "50% 20%",
        "dim": 0.05,
        "big": "AI FINANCE GURU",
        "big_size": 90,
@@ -1296,7 +1295,7 @@
       },
       {
        "src": "assets/gen/ai_lawyer.jpg",
-       "pos": "50% 50%",
+       "pos": "50% 20%",
        "dim": 0.05,
        "big": "AI LAWYER",
        "big_size": 110,
@@ -1359,11 +1358,13 @@
      "captions": false,
      "items": [
       {
-       "src": "assets/pages/ys_story_crop.jpg",
+       "src": "assets/real/clips/ai_story.mp4",
+       "in": 13,
        "label": "AI stories"
       },
       {
-       "src": "assets/pages/ys_reddit_crop.jpg",
+       "src": "assets/real/clips/reddit_story.mp4",
+       "in": 9,
        "label": "Reddit stories"
       },
       {

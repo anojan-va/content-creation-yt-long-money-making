@@ -142,22 +142,22 @@ S = {
  "fail": [
   (0, M(layout="kinetic", text="*5* faceless styles\ngetting hit", palette="red", sync=True, style="pop", sfx=False, tr="circleopen",
         fx={"punch": ["w:five"]}, callouts=[{"text": "Is *yours* on this list?", "t": "w:five", "pos": "bottom", "dur": 1.6, "style": "pill", "sfx": "pop"}])),
-  ("number", M(layout="media", src=PG + "ys_story_crop.jpg", move="push", fit="contain", label="#1 · Template story channels", captions=False, sfx=False, tr="zoomin",
+  ("number", M(layout="media", src="assets/real/clips/ai_story.mp4", move="push", label="#1 · Template story channels", captions=False, sfx=False, tr="zoomin",
         callouts=[TAG_FMT, {"text": "Same plot · same voice · *new names*", "t": "w:same", "pos": "top", "dur": 3.6, "style": "pill", "sfx": ""}], fx={"punch": ["w:names"]})),
   ("rule", M(layout="browser", src=PG + "pol_slideshow.png", palette="paper", t_zoom=0.3, cursor=False, sfx=False, tr="slideleft",
         steps=[{"find": Q["slideshow"], "t_hl": "w:storylines", "zoom": 2.0}], fx={"punch": ["w:storylines"]})),
-  ("number#2", M(layout="split", style="rows", palette="dark", sfx=False, tr="wipeup", header={"text": "#2 · *Slideshows & scrolling text*", "t": 0.1}, panels=[
-      {"src": PG + "ys_reddit_crop.jpg", "fit": "cover", "pos": "50% 30%", "dim": .15, "label": "Reddit-story Shorts", "sub": "real search results", "t": 0.3, "tone": "white"},
-      {"src": PG + "pol_slideshow.png", "fit": "cover", "pos": "50% 92%", "dim": .1, "label": "“…with *minimal or no* narrative”", "t": "w:literally", "tone": "red"}])),
+  ("number#2", M(layout="split", style="cols", palette="dark", sfx=False, tr="wipeup", header={"text": "#2 · *Slideshows & scrolling text*", "t": 0.1}, panels=[
+      {"src": "assets/real/clips/reddit_story.mp4", "fit": "cover", "pos": "50% 50%", "dim": .1, "label": "Reddit-story channels", "sub": "real upload", "t": 0.3, "tone": "white"},
+      {"src": PG + "pol_slideshow.png", "fit": "cover", "pos": "30% 92%", "dim": .1, "label": "“…with *minimal or no* narrative”", "t": "w:literally", "tone": "red"}])),
   ("number#3", M(layout="split", style="angle", palette="dark", sfx=False, tr="pixelize", panels=[
       {"src": PG + "ys_clips_crop.jpg", "pos": "50% 35%", "dim": .2, "label": "#3 · AI clip mashups", "sub": "real search results", "t": 0.2, "tone": "white"},
       {"src": PG + "pol_clips.png", "pos": "50% 55%", "dim": .15, "label": "“*inconsistent* AI clips”", "t": "w:unrelated", "tone": "red"}], fx={"glitch": ["w:cool"]})),
   ("number#4", M(layout="split", style="cols", palette="red", sfx=["impact"], tr="radial",
         header={"text": "#4 · *AI faces* giving advice", "t": 0.1},
         badge={"text": "NOT MONETIZED", "sub": "YouTube: AI personas on sensitive topics", "t": "w:out"}, fx={"punch": ["w:out"]}, panels=[
-      {"src": "assets/gen/ai_doctor.jpg", "pos": "50% 50%", "dim": .05, "big": "AI DOCTOR", "big_size": 110, "t": "w:doctor", "tone": "white"},
-      {"src": "assets/gen/ai_finance.jpg", "pos": "50% 50%", "dim": .05, "big": "AI FINANCE GURU", "big_size": 90, "t": "w:finance", "tone": "amber"},
-      {"src": "assets/gen/ai_lawyer.jpg", "pos": "50% 50%", "dim": .05, "big": "AI LAWYER", "big_size": 110, "t": "w:lawyer", "tone": "white"}])),
+      {"src": "assets/gen/ai_doctor.jpg", "pos": "50% 20%", "dim": .05, "big": "AI DOCTOR", "big_size": 110, "t": "w:doctor", "tone": "white"},
+      {"src": "assets/gen/ai_finance.jpg", "pos": "50% 20%", "dim": .05, "big": "AI FINANCE GURU", "big_size": 90, "t": "w:finance", "tone": "amber"},
+      {"src": "assets/gen/ai_lawyer.jpg", "pos": "50% 20%", "dim": .05, "big": "AI LAWYER", "big_size": 110, "t": "w:lawyer", "tone": "white"}])),
   ("number#5", M(layout="doc", title="REUSED CONTENT · NOT ALLOWED", note="YouTube Help · channel monetization policies", palette="blue", sfx=False, tr="smoothleft",
         lines=[{"text": "#5 · Reupload & compilation channels", "t": 0.3, "hl": False},
                {"text": "“Clips of moments from your favorite show", "t": "w:clips#3", "hl": False},
@@ -165,7 +165,7 @@ S = {
                {"text": "“Promotion of other people's content", "t": "w:promoting", "hl": False},
                {"text": "(even if you have permission)”", "t": "w:permission", "hl": True}], fx={"punch": ["w:permission"]})),
   ("notice", M(layout="fan", title="Swap any two · *nobody notices*", palette="dark", aspect="16:9", stagger=0.25, sfx=False, captions=False,
-        items=[{"src": PG + "ys_story_crop.jpg", "label": "AI stories"}, {"src": PG + "ys_reddit_crop.jpg", "label": "Reddit stories"},
+        items=[{"src": "assets/real/clips/ai_story.mp4", "in": 13, "label": "AI stories"}, {"src": "assets/real/clips/reddit_story.mp4", "in": 9, "label": "Reddit stories"},
                {"src": PG + "ys_clips_crop.jpg", "label": "AI clip rankings"}], tr="hblur", fx={"punch": ["w:nobody"]})),
  ],
  # ---------------- P4
