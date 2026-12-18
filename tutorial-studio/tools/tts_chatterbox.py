@@ -7,11 +7,29 @@ src, outdir = sys.argv[1], pathlib.Path(sys.argv[2]); only = set(sys.argv[3].spl
 URL = "https://v-anojan1991--chatterbox-tts-chatterbox-web.us-east.modal.run/tts"
 m = WhisperModel("small.en", device="cpu", compute_type="int8")
 NUM = {"16th":"sixteenth","18000":"eighteen thousand","2027":"twenty twenty seven","2026":"twenty twenty six","16":"sixteen","35":"thirty five",
-       "47":"four point seven","500":"five hundred","21":"twenty one","65":"sixty five","neil":"neal"}
+       "47":"four point seven","500":"five hundred","21":"twenty one","65":"sixty five","neil":"neal",
+       "1":"one","2":"two","3":"three","4":"four","5":"five","10":"ten","15th":"fifteenth","2025":"twenty twenty five","30":"thirty",
+       "8000":"eight thousand","20":"twenty","31st":"thirty first","1st":"first","halperin":"halprin","halpern":"halprin"}
 def norm(t):
     t = re.sub(r"\[[^\]]*\]", " ", t).lower().replace("$", "").replace("%", " percent").replace("4.7", "47").replace(",", "").replace("-", " ")
     w = re.sub(r"[^a-z0-9' ]", " ", t).split()
     return " ".join(NUM.get(x, x) for x in w).split()
+def clean(path):
+    """Silence breath/sigh noise in pauses between words (house rule: no sighs); cap long pauses at 0.6 s."""
+    import soundfile as sf, numpy as np
+    a, sr = sf.read(str(path)); a = a if a.ndim == 1 else a.mean(1)
+    ws = [w for s in m.transcribe(str(path), word_timestamps=True)[0] for w in s.words]
+    sp = np.sqrt(np.mean(a ** 2)) + 1e-9; cuts = []
+    for x, y in zip(ws, ws[1:]):
+        i, j = int((x.end + .08) * sr), int((y.start - .06) * sr)
+        if j - i > int(.15 * sr) and np.sqrt(np.mean(a[i:j] ** 2)) / sp > 0.25:
+            fd = int(.02 * sr); a[i - fd:i] *= np.linspace(1, 0, fd); a[j:j + fd] *= np.linspace(0, 1, fd); a[i:j] = 0
+            print(f"  cleaned pause after '{x.word.strip()}'", flush=True)
+        if j - i > int(.6 * sr): cuts.append((i + int(.6 * sr), j))
+    for i, j in reversed(cuts):
+        if not np.any(np.abs(a[i:j]) > 0.02): a = np.concatenate([a[:i], a[j:]])
+    sf.write(str(path), a, sr)
+
 for line in open(src):
     if "|" not in line: continue
     sid, text = line.rstrip("\n").split("|", 1)
@@ -29,5 +47,5 @@ for line in open(src):
         print(f"{sid} try{k} {sc:.3f} | {got.strip()}", flush=True)
         if sc > best[0]: best = (sc, tmp)
         if sc >= 0.95: break
-    best[1].rename(outdir / f"{sid}.wav")
+    best[1].rename(outdir / f"{sid}.wav"); clean(outdir / f"{sid}.wav")
     for f in outdir.glob(f"{sid}.try*.wav"): f.unlink()
