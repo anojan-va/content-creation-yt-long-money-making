@@ -4,8 +4,8 @@ import sys, subprocess, pathlib, soundfile as sf, numpy as np
 src, d, mp3 = sys.argv[1], pathlib.Path(sys.argv[2]), sys.argv[3]; tempo = sys.argv[4] if len(sys.argv) > 4 else "1.06"
 ids = [l.split("|", 1)[0] for l in open(src) if "|" in l]
 secs = list(dict.fromkeys(i.rsplit("_", 1)[0] for i in ids))
-def trim(a, sr, th=0.01):
-    k = np.where(np.abs(a) > th)[0]; return a[max(0, k[0] - int(.03 * sr)):k[-1] + int(.08 * sr)]
+def trim(a, sr, th=0.004):
+    k = np.where(np.abs(a) > th)[0]; return a[max(0, k[0] - int(.12 * sr)):k[-1] + int(.15 * sr)]
 outs = []
 for sec in secs:
     parts = []
