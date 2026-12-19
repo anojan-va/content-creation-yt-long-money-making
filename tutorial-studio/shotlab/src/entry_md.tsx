@@ -4,6 +4,7 @@ import { MDP1, P1_END } from './custom/md/P1';
 import { MDP2, P2_START, P2_END } from './custom/md/P2';
 import { MDP3, P3_START, P3_END } from './custom/md/P3';
 import { MDP4, P4_START, P4_END } from './custom/md/P4';
+import { ThumbV1F, ThumbV1G, ThumbV1H, ThumbV1I } from './custom/md/ThumbV1';
 import { ThumbA, ThumbB, ThumbC, ThumbD, ThumbE } from './custom/md/Thumb';
 
 const Root: React.FC = () => (
@@ -17,6 +18,10 @@ const Root: React.FC = () => (
     <Composition id="ThumbC" component={ThumbC} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="ThumbD" component={ThumbD} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="ThumbE" component={ThumbE} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="ThumbV1F" component={ThumbV1F} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="ThumbV1G" component={ThumbV1G} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="ThumbV1H" component={ThumbV1H} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="ThumbV1I" component={ThumbV1I} durationInFrames={1} fps={30} width={1280} height={720} />
   </>
 );
 registerRoot(Root);
