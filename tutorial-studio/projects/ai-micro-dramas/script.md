@@ -3,8 +3,8 @@
 <!--
 Method: storytelling playbook (business repo: tutorial-studio/references/storytelling-playbook.md, write-script skill).
 LAST LINE (written first): "AI is the camera crew. The story still has to be yours."
-FIRST LINE: 6.5 billion views… and the apps earning less every quarter. Visual: YouTube's own blog line, then Sensor Tower bars falling.
-BIG OPEN LOOP (hook → paid off in "missing"): "the thing that makes people binge a drama is the one thing AI can't do for you."
+FIRST LINE (cold open, the plot shown not told): "It's three in the morning…" Maya, the text from her own number, the knock. Then the reveal: made with Claude, $0 in tools. Then the money mystery and the demonetization threat.
+OPEN LOOPS: (1) who is at the door? → paid off by the episode in "result"; (2) "the one thing AI can't do for you… decides who gets paid" → paid off in "missing".
 Beat outline (but / therefore):
   views explode BUT app revenue falls → THEREFORE the money is moving (to YouTube Shorts series)
   free views on YouTube BUT the trap: templated AI dramas get demonetized → THEREFORE story first, AI second
@@ -15,24 +15,27 @@ Beat outline (but / therefore):
 Every number: research.md. ~1,330 words ≈ 9.5 min at 140 wpm.
 -->
 
-## hook | 6.5 Billion Views. Less Money.
-<!-- VISUAL: real YouTube blog screenshot, highlight "surpassed 6.5 billion views" → counter rolls to 6.5B. Then 3 falling bars (Q1 −7%, Q2 −33%, Q3 −28%). -->
-In the first half of this year, microdramas on YouTube passed six and a half billion views.
-Tiny soap operas.
-A minute or two per episode, and a cliffhanger every single time.
-But at the same time, the apps that made them famous were earning less money.
-Every quarter this year.
-More viewers... less money.
-That sounds like a trend that's dying.
-It's actually the opposite.
-The money isn't leaving microdramas.
-It's moving.
-And in September, YouTube quietly built it a new home.
-So in this video, I'll show you where that money is going.
-The one mistake that gets AI drama channels demonetized before they start.
-And I'm going to make episode one of a real AI micro-drama, right here, with Claude, without paying for a single tool.
-Stay to the end.
-Because the thing that makes people binge a drama is the one thing AI can't do for you.
+## hook | She Got A Text From Her Own Number
+<!-- VISUAL (cold open, 0:00–0:18): episode one itself, full-screen 9:16 on blurred bg. Hospital corridor at night → Maya's phone buzzes → the text "From: Me · Don't open the door." → knock SFX, freeze-frame on the door. NO title card, NO logo first. -->
+<!-- VISUAL (0:18): hard cut to the render folder / Claude Code: "made with Claude · $0 in tools". Then the real YouTube blog line "surpassed 6.5 billion views" → counter. Then the 3 falling app bars. Then a red DEMONETIZED stamp over a wall of look-alike AI dramas. -->
+It's three in the morning.
+A nurse called Maya is finishing a night shift.
+Her phone buzzes.
+A text... from her own number.
+It says: don't open the door.
+Then someone knocks.
+I made that scene with Claude.
+No camera. No actors. No paid tools.
+Stories like that, micro dramas, passed six and a half billion views on YouTube in the first half of this year.
+But here's the strange part.
+The apps that made them famous are earning less money every quarter.
+So where is the money going?
+To YouTube. In September, it quietly built these dramas a new home.
+But most people rushing in are about to make one mistake.
+And that mistake gets their whole channel demonetized.
+So in the next few minutes, I'll show you where the money is going, how to avoid that mistake, and how to make episode one yourself.
+And at the end, I'll tell you the one thing AI can't do for you.
+Because that one thing decides who gets paid.
 
 ## shift | Where The Money Is Moving
 <!-- VISUAL: Sensor Tower numbers as a split (users ↑93% vs revenue ↓) → app logos row (real store screenshots) → YouTube blog "seasons and episodes" + real Shorts series UI. -->
@@ -85,10 +88,9 @@ Story first. AI second.
 I open Claude, and I don't ask it for a drama.
 I ask it a question.
 What's the scariest text you could get... from your own phone number?
-That's our series. It's called Wrong Number.
-A night-shift nurse called Maya gets a message from her own number.
-It says: don't open the door.
-Then someone knocks.
+That's how Maya was born.
+The series is called Wrong Number.
+One text. One knock.
 That's all of episode one. Setup, twist, cliffhanger.
 And here's the rule that makes it a series and not a template.
 Every episode answers one question... and asks a new one.
