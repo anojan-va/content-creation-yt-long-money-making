@@ -40,3 +40,4 @@ tutorial-studio/projects/*/voice/chatterbox/*.json
 tutorial-studio/projects/*/assets/music/*.mp3
 tutorial-studio/projects/*/voice/*/*.json
 tutorial-studio/projects/*/out/*.mp3
+tutorial-studio/projects/*/voice/*/*/*.json
