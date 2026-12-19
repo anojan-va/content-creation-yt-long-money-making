@@ -3,8 +3,8 @@
 <!--
 Method: storytelling playbook (business repo: tutorial-studio/references/storytelling-playbook.md, write-script skill).
 LAST LINE (written first): "AI is the camera crew. The story still has to be yours."
-FIRST LINE (cold open, the plot shown not told): "It's three in the morning…" Maya, the text from her own number, the knock. Then the reveal: made with Claude, $0 in tools. Then the money mystery and the demonetization threat.
-OPEN LOOPS: (1) who is at the door? → paid off by the episode in "result"; (2) "the one thing AI can't do for you… decides who gets paid" → paid off in "missing".
+FIRST LINE (creator's structure, 19 Dec): "Short drama channels are pulling in billions of views… Watch this." → 30–60 s drama clip → "Let me show you how to make ones like this with Claude, for zero dollars." Then two promises and the end loop.
+OPEN LOOPS: (1) the clip itself (how was that made?) → paid off by the steps; (2) "the one thing AI can't do for you… decides who gets paid" → paid off in "missing".
 Beat outline (but / therefore):
   views explode BUT app revenue falls → THEREFORE the money is moving (to YouTube Shorts series)
   free views on YouTube BUT the trap: templated AI dramas get demonetized → THEREFORE story first, AI second
@@ -15,31 +15,26 @@ Beat outline (but / therefore):
 Every number: research.md. ~1,330 words ≈ 9.5 min at 140 wpm.
 -->
 
-## hook | She Got A Text From Her Own Number
-<!-- VISUAL (cold open, 0:00–0:18): episode one itself, full-screen 9:16 on blurred bg. Hospital corridor at night → Maya's phone buzzes → the text "From: Me · Don't open the door." → knock SFX, freeze-frame on the door. NO title card, NO logo first. -->
-<!-- VISUAL (0:18): hard cut to the render folder / Claude Code: "made with Claude · $0 in tools". Then the real YouTube blog line "surpassed 6.5 billion views" → counter. Then the 3 falling app bars. Then a red DEMONETIZED stamp over a wall of look-alike AI dramas. -->
-It's three in the morning.
-A nurse called Maya is finishing a night shift.
-Her phone buzzes.
-A text... from her own number.
-It says: don't open the door.
-Then someone knocks.
-I made that scene with Claude.
+## hook | Watch This Short Drama
+<!-- VISUAL (0:00): real YouTube views/blog line "surpassed 6.5 billion views" flashes under the first line, then straight into the clip. -->
+Short drama channels are pulling in billions of views on YouTube right now.
+Watch this.
+<!-- CLIP (≈0:04–1:00): the short drama the creator adds, 30–60 s, full-screen with its own audio. No narration over it.
+     Use one we made (e.g. "Wrong Number" ep 1) or one we have the rights to: someone else's drama would be reused content. -->
+That's a short drama.
+Let me show you how to make ones like this with Claude, for zero dollars.
 No camera. No actors. No paid tools.
-Stories like that, micro dramas, passed six and a half billion views on YouTube in the first half of this year.
-But here's the strange part.
-The apps that made them famous are earning less money every quarter.
-So where is the money going?
-To YouTube. In September, it quietly built these dramas a new home.
-But most people rushing in are about to make one mistake.
-And that mistake gets their whole channel demonetized.
-So in the next few minutes, I'll show you where the money is going, how to avoid that mistake, and how to make episode one yourself.
-And at the end, I'll tell you the one thing AI can't do for you.
-Because that one thing decides who gets paid.
+But first, two things you need to know.
+Where the money in short dramas is moving right now.
+And the one mistake that gets AI drama channels demonetized.
+Stay to the end.
+Because the one thing AI can't do for you is what decides who gets paid.
 
 ## shift | Where The Money Is Moving
 <!-- VISUAL: Sensor Tower numbers as a split (users ↑93% vs revenue ↓) → app logos row (real store screenshots) → YouTube blog "seasons and episodes" + real Shorts series UI. -->
-Here's what happened.
+Here's what's happening.
+In the first half of this year, micro dramas passed six and a half billion views on YouTube.
+But the apps that made them famous are earning less money every quarter.
 Sensor Tower tracked eight of the biggest drama apps in America. ReelShort, DramaBox, and six more.
 This year, their monthly users went up ninety-three percent.
 But their in-app revenue went down.
@@ -88,9 +83,10 @@ Story first. AI second.
 I open Claude, and I don't ask it for a drama.
 I ask it a question.
 What's the scariest text you could get... from your own phone number?
-That's how Maya was born.
-The series is called Wrong Number.
-One text. One knock.
+That's our series. It's called Wrong Number.
+A night-shift nurse called Maya gets a message from her own number.
+It says: don't open the door.
+Then someone knocks.
 That's all of episode one. Setup, twist, cliffhanger.
 And here's the rule that makes it a series and not a template.
 Every episode answers one question... and asks a new one.
