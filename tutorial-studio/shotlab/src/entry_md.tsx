@@ -4,7 +4,7 @@ import { MDP1, P1_END } from './custom/md/P1';
 import { MDP2, P2_START, P2_END } from './custom/md/P2';
 import { MDP3, P3_START, P3_END } from './custom/md/P3';
 import { MDP4, P4_START, P4_END } from './custom/md/P4';
-import { ThumbA, ThumbB } from './custom/md/Thumb';
+import { ThumbA, ThumbB, ThumbC, ThumbD, ThumbE } from './custom/md/Thumb';
 
 const Root: React.FC = () => (
   <>
@@ -14,6 +14,9 @@ const Root: React.FC = () => (
     <Composition id="MDP4" component={MDP4} durationInFrames={Math.round((P4_END - P4_START) * 30)} fps={30} width={1920} height={1080} />
     <Composition id="ThumbA" component={ThumbA} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="ThumbB" component={ThumbB} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="ThumbC" component={ThumbC} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="ThumbD" component={ThumbD} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="ThumbE" component={ThumbE} durationInFrames={1} fps={30} width={1280} height={720} />
   </>
 );
 registerRoot(Root);

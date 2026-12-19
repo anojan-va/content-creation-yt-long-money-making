@@ -34,3 +34,10 @@ if V1.exists():
 print("ok p2+")
 Image.open(EP / "build/sheets/sheet_01.png").convert("RGB").save(PUB / "ep_sheet.jpg", quality=92)
 print("ok sheet")
+# ── thumbnail crops of the real drama art (official App Store screenshots), store captions and phone frames removed
+R = P / "assets/real"
+for name, box in [("dramabox_ss4", (0, 260, 647, 1120)), ("reelshort_ss0", (100, 395, 490, 1110)), ("reelshort_ss1", (100, 395, 490, 1110)),
+                  ("dramabox_ss2", (150, 445, 560, 850))]:
+    Image.open(R / f"{name}.jpg").convert("RGB").crop(box).save(PUB / f"th_{name}.jpg", quality=95)
+print("ok thumb crops")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "6.2", "-i", str(PUB / "ep1.mp4"), "-frames:v", "1", "-q:v", "2", str(PUB / "th_ep_clean.jpg")], check=True)  # message on screen, no caption word
