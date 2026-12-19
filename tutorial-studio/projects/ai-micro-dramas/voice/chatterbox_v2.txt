@@ -1,20 +1,16 @@
-hook_01|In the first half of this year, micro dramas on YouTube passed six and a half billion views.|0.52
-hook_02|Tiny soap operas.|0.3
-hook_03|A minute or two per episode, and a cliffhanger, every single time.|0.52
-hook_04|But at the same time, the apps that made them famous were earning less money.|0.3
-hook_05|Every quarter this year.|0.45
-hook_06|More viewers, less money.|0.6
-hook_07|That sounds like a trend that's dying.|0.3
-hook_08|It's actually the opposite.|0.45
-hook_09|The money isn't leaving micro dramas.|0.3
-hook_10|It's moving.|0.45
-hook_11|And in September, YouTube quietly built it a new home.|0.68
-hook_12|So in this video, I'll show you where that money is going.|0.3
-hook_13|The one mistake that gets AI drama channels demonetized, before they even start.|0.38
-hook_14|And I'm going to make episode one of a real AI micro drama, right here, with Claude, without paying for a single tool.|0.52
-hook_16|Stay to the end.|0.3
-hook_17|Because the thing that makes people binge a drama, is the one thing AI can't do for you.|0.75
-shift_01|Here's what happened.|0.38
+hook_01|Short drama channels are pulling in billions of views on YouTube right now.|0.4
+hook_02|Watch this.|0.8
+intro_01|That's a short drama.|0.4
+intro_02|Let me show you how to make ones like this with Claude, for zero dollars.|0.45
+intro_03|No camera. No actors. No paid tools.|0.6
+intro_04|But first, two things you need to know.|0.4
+intro_05|Where the money in short dramas is moving right now.|0.3
+intro_06|And the one mistake that gets AI drama channels demonetized.|0.6
+intro_07|Stay to the end.|0.3
+intro_08|Because the one thing AI can't do for you is what decides who gets paid.|0.75
+shift_01|Here's what's happening.|0.4
+shift_01b|In the first half of this year, micro dramas passed six and a half billion views on YouTube.|0.45
+shift_01c|But the apps that made them famous are earning less money every quarter.|0.6
 shift_02|Sensor Tower tracked eight of the biggest drama apps in America.|0.25
 shift_03|Reel Short, Drama Box, and six more.|0.45
 shift_04|This year, their monthly users went up ninety three percent.|0.45

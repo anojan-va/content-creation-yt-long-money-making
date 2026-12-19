@@ -21,6 +21,7 @@ Short drama channels are pulling in billions of views on YouTube right now.
 Watch this.
 <!-- CLIP (≈0:04–1:00): the short drama the creator adds, 30–60 s, full-screen with its own audio. No narration over it.
      Use one we made (e.g. "Wrong Number" ep 1) or one we have the rights to: someone else's drama would be reused content. -->
+## intro | Make This With Claude for $0
 That's a short drama.
 Let me show you how to make ones like this with Claude, for zero dollars.
 No camera. No actors. No paid tools.
