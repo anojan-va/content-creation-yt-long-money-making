@@ -102,9 +102,16 @@ const M5: React.FC<ShotP> = ({ t0, t1 }) => {
   return (
     <Shell lb={1}>
       <Stage tint="#1B1430" glow={[50, 40]} />
-      <div style={{ position: 'absolute', top: 160, left: 0, right: 0, textAlign: 'center' }}>
-        <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 28, color: C.cyan, letterSpacing: 3, opacity: p(t0, 0.3) }}>KURT WILMS, YOUTUBE · AS REPORTED BY BUSINESS INSIDER</div>
+      <div style={{ position: 'absolute', top: 160, left: 0, right: 0, textAlign: 'center', opacity: f < at(tG - 0.3) ? 0 : 1 }}>
+        <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 28, color: C.cyan, letterSpacing: 3 }}>KURT WILMS, YOUTUBE · AS REPORTED BY BUSINESS INSIDER</div>
       </div>
+      <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 26, opacity: 1 - ramp(f, at(tG) - 8, 8) }}>
+        <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 30, color: C.cyan, letterSpacing: 4, opacity: p(cue('kurt', t0) - 0.1, 0.3) }}>THE QUESTION: HOW DOES A SERIES GET PAID?</div>
+        <div style={{ fontFamily: F.bebas, fontSize: 170, color: C.bone, lineHeight: 0.9, opacity: p(cue('kurt', t0) - 0.1, 0.35), transform: `scale(${mix(1.1, 1, p(cue('kurt', t0) - 0.1, 0.5))})` }}>KURT WILMS</div>
+        <div style={{ fontFamily: F.ui, fontSize: 40, color: C.mute, opacity: p(cue('kurt', t0) + 0.3, 0.3) }}>YouTube · Shorts series launch</div>
+        <div style={{ marginTop: 20, fontFamily: F.mono, fontWeight: 700, fontSize: 30, color: '#000', background: C.amber, padding: '10px 24px', opacity: p(cue('business', t0) - 0.1, 0.3) }}>AS REPORTED BY BUSINESS INSIDER</div>
+        <div style={{ fontFamily: F.serifI, fontSize: 64, color: C.bone, opacity: p(cue('simple.', t0) - 0.1, 0.3) }}>His answer was simple.</div>
+      </AbsoluteFill>
       <AbsoluteFill style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 22, paddingTop: 40 }}>
         {eps.map((n, i) => {
           const a = p(tG + i * 0.08, 0.3, EASE.overshoot);

@@ -171,7 +171,7 @@ const V1: React.FC<ShotP> = ({ t0, t1 }) => {
   const { p } = useShot(t0);
   const tTwo = cue('two', t0), tR = cue('record', t0), tK = cue('cocoa', t0), tS = cue('source', t0), tOwn = cue('computer.', t0);
   const card = (n: string, title: string, sub: string, col: string, a: number, icon: React.ReactNode) => (
-    <div style={{ width: 640, height: 470, background: '#141821', borderRadius: 24, padding: 46, display: 'flex', flexDirection: 'column', gap: 18, opacity: a, transform: `translateY(${mix(60, 0, a)}px)`, borderTop: `10px solid ${col}` }}>
+    <div style={{ width: 640, height: 470, background: '#141821', borderRadius: 24, padding: 46, display: 'flex', flexDirection: 'column', gap: 18, opacity: mix(0.22, 1, a), transform: `translateY(${mix(30, 0, a)}px)`, borderTop: `10px solid ${col}` }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><div style={{ fontFamily: F.bebas, fontSize: 90, color: col, lineHeight: 0.8 }}>{n}</div>{icon}</div>
       <div style={{ fontFamily: F.bebas, fontSize: 84, color: C.bone, lineHeight: 0.95 }}>{title}</div>
       <div style={{ fontFamily: F.ui, fontSize: 32, color: C.mute }}>{sub}</div>
@@ -195,7 +195,7 @@ const V2: React.FC<ShotP> = ({ t0, t1 }) => {
   const tG = cue('give', t0), tN = cue('never', t0), tSw = cue('swap', t0);
   const active = Math.floor(f / 20) % 2;
   const row = (name: string, voice: string, col: string, i: number) => {
-    const a = p(tG - 0.2 + i * 0.4, 0.4, EASE.overshoot);
+    const a = p(t0 + 0.3 + i * 0.4, 0.4, EASE.overshoot);
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 40, opacity: a, transform: `translateX(${mix(-80, 0, a)}px)` }}>
         <div style={{ width: 230, fontFamily: F.bebas, fontSize: 90, color: col }}>{name}</div>
