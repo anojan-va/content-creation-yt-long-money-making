@@ -1,0 +1,292 @@
+{
+ "source": "whisper:small.en+script",
+ "words": [
+  {
+   "word": "Three",
+   "start": 0.34,
+   "end": 0.84,
+   "speaker": "MAYA",
+   "line": 0
+  },
+  {
+   "word": "A.M.",
+   "start": 0.84,
+   "end": 1.34,
+   "speaker": "MAYA",
+   "line": 0
+  },
+  {
+   "word": "Three",
+   "start": 1.34,
+   "end": 1.84,
+   "speaker": "MAYA",
+   "line": 0
+  },
+  {
+   "word": "more",
+   "start": 1.84,
+   "end": 2.04,
+   "speaker": "MAYA",
+   "line": 0
+  },
+  {
+   "word": "hours.",
+   "start": 2.04,
+   "end": 2.54,
+   "speaker": "MAYA",
+   "line": 0
+  },
+  {
+   "word": "A",
+   "start": 4.12,
+   "end": 4.12,
+   "speaker": "MAYA",
+   "line": 1
+  },
+  {
+   "word": "text...",
+   "start": 4.12,
+   "end": 4.46,
+   "speaker": "MAYA",
+   "line": 1
+  },
+  {
+   "word": "from",
+   "start": 4.46,
+   "end": 4.82,
+   "speaker": "MAYA",
+   "line": 1
+  },
+  {
+   "word": "my",
+   "start": 4.82,
+   "end": 4.98,
+   "speaker": "MAYA",
+   "line": 1
+  },
+  {
+   "word": "own",
+   "start": 4.98,
+   "end": 5.18,
+   "speaker": "MAYA",
+   "line": 1
+  },
+  {
+   "word": "number?",
+   "start": 5.18,
+   "end": 5.52,
+   "speaker": "MAYA",
+   "line": 1
+  },
+  {
+   "word": "Don't",
+   "start": 6.82,
+   "end": 7.02,
+   "speaker": "MAYA",
+   "line": 2
+  },
+  {
+   "word": "open",
+   "start": 7.02,
+   "end": 7.22,
+   "speaker": "MAYA",
+   "line": 2
+  },
+  {
+   "word": "the",
+   "start": 7.22,
+   "end": 7.4,
+   "speaker": "MAYA",
+   "line": 2
+  },
+  {
+   "word": "door.",
+   "start": 7.4,
+   "end": 7.62,
+   "speaker": "MAYA",
+   "line": 2
+  },
+  {
+   "word": "Okay.",
+   "start": 8.6,
+   "end": 8.96,
+   "speaker": "MAYA",
+   "line": 3
+  },
+  {
+   "word": "Very",
+   "start": 9.18,
+   "end": 9.44,
+   "speaker": "MAYA",
+   "line": 3
+  },
+  {
+   "word": "funny.",
+   "start": 9.44,
+   "end": 9.76,
+   "speaker": "MAYA",
+   "line": 3
+  },
+  {
+   "word": "He's",
+   "start": 11.46,
+   "end": 11.74,
+   "speaker": "MAYA",
+   "line": 4
+  },
+  {
+   "word": "already",
+   "start": 11.74,
+   "end": 11.98,
+   "speaker": "MAYA",
+   "line": 4
+  },
+  {
+   "word": "in",
+   "start": 11.98,
+   "end": 12.18,
+   "speaker": "MAYA",
+   "line": 4
+  },
+  {
+   "word": "the",
+   "start": 12.18,
+   "end": 12.26,
+   "speaker": "MAYA",
+   "line": 4
+  },
+  {
+   "word": "hallway.",
+   "start": 12.26,
+   "end": 12.6,
+   "speaker": "MAYA",
+   "line": 4
+  },
+  {
+   "word": "Maya?",
+   "start": 14.72,
+   "end": 14.94,
+   "speaker": "HALE",
+   "line": 5
+  },
+  {
+   "word": "It's",
+   "start": 15.2,
+   "end": 15.46,
+   "speaker": "HALE",
+   "line": 5
+  },
+  {
+   "word": "Doctor",
+   "start": 15.46,
+   "end": 16.08,
+   "speaker": "HALE",
+   "line": 5
+  },
+  {
+   "word": "Hale.",
+   "start": 16.08,
+   "end": 16.08,
+   "speaker": "HALE",
+   "line": 5
+  },
+  {
+   "word": "Open",
+   "start": 16.62,
+   "end": 16.8,
+   "speaker": "HALE",
+   "line": 5
+  },
+  {
+   "word": "the",
+   "start": 16.8,
+   "end": 17.08,
+   "speaker": "HALE",
+   "line": 5
+  },
+  {
+   "word": "door.",
+   "start": 17.08,
+   "end": 18.58,
+   "speaker": "HALE",
+   "line": 5
+  },
+  {
+   "word": "Oh,",
+   "start": 18.58,
+   "end": 18.8,
+   "speaker": "MAYA",
+   "line": 6
+  },
+  {
+   "word": "thank",
+   "start": 18.8,
+   "end": 19.06,
+   "speaker": "MAYA",
+   "line": 6
+  },
+  {
+   "word": "God.",
+   "start": 19.06,
+   "end": 19.38,
+   "speaker": "MAYA",
+   "line": 6
+  },
+  {
+   "word": "Doctor",
+   "start": 19.38,
+   "end": 20.18,
+   "speaker": "MAYA",
+   "line": 6
+  },
+  {
+   "word": "Hale.",
+   "start": 20.18,
+   "end": 20.22,
+   "speaker": "MAYA",
+   "line": 6
+  },
+  {
+   "word": "Doctor",
+   "start": 20.22,
+   "end": 22.4,
+   "speaker": "MAYA",
+   "line": 7
+  },
+  {
+   "word": "Hale",
+   "start": 22.4,
+   "end": 22.6,
+   "speaker": "MAYA",
+   "line": 7
+  },
+  {
+   "word": "died",
+   "start": 22.6,
+   "end": 22.96,
+   "speaker": "MAYA",
+   "line": 7
+  },
+  {
+   "word": "an",
+   "start": 22.96,
+   "end": 23.16,
+   "speaker": "MAYA",
+   "line": 7
+  },
+  {
+   "word": "hour",
+   "start": 23.16,
+   "end": 23.34,
+   "speaker": "MAYA",
+   "line": 7
+  },
+  {
+   "word": "ago.",
+   "start": 23.34,
+   "end": 23.64,
+   "speaker": "MAYA",
+   "line": 7
+  }
+ ]
+}

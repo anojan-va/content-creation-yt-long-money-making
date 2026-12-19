@@ -1,0 +1,263 @@
+{
+ "title": "Wrong Number - Episode 1",
+ "duration": 25.668,
+ "shots": [
+  {
+   "id": "s001",
+   "start": 0.0,
+   "end": 2.75,
+   "line": "Three A.M. Three more hours.",
+   "scene": "wide",
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "params": {
+    "view": "wide",
+    "A": {
+     "expr": "sleepy",
+     "pose": "stand"
+    }
+   }
+  },
+  {
+   "id": "s002",
+   "start": 2.75,
+   "end": 6.67,
+   "line": "",
+   "scene": "A",
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "name": "phonebuzz",
+     "at": 0.05
+    }
+   ],
+   "params": {
+    "view": "A",
+    "zoom": 1.8,
+    "A": {
+     "prop": "phone",
+     "expr": [
+      [
+       0,
+       "sleepy"
+      ],
+      [
+       0.5,
+       "confused"
+      ]
+     ],
+     "look": [
+      0.2,
+      0.4
+     ]
+    },
+    "msg": "Don't open the door.",
+    "msgAt": 0.35
+   }
+  },
+  {
+   "id": "s003",
+   "start": 6.67,
+   "end": 8.45,
+   "line": "Don't open the door.",
+   "scene": "A",
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "params": {
+    "view": "A",
+    "A": {
+     "expr": "scared"
+    },
+    "msg": "Don't open the door.",
+    "msgAt": -1,
+    "zoom": [
+     [
+      0,
+      2.1
+     ],
+     [
+      0.25,
+      2.6
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s004",
+   "start": 8.45,
+   "end": 10.3,
+   "line": "Okay. Very funny.",
+   "scene": "A",
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "params": {
+    "view": "A",
+    "zoom": 1.7,
+    "A": {
+     "expr": "nervous",
+     "prop": "phone"
+    }
+   }
+  },
+  {
+   "id": "s005",
+   "start": 10.3,
+   "end": 13.0,
+   "line": "",
+   "scene": "A",
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "name": "phonebuzz",
+     "at": 0.05
+    }
+   ],
+   "params": {
+    "view": "A",
+    "zoom": 2.0,
+    "A": {
+     "prop": "phone",
+     "expr": [
+      [
+       0,
+       "nervous"
+      ],
+      [
+       0.6,
+       "scared"
+      ]
+     ]
+    },
+    "msg": "He's already in the hallway.",
+    "msgAt": 0.3
+   }
+  },
+  {
+   "id": "s006",
+   "start": 13.0,
+   "end": 18.43,
+   "line": "",
+   "scene": "wide",
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "name": "knock",
+     "at": 0.2
+    }
+   ],
+   "params": {
+    "view": "wide",
+    "doorLight": true,
+    "knockAt": 0.25,
+    "A": {
+     "expr": [
+      [
+       0,
+       "scared"
+      ]
+     ],
+     "pose": "handsOnHead",
+     "look": [
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "id": "s007",
+   "start": 18.43,
+   "end": 20.45,
+   "line": "Oh, thank God. Doctor Hale.",
+   "scene": "A",
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "params": {
+    "view": "A",
+    "zoom": 1.7,
+    "doorLight": true,
+    "A": {
+     "expr": "happy",
+     "pose": "stand",
+     "prop": "phone"
+    }
+   }
+  },
+  {
+   "id": "s008",
+   "start": 20.45,
+   "end": 25.668,
+   "line": "",
+   "scene": "A",
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "name": "phonebuzz",
+     "at": 0.0
+    },
+    {
+     "name": "knock",
+     "at": 3.55
+    },
+    {
+     "name": "stinger",
+     "at": 3.9
+    }
+   ],
+   "params": {
+    "view": "A",
+    "A": {
+     "expr": [
+      [
+       0,
+       "happy"
+      ],
+      [
+       0.7,
+       "shocked"
+      ]
+     ]
+    },
+    "msg": "Doctor Hale died an hour ago.",
+    "msgAt": 0.0,
+    "knockAt": 3.6,
+    "tbc": 3.9,
+    "zoom": [
+     [
+      0,
+      2.0
+     ],
+     [
+      0.9,
+      2.0
+     ],
+     [
+      1.1,
+      2.7
+     ],
+     [
+      4,
+      2.8
+     ]
+    ]
+   }
+  }
+ ],
+ "music": []
+}

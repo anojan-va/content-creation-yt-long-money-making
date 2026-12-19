@@ -1,0 +1,29 @@
+{
+ "title": "Wrong Number - Episode 1",
+ "aspect": "9:16",
+ "resolution": "1080p",
+ "fps": 30,
+ "style": "cartoon",
+ "voiceover": "input/voiceover.wav",
+ "script": "input/script.txt",
+ "duration": 25.668,
+ "captions": true,
+ "bars": "none",
+ "fadeIn": 0,
+ "fadeOut": 0.3,
+ "music": {
+  "enabled": false,
+  "gainDb": -22
+ },
+ "sfx": {
+  "enabled": true,
+  "gainDb": -4
+ },
+ "loudness": -14,
+ "preset": "reels",
+ "captionStyle": {
+  "y": 0.66,
+  "max": 1,
+  "size": 104
+ }
+}

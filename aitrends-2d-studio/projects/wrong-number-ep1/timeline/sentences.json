@@ -1,0 +1,86 @@
+[
+ {
+  "i": 0,
+  "start": 0.34,
+  "end": 1.34,
+  "text": "Three A.M."
+ },
+ {
+  "i": 1,
+  "start": 1.34,
+  "end": 2.54,
+  "text": "Three more hours."
+ },
+ {
+  "i": 2,
+  "start": 4.12,
+  "end": 4.46,
+  "text": "A text..."
+ },
+ {
+  "i": 3,
+  "start": 4.46,
+  "end": 5.52,
+  "text": "from my own number?"
+ },
+ {
+  "i": 4,
+  "start": 6.82,
+  "end": 7.62,
+  "text": "Don't open the door."
+ },
+ {
+  "i": 5,
+  "start": 8.6,
+  "end": 8.96,
+  "text": "Okay."
+ },
+ {
+  "i": 6,
+  "start": 9.18,
+  "end": 9.76,
+  "text": "Very funny."
+ },
+ {
+  "i": 7,
+  "start": 11.46,
+  "end": 12.6,
+  "text": "He's already in the hallway."
+ },
+ {
+  "i": 8,
+  "start": 14.72,
+  "end": 14.94,
+  "text": "Maya?"
+ },
+ {
+  "i": 9,
+  "start": 15.2,
+  "end": 16.08,
+  "text": "It's Doctor Hale."
+ },
+ {
+  "i": 10,
+  "start": 16.62,
+  "end": 18.58,
+  "text": "Open the door."
+ },
+ {
+  "i": 11,
+  "start": 18.58,
+  "end": 19.38,
+  "text": "Oh, thank God."
+ },
+ {
+  "i": 12,
+  "start": 19.38,
+  "end": 20.22,
+  "text": "Doctor Hale."
+ },
+ {
+  "i": 13,
+  "start": 20.22,
+  "end": 23.64,
+  "text": "Doctor Hale died an hour ago."
+ }
+]

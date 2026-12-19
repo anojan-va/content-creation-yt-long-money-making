@@ -1,0 +1,66 @@
+[
+ {
+  "i": 0,
+  "speaker": "MAYA",
+  "emotion": "sleepy",
+  "text": "Three A.M. Three more hours.",
+  "start": 0.34,
+  "end": 2.54
+ },
+ {
+  "i": 1,
+  "speaker": "MAYA",
+  "emotion": "confused",
+  "text": "A text... from my own number?",
+  "start": 4.12,
+  "end": 5.52
+ },
+ {
+  "i": 2,
+  "speaker": "MAYA",
+  "emotion": "scared",
+  "text": "Don't open the door.",
+  "start": 6.82,
+  "end": 7.62
+ },
+ {
+  "i": 3,
+  "speaker": "MAYA",
+  "emotion": "nervous",
+  "text": "Okay. Very funny.",
+  "start": 8.6,
+  "end": 9.76
+ },
+ {
+  "i": 4,
+  "speaker": "MAYA",
+  "emotion": "scared",
+  "text": "He's already in the hallway.",
+  "start": 11.46,
+  "end": 12.6
+ },
+ {
+  "i": 5,
+  "speaker": "HALE",
+  "emotion": "calm",
+  "text": "Maya? It's Doctor Hale. Open the door.",
+  "start": 14.72,
+  "end": 18.58
+ },
+ {
+  "i": 6,
+  "speaker": "MAYA",
+  "emotion": "relieved",
+  "text": "Oh, thank God. Doctor Hale.",
+  "start": 18.58,
+  "end": 20.22
+ },
+ {
+  "i": 7,
+  "speaker": "MAYA",
+  "emotion": "shocked",
+  "text": "Doctor Hale died an hour ago.",
+  "start": 20.22,
+  "end": 23.64
+ }
+]

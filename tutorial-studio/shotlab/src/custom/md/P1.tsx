@@ -182,7 +182,7 @@ const I4: React.FC<ShotP> = ({ t0, t1 }) => {
     </Shell>
   );
 };
-const Door: React.FC<{ knock: number; light: number; w?: number }> = ({ knock, light, w = 420 }) => (
+export const Door: React.FC<{ knock: number; light: number; w?: number }> = ({ knock, light, w = 420 }) => (
   <div style={{ width: w, height: w * 2.05, position: 'relative', transform: `translateX(${Math.sin(knock * 40) * knock * 6}px)` }}>
     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,#1E1A17,#120F0D)', borderRadius: 6, boxShadow: `0 0 0 18px #0B0A09, 0 0 0 20px #2A2420` }}>
       {[0, 1].map((r) => <div key={r} style={{ position: 'absolute', left: '12%', right: '12%', top: r ? '52%' : '8%', height: r ? '40%' : '38%', border: '5px solid #2B2521', borderRadius: 4 }} />)}
@@ -231,7 +231,7 @@ const S1: React.FC<ShotP> = ({ t0, t1 }) => {
   );
 };
 // real blog crop on a paper card, with a marker sweep over chosen lines (boxes in CSS px of the capture; crop origin 740,1665 @2x)
-const BlogQuote: React.FC<{ t0: number; img: string; origin: [number, number]; size: [number, number]; lines: { box: number[]; t: number; dur: number }[]; w?: number; rot?: number }> = ({ t0, img, origin, size, lines, w = 980, rot = -1.5 }) => {
+export const BlogQuote: React.FC<{ t0: number; img: string; origin: [number, number]; size: [number, number]; lines: { box: number[]; t: number; dur: number }[]; w?: number; rot?: number }> = ({ t0, img, origin, size, lines, w = 980, rot = -1.5 }) => {
   const { p } = useShot(t0);
   const k = w / size[0];
   return (
@@ -366,7 +366,7 @@ const S5: React.FC<ShotP> = ({ t0, t1 }) => {
     </Shell>
   );
 };
-const PersonGlyph: React.FC<{ color: string; s?: number }> = ({ color, s = 1 }) => (
+export const PersonGlyph: React.FC<{ color: string; s?: number }> = ({ color, s = 1 }) => (
   <svg width={60 * s} height={90 * s} viewBox="0 0 60 90"><circle cx="30" cy="20" r="16" fill={color} /><path d="M4 88 C6 56 18 44 30 44 C42 44 54 56 56 88 Z" fill={color} /></svg>
 );
 const S6: React.FC<ShotP> = ({ t0, t1 }) => {
@@ -521,7 +521,7 @@ const S11: React.FC<ShotP> = ({ t0, t1 }) => {
     </Shell>
   );
 };
-const Chip: React.FC<{ text: string; a: number; x: number; y: number; tone?: string }> = ({ text, a, x, y, tone = C.cyan }) => (
+export const Chip: React.FC<{ text: string; a: number; x: number; y: number; tone?: string }> = ({ text, a, x, y, tone = C.cyan }) => (
   <div style={{ position: 'absolute', left: x, top: y, transform: `scale(${mix(0.6, 1, a)})`, opacity: a, background: '#0B0D12ee', border: `3px solid ${tone}`, borderRadius: 60, padding: '10px 30px 4px', fontFamily: F.bebas, fontSize: 56, color: C.bone, boxShadow: `0 10px 40px rgba(0,0,0,.6)` }}>{text}</div>
 );
 const S12: React.FC<ShotP> = ({ t0, t1 }) => {

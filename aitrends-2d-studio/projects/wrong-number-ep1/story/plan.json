@@ -1,0 +1,185 @@
+{
+ "title": "Wrong Number - Episode 1",
+ "shots": [
+  {
+   "line": 0,
+   "view": "wide",
+   "A": {
+    "expr": "sleepy",
+    "pose": "stand"
+   }
+  },
+  {
+   "at": 2.75,
+   "view": "A",
+   "zoom": 1.8,
+   "A": {
+    "prop": "phone",
+    "expr": [
+     [
+      0,
+      "sleepy"
+     ],
+     [
+      0.5,
+      "confused"
+     ]
+    ],
+    "look": [
+     0.2,
+     0.4
+    ]
+   },
+   "msg": "Don't open the door.",
+   "msgAt": 0.35,
+   "sfx": [
+    {
+     "name": "phonebuzz",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "view": "A",
+   "A": {
+    "expr": "scared"
+   },
+   "msg": "Don't open the door.",
+   "msgAt": -1,
+   "zoom": [
+    [
+     0,
+     2.1
+    ],
+    [
+     0.25,
+     2.6
+    ]
+   ]
+  },
+  {
+   "line": 3,
+   "view": "A",
+   "zoom": 1.7,
+   "A": {
+    "expr": "nervous",
+    "prop": "phone"
+   }
+  },
+  {
+   "at": 10.3,
+   "view": "A",
+   "zoom": 2.0,
+   "A": {
+    "prop": "phone",
+    "expr": [
+     [
+      0,
+      "nervous"
+     ],
+     [
+      0.6,
+      "scared"
+     ]
+    ]
+   },
+   "msg": "He's already in the hallway.",
+   "msgAt": 0.3,
+   "sfx": [
+    {
+     "name": "phonebuzz",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "at": 13.0,
+   "view": "wide",
+   "doorLight": true,
+   "knockAt": 0.25,
+   "A": {
+    "expr": [
+     [
+      0,
+      "scared"
+     ]
+    ],
+    "pose": "handsOnHead",
+    "look": [
+     1,
+     0
+    ]
+   },
+   "sfx": [
+    {
+     "name": "knock",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "view": "A",
+   "zoom": 1.7,
+   "doorLight": true,
+   "A": {
+    "expr": "happy",
+    "pose": "stand",
+    "prop": "phone"
+   }
+  },
+  {
+   "at": 20.45,
+   "view": "A",
+   "A": {
+    "expr": [
+     [
+      0,
+      "happy"
+     ],
+     [
+      0.7,
+      "shocked"
+     ]
+    ]
+   },
+   "msg": "Doctor Hale died an hour ago.",
+   "msgAt": 0.0,
+   "knockAt": 3.6,
+   "tbc": 3.9,
+   "sfx": [
+    {
+     "name": "phonebuzz",
+     "at": 0.0
+    },
+    {
+     "name": "knock",
+     "at": 3.55
+    },
+    {
+     "name": "stinger",
+     "at": 3.9
+    }
+   ],
+   "zoom": [
+    [
+     0,
+     2.0
+    ],
+    [
+     0.9,
+     2.0
+    ],
+    [
+     1.1,
+     2.7
+    ],
+    [
+     4,
+     2.8
+    ]
+   ]
+  }
+ ]
+}

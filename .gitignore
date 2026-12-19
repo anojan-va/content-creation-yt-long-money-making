@@ -41,3 +41,4 @@ tutorial-studio/projects/*/assets/music/*.mp3
 tutorial-studio/projects/*/voice/*/*.json
 tutorial-studio/projects/*/out/*.mp3
 tutorial-studio/projects/*/voice/*/*/*.json
+aitrends-2d-studio/projects/*/input/*.wav
