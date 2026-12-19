@@ -114,7 +114,7 @@ money_08|YouTube's launch post doesn't mention payment.|0.4
 money_09|But when YouTube's Kurt Wilms was asked about it...|0.3
 money_10|his answer, as reported by Business Insider, was simple.|0.5
 money_11|Give viewers a few episodes for free... and put the rest behind memberships.|0.6
-money_12|And memberships open much earlier.|0.4
+money_12|And memberships start much earlier.|0.4
 money_13|Five hundred subscribers, and three million Shorts views in ninety days.|0.5
 money_14|That bar isn't going up in February.|0.6
 money_15|That's the app model... without the ad treadmill.|0.8

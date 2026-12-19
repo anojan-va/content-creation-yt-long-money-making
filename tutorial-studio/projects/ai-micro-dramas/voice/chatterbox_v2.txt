@@ -105,13 +105,13 @@ money_07|Two. Memberships.|0.38
 money_08|YouTube's launch post doesn't mention payment.|0.3
 money_09|But when YouTube's Kurt Wilms was asked about it, his answer, as reported by Business Insider, was simple.|0.38
 money_11|Give viewers a few episodes for free, and put the rest behind memberships.|0.45
-money_12|And memberships open much earlier.|0.3
+money_12|And memberships start much earlier.|0.3
 money_13|Five hundred subscribers, and three million Shorts views in ninety days.|0.38
 money_14|That bar isn't going up in February.|0.45
 money_15|That's the app model, without the ad treadmill.|0.6
 money_16|Three. The story itself.|0.38
 money_17|Once a series works, Maya is a character people know.|0.3
-money_18|That opens doors. More seasons. Spin offs. Sponsors.|0.45
+money_18|That opens doors. More seasons. Spinoffs. Sponsors.|0.45
 money_19|I won't promise you numbers here.|0.3
 money_20|Anyone who does is guessing.|0.75
 missing_01|So, the thing I promised at the start.|0.38

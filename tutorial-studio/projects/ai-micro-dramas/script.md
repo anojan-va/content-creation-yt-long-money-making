@@ -144,7 +144,7 @@ Two. Memberships.
 YouTube's launch post doesn't mention payment.
 But when YouTube's Kurt Wilms was asked about it, his answer, as reported by Business Insider, was simple.
 Give viewers a few episodes for free... and put the rest behind memberships.
-And memberships open much earlier. Five hundred subscribers, and three million Shorts views in ninety days.
+And memberships start much earlier. Five hundred subscribers, and three million Shorts views in ninety days.
 That bar isn't going up in February.
 That's the app model... without the ad treadmill.
 Three. The story itself.
