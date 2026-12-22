@@ -1,0 +1,5 @@
+Step three. The voice.
+
+The skill comes with a free voice, called Kokoro, that runs right on your computer. Or you can drop in your own recording.
+
+Either way, Claude transcribes it word by word. So every label, every number, every caption lands exactly on the word you hear.

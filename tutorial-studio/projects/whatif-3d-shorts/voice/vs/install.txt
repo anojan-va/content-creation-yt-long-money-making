@@ -1,0 +1,7 @@
+Step one. Install the skill.
+
+Open Claude Code and add the plugin. Then just type: install the What If studio.
+
+Claude copies the studio into your project, installs what it needs, and runs a self check. If something's missing, it tells you exactly what, and fixes it.
+
+When the test reel renders, you're ready.
