@@ -1,0 +1,205 @@
+{
+ "title": "What If The Earth Stopped Spinning",
+ "duration": 34.6,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "end": 3.4,
+   "line": "What if the Earth stopped spinning, for just one second?",
+   "scene": "Space: Earth spins fast, then freezes dead on 'second' with a flash and a shock ring",
+   "capY": 0.72,
+   "tag": "HOOK",
+   "sfx": [
+    {
+     "at": 0,
+     "name": "riser",
+     "gain": -10,
+     "dur": 2.4
+    },
+    {
+     "at": 2.6,
+     "name": "freeze",
+     "gain": -6
+    },
+    {
+     "at": 2.6,
+     "name": "impact",
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "start": 3.4,
+   "end": 9.1,
+   "line": "At the equator, the ground moves at about sixteen hundred and seventy kilometres an hour.",
+   "scene": "Space close-up: glowing equator ring on the spinning Earth, counter to 1,670 km/h",
+   "capY": 0.74,
+   "in": {
+    "type": "flash",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 2.5,
+     "name": "counter",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "start": 9.1,
+   "end": 12.8,
+   "line": "Stop it, and everything that isn't bolted down keeps going.",
+   "scene": "Ground: city street level; on 'stop' a jolt, debris and dust fly sideways east",
+   "capY": 0.74,
+   "in": {
+    "type": "whip",
+    "dir": 1
+   },
+   "sfx": [
+    {
+     "at": 0.15,
+     "name": "impact",
+     "gain": -3
+    },
+    {
+     "at": 0.2,
+     "name": "whoosh",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "start": 12.8,
+   "end": 17.6,
+   "line": "The air keeps going too. Winds faster than any hurricane ever recorded.",
+   "scene": "Storm: rain and smoke streaking sideways over flattened hills; WIND warning banner",
+   "capY": 0.74,
+   "in": {
+    "type": "zoom"
+   },
+   "sfx": [
+    {
+     "at": 1.6,
+     "name": "thunder",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -14
+   }
+  },
+  {
+   "id": "s05",
+   "start": 17.6,
+   "end": 20.2,
+   "line": "And the oceans would surge over the coasts.",
+   "scene": "Beach: the sea surges up the slope and floods the sand",
+   "capY": 0.74,
+   "in": {
+    "type": "whip",
+    "dir": -1
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "impact",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "start": 20.2,
+   "end": 23.9,
+   "line": "If it never started again, one day would last a whole year.",
+   "scene": "Space wide: a non-spinning Earth on its orbit around the Sun; chip 1 DAY = 1 YEAR",
+   "capY": 0.74,
+   "in": {
+    "type": "dipWhite",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 1.7,
+     "name": "ding",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "start": 23.9,
+   "end": 26.9,
+   "line": "Six months of daylight, then six months of night.",
+   "scene": "Space: half-lit Earth, the camera swings from the bright side to the dark side",
+   "capY": 0.74,
+   "in": {
+    "type": "fade",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 1.4,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "start": 26.9,
+   "end": 31.6,
+   "line": "You never feel it, but right now, you're moving faster than a passenger jet.",
+   "scene": "Space: Earth spinning again, meter bars YOU vs PASSENGER JET",
+   "capY": 0.74,
+   "in": {
+    "type": "zoom"
+   },
+   "sfx": [
+    {
+     "at": 3.0,
+     "name": "swish",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "start": 31.6,
+   "end": 34.6,
+   "line": "Follow for more What Ifs.",
+   "scene": "Space pull-back from Earth, end card",
+   "capY": 0.74,
+   "in": {
+    "type": "fade",
+    "dur": 0.3
+   }
+  }
+ ],
+ "music": [
+  {
+   "start": 0,
+   "end": 9.1,
+   "mood": "mystery",
+   "intensity": 0.55
+  },
+  {
+   "start": 9.1,
+   "end": 20.2,
+   "mood": "tension",
+   "intensity": 0.75
+  },
+  {
+   "start": 20.2,
+   "end": 34.6,
+   "mood": "wonder",
+   "intensity": 0.5
+  }
+ ]
+}

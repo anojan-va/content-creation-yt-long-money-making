@@ -1,0 +1,19 @@
+
+What If 3D Studio — environment check
+
+  OK ffmpeg + ffprobe                           ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  OK Node.js >= 18                              v22.23.5
+  OK npm packages (three, playwright, hyperframes, gsap, fonts) 
+  MISSING Chromium for Playwright               
+  OK python: numpy                              
+  OK python: scipy                              
+  OK Node.js >= 22 (HyperFrames finisher)       v22.23.5
+  optional Remotion finisher (compose/remotion) only for --with remotion:  cd "/home/user/content-creation-yt-long-money-making/whatif-3d-studio/compose/remotion" && npm install
+  OK espeak-ng (free draft voice)               
+  OK python: faster-whisper (timestamps for your own voiceover) 
+  OK python >= 3.9                              3.13.18
+
+  Linux x86_64, 4 CPU threads, no NVIDIA GPU (CPU render / transcription — slower, works fine)
+
+To fix, run:
+  cd "/home/user/content-creation-yt-long-money-making/whatif-3d-studio" && npx playwright install chromium

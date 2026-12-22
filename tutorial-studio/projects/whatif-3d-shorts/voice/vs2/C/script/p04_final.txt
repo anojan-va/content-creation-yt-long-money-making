@@ -1,0 +1,1 @@
+For example, the ground at the equator moves at about sixteen hundred and seventy kilometres an hour. That's a real number, and the whole script builds on it.

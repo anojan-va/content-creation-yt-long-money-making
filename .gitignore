@@ -44,3 +44,5 @@ tutorial-studio/projects/*/voice/*/*/*.json
 aitrends-2d-studio/projects/*/input/*.wav
 tutorial-studio/projects/*/out/parts.txt
 tutorial-studio/projects/*/voice/vs/run.log
+whatif-3d-studio/projects/*/input/*.wav
+tutorial-studio/projects/*/voice/vs2/run.log

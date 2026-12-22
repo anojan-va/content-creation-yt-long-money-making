@@ -1,0 +1,37 @@
+{
+ "url": "https://support.google.com/youtube/answer/12504220?hl=en",
+ "width": 1440,
+ "height": 2699,
+ "scale": 2,
+ "y0": 0,
+ "finds": {
+  "you will need to have at least 10 million qualified Shorts views in the last 90 days": [
+   [
+    578,
+    1255,
+    283,
+    20
+   ],
+   [
+    193,
+    1279,
+    298,
+    20
+   ]
+  ],
+  "Monetizing partners can earn money from ads that are viewed between videos in the Shorts Feed.": [
+   [
+    193,
+    327,
+    671,
+    20
+   ],
+   [
+    193,
+    351,
+    40,
+    20
+   ]
+  ]
+ }
+}
