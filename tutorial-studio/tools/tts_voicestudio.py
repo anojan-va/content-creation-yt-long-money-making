@@ -7,6 +7,8 @@ from faster_whisper import WhisperModel
 sys.path.insert(0, "/home/user/content-creation-yt-long-money-making/tutorial-studio/tools")
 src = open("/home/user/content-creation-yt-long-money-making/tutorial-studio/tools/tts_chatterbox.py").read()
 ns = {}; exec("import re\n" + src.split("m = WhisperModel")[1].split("\n", 1)[1].split("def clean(")[0], ns); norm = ns["norm"]
+UK = {"colours": "colors", "colour": "color", "kilometres": "kilometers", "metres": "meters", "f": "", "mpeg": "ffmpeg", "j": "", "s": "", "js": "js"}
+_n = norm; norm = lambda t: [UK.get(w, w) for w in _n(t.replace("F F mpeg", "ffmpeg").replace("Three J S", "three js")) if UK.get(w, w)]
 B = "https://v-anojan1991--voicestudio-studio.us-east.modal.run"
 import os
 # extra generation fields, e.g. VS_EXTRA="class_temperature=0.7,guidance_scale=1.6" (0 = greedy = flat read)
