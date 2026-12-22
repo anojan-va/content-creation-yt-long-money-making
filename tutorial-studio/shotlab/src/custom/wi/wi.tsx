@@ -30,11 +30,14 @@ export const FontFaces: React.FC = () => (
 // ── word cues on the full voice timeline (seconds)
 type Wd = { w: string; s: number; e: number };
 const WORDS: Wd[] = (wordsData as { words: Wd[] }).words;
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9$%]/g, '');
+const norm = (s: string) => s.toLowerCase().replace(/colour/g, 'color').replace(/kilometre/g, 'kilometer').replace(/[^a-z0-9$%]/g, '');
+// QC: the active shot's window; a cue far outside it means the word was matched in a later section
+export const CUR = { t0: -1, t1: 1e9, name: '' };
 export const cue = (word: string, after = 0): number => {
   const k = norm(word);
   const hit = WORDS.find((w) => w.s >= after - 0.05 && norm(w.w) === k);
   if (!hit) throw new Error(`cue not found: ${word} after ${after}`);
+  if (hit.s > CUR.t1 + 0.5 || hit.s < CUR.t0 - 3) console.warn(`CUEWARN ${CUR.name} [${CUR.t0.toFixed(2)}-${CUR.t1.toFixed(2)}] '${word}' at ${hit.s}`);
   return hit.s;
 };
 export const cueEnd = (word: string, after = 0): number => {
@@ -204,7 +207,7 @@ export const Brackets: React.FC<{ color?: string; size?: number; thick?: number;
 };
 // framed media (image or video) with brackets and an optional label
 export const Framed: React.FC<{ src: string; w: number; h: number; video?: boolean; startFrom?: number; fit?: 'cover' | 'contain'; pos?: string; label?: string; color?: string; p?: number; style?: React.CSSProperties; muted?: boolean; volume?: number }> = ({ src, w, h, video, startFrom = 0, fit = 'cover', pos = '50% 50%', label, color = C.cyan, p = 1, style, muted = true, volume = 1 }) => (
-  <div style={{ position: 'absolute', width: w, height: h, opacity: p, transform: `scale(${mix(0.94, 1, p)})`, ...style }}>
+  <div style={{ position: 'relative', width: w, height: h, opacity: p, transform: `scale(${mix(0.94, 1, p)})`, ...style }}>
     <div style={{ width: '100%', height: '100%', borderRadius: 10, overflow: 'hidden', background: '#000', boxShadow: '0 30px 80px rgba(0,0,0,.6)' }}>
       {video ? <OffthreadVideo src={staticFile(src)} startFrom={startFrom} muted={muted} volume={volume} style={{ width: '100%', height: '100%', objectFit: fit, objectPosition: pos }} />
         : <Img src={staticFile(src)} style={{ width: '100%', height: '100%', objectFit: fit, objectPosition: pos }} />}
@@ -222,7 +225,8 @@ export const PageQuote: React.FC<{ page: Page; t0: number; tIn: number; tHi: num
   const y0 = page.y0 || 0;
   const b0 = page.boxes[0], bl = page.boxes[page.boxes.length - 1];
   const cy = ((b0[1] + bl[1] + bl[3]) / 2 - y0); // CSS px within the png
-  const cx = 720;
+  const xs = page.boxes.map((b) => b[0]), xe = page.boxes.map((b) => b[0] + b[2]);
+  const cx = (Math.min(...xs) + Math.max(...xe)) / 2;
   const s = zoom * mix(0.96, 1, p) * mix(1, 1.04, (f - (tIn - t0) * FPS) / (8 * FPS));
   return (
     <div style={{ position: 'absolute', width: w, height: h, borderRadius: 16, overflow: 'hidden', background: '#fff', boxShadow: '0 30px 90px rgba(0,0,0,.6)', opacity: p, transform: `translateY(${mix(40, 0, p)}px)`, ...style }}>

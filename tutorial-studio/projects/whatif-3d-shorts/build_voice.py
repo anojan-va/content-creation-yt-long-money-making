@@ -44,6 +44,6 @@ m = WhisperModel("small.en", compute_type="int8")
 segs, _ = m.transcribe(str(build / "voice_master.wav"), word_timestamps=True, beam_size=5)
 words = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for sg in segs for w in sg.words]
 out = HERE.parents[1] / "shotlab/src/custom/wi_words.json"
-json.dump({"words": words, "sections": secs}, open(out, "w"))
+json.dump({"words": words, "sections": secs, "duration": round(len(master) / SR, 3)}, open(out, "w"))
 print(len(words), "words ->", out)
 for s in secs: print(f"{s['id']:8s} {s['start']:7.2f} {s['end']:7.2f}")
