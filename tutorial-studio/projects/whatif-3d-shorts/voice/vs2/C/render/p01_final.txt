@@ -1,0 +1,1 @@
+Now Claude renders the reel, frame by frame. On a normal laptop this takes a while, so just start it and go grab a coffee.

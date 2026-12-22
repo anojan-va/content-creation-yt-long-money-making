@@ -1,0 +1,1 @@
+Install the skill. Ask one question. Check the script. Pick a voice. Approve the shots. Then let Claude build it, check it, and render it.
