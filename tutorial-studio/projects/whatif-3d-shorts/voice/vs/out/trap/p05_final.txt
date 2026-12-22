@@ -1,0 +1,1 @@
+We're going to have Claude build the Earth. In code. One real 3D world, and the camera simply moves around it.
