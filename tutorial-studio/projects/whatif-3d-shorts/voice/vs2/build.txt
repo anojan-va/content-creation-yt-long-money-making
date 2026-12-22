@@ -1,0 +1,9 @@
+Step five is where Claude builds the world.
+
+Honestly, this is the part that still surprises me. Claude writes every scene as code, using Three J S. That's the planet, the atmosphere, the oceans, the clouds, the lighting, and the camera.
+
+But it doesn't just render it and hope for the best. First, it makes a contact sheet, which is a grid of still frames from every shot, and it actually looks at them.
+
+If some text is too close to the edge, it moves it. If the camera ends up inside the planet, it fixes it. Then it shows you a quick preview.
+
+Looking at frames is fast, and rendering is slow. So you want all the fixing to happen here.

@@ -1,0 +1,5 @@
+Alright, here's what you need before we start.
+
+You need Claude, with Claude Code. You need the free What If skill, which I've linked in the description. And it uses two free tools in the background, called Node and F F mpeg.
+
+You don't need Blender, you don't need a gaming graphics card, and you don't need to know any code. Claude writes all of it for you.

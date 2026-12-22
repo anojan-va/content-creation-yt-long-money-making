@@ -1,0 +1,11 @@
+So here's the problem I'm talking about.
+
+Most people make these with an AI image or video generator. They generate one shot, then the next one, then the next one.
+
+The thing is, every time you do that, the planet comes out a little bit different. The clouds move, the colours change, and sometimes the continents are just wrong.
+
+And viewers notice that. Even if they can't explain why, it feels fake. And for a science short, that's a big problem.
+
+So we're going to do it differently. We're not going to generate pictures at all. Instead, Claude is going to build the Earth in code. It's one real 3D world, and the camera just moves around it.
+
+That way, the planet looks exactly the same in every shot, the numbers stay sharp, and you can change anything just by asking.

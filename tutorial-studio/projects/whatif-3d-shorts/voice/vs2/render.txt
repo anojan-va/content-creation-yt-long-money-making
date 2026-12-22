@@ -1,0 +1,5 @@
+Step six is to render and finish the video.
+
+Now Claude renders the reel, frame by frame. On a normal laptop this takes a while, so just start it and go grab a coffee.
+
+When it's done, the finisher adds everything else. You get the hook title at the top, word by word captions, music that fits the mood, and sound effects on the big moments. Then it exports a vertical video that's ready for Shorts, Reels, and TikTok.

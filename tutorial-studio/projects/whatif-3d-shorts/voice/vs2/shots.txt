@@ -1,0 +1,7 @@
+Step four is the shot plan.
+
+Here, Claude turns every line of the script into a shot. One consequence, one picture. Each shot is between one and a half and four and a half seconds long, so the short keeps moving.
+
+So the wind line gets a storm moving across the ocean. The water line gets a wave hitting the coast. And the number gets a counter that rolls up while you hear it.
+
+You'll get a short list with one line per shot. If there's a shot you don't like, this is the time to tell Claude.

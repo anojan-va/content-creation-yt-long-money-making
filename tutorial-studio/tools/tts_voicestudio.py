@@ -43,7 +43,7 @@ for n, para in enumerate(paras):
         wav = D / f"p{n:02d}_s{seed}.wav"
         for _wait in range(40):  # 503 = server cold-starting (scaled to zero): wait, same seed
             r = subprocess.run(["curl", "-sS", "-L", "-m", "1500", "-H", "Authorization: Bearer proxy-injected", f"{B}/generate",
-                                "-F", f"text={para}", "-F", "engine=omnivoice", "-F", "language=English", "-F", "num_step=64",
+                                "-F", f"text={para}", "-F", "engine=" + os.environ.get("VS_ENGINE", "omnivoice"), "-F", "language=English", *([] if os.environ.get("VS_ENGINE", "omnivoice") != "omnivoice" else ["-F", "num_step=64"]),
                                 "-F", "effect_preset=raw", "-F", "denoise=false", "-F", "postprocess_output=false", "-F", f"seed={seed}",
                                 "-F", f"ref_audio=@{ref}", "-F", f"ref_text=<{reftxt}", *EXTRA, "-o", str(wav), "-w", "%{http_code}"], capture_output=True, text=True)
             if r.stdout != "503": break

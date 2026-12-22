@@ -1,0 +1,5 @@
+So let's quickly recap the whole system.
+
+Install the skill. Ask one question. Check the script. Pick a voice. Approve the shots. Then let Claude build it, check it, and render it.
+
+Anyone can make a planet move. The trick is making people believe it.
