@@ -21,14 +21,14 @@ VISUAL 0:00: split screen, two phones. Left: the @buildtangle Short (credited, s
      their cuts land on the same beats (a white flash on each shared cut). 0:06: a counter "copied sentences: 0".
 VISUAL 0:09: the lazy clone script, copied phrases lighting up red against the original transcript; counter "1 in 6 words" and the label MY FIRST TRY.
 VISUAL 0:17: two YouTube search results, the same title, word for word (channel names small, no accusation).
-VISUAL 0:30: the style card assembling itself (47 ticks on a timeline). 0:42: the checker turning lines red then green.
+VISUAL 0:30: the style card assembling itself (46 cut ticks on a timeline). 0:42: the checker turning lines red then green.
 VISUAL 0:50: two search results, the same title, word for word. -->
 On the left is a viral Short. On the right is my version of it.
 The cuts land on the same beats, and it tells the same kind of story, but there isn't a single sentence in it that came from the original.
 My first try was the lazy way, and about one word in six came straight from the original.
 That's exactly the kind of copy YouTube stops paying for.
 And it's everywhere right now. Two channels have the same title on a video about cloning. Word for word.
-So today, Claude pulls that Short apart, all forty-seven cuts, and we rebuild the style around something new.
+So today, Claude pulls that Short apart, all 47 shots, and we rebuild the style around something new.
 The skill is free, and it comes with a checker that catches copied lines before YouTube does.
 Oh, and keep half an eye on this video. It's hiding something, and I'll show you what at the end.
 
@@ -46,11 +46,11 @@ I ran it again in a fresh chat to see if that was bad luck. Seawater again, and 
 So it wasn't my style at all. It was their video with the nouns swapped, and probably the same one a hundred other people are getting.
 
 ## card | Ask how it's made, not what it says
-<!-- VISUAL: the style card building itself: cut timeline with 47 ticks, a histogram of shot lengths, the beat chain, label samples. -->
+<!-- VISUAL: the style card building itself: cut timeline with 46 ticks (47 shots), a histogram of shot lengths, the beat chain, label samples. -->
 So I asked a different question. Not, write me this, but, how is this made?
 Claude takes the video file itself, finds every cut, transcribes every word, and writes up what I call a style card.
 And some of what it found surprised me.
-There are forty-seven cuts in two minutes, so a new shot roughly every two and a half seconds.
+There are 47 shots in two minutes, so a new shot roughly every two and a half seconds.
 But they're not on a timer. They land on the turn words, the but, the so, the except.
 The voice is quick, about a hundred and seventy words a minute, and the music sits so far underneath that you barely notice it.
 And the whole story runs on one engine. A simple idea, then a problem, a fix, and a new problem, seven times over, with a joke at the end.
