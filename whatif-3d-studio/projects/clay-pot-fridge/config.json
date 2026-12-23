@@ -3,17 +3,17 @@
  "aspect": "9:16",
  "resolution": "720p",
  "fps": 30,
- "style": "cosmic",
+ "style": "storybook",
  "voiceover": "input/voiceover.wav",
  "script": null,
  "duration": 88.04,
  "captions": false,
  "bars": "none",
  "fadeIn": 0,
- "fadeOut": 0.4,
+ "fadeOut": 0.3,
  "music": {
   "enabled": true,
-  "gainDb": -19
+  "gainDb": -21
  },
  "sfx": {
   "enabled": true,
@@ -27,5 +27,10 @@
   "y": 0.7,
   "max": 3,
   "size": 92
+ },
+ "compose": {
+  "hook": null,
+  "highlight": [],
+  "wordsPerPage": 3
  }
 }

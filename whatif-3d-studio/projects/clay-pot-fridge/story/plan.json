@@ -1,0 +1,265 @@
+[
+[
+"s01",
+"say",
+"Yard at noon, harsh sun, girl in red cap fans herself; label 35\u00b0C",
+{}
+],
+[
+"s02",
+"tomatoes",
+"Close: a bowl of tomatoes on a crate, wilting; label GOING SOFT",
+{}
+],
+[
+"s03",
+"your",
+"Girl digs a hole with a trowel, goat watches; label A HOLE?",
+{
+"in": {
+"type": "whip",
+"dir": 1
+}
+}
+],
+[
+"s04",
+"not",
+"Low camera at the hole, cool blue tint below; label COOLER DOWN HERE",
+{}
+],
+[
+"s05",
+"trouble",
+"Tomatoes in the hole; coral label ONLY A LITTLE",
+{
+"in": {
+"type": "whip",
+"dir": -1
+}
+}
+],
+[
+"s06",
+"damp",
+"Close in the hole: tomatoes darken; coral label DAMP = ROT",
+{}
+],
+[
+"s07",
+"what",
+"Girl looks up at the sun, heat shimmer; label PULL HEAT OUT",
+{
+"in": {
+"type": "whip",
+"dir": 1
+}
+}
+],
+[
+"s08",
+"so",
+"Two clay pots on the ground, big and small; label 2 CLAY POTS",
+{}
+],
+[
+"s09",
+"inside",
+"The small pot lowers into the big one",
+{}
+],
+[
+"s10",
+"sand",
+"Sand pours into the gap; label SAND",
+{}
+],
+[
+"s11",
+"then",
+"Water pours from a jug, sand darkens; label WATER",
+{
+"in": {
+"type": "whip",
+"dir": -1
+}
+}
+],
+[
+"s12",
+"clay",
+"Macro on the clay wall: tiny pores; label TINY PORES",
+{
+"in": {
+"type": "zoom"
+}
+}
+],
+[
+"s13",
+"creeps",
+"Section view: water arrows creep outward through the wall",
+{}
+],
+[
+"s14",
+"dries",
+"Outside wall: wisps rise off the clay",
+{}
+],
+[
+"s15",
+"and",
+"Wider: wisps rise, heat arrows leave the pot; label HEAT GOES WITH IT",
+{}
+],
+[
+"s16",
+"tomatoes",
+"Inside the pot: tomatoes, cool blue tint; label COOLER",
+{}
+],
+[
+"s17",
+"nice",
+"Girl gives a thumbs up, goat sniffs the pot; tick label WORKING",
+{
+"in": {
+"type": "whip",
+"dir": 1
+}
+}
+],
+[
+"s18",
+"sun",
+"Sun blasts the pot, glare; coral label TOO MUCH SUN",
+{}
+],
+[
+"s19",
+"so",
+"Girl carries the pot under the acacia tree",
+{
+"in": {
+"type": "whip",
+"dir": -1
+}
+}
+],
+[
+"s20",
+"breeze",
+"Under the tree: breeze lines, leaves stir; label BREEZE",
+{}
+],
+[
+"s21",
+"because",
+"Wisps stream sideways faster; label MOVING AIR = FASTER",
+{}
+],
+[
+"s22",
+"now",
+"Pot in the shade, steady wisps; tick label WORKING",
+{
+"in": {
+"type": "whip",
+"dir": 1
+}
+}
+],
+[
+"s23",
+"until",
+"Late light, chip 4 PM, sand pales; coral label SAND DRY",
+{}
+],
+[
+"s24",
+"so",
+"Girl tops up with a jug; chips MORNING, EVENING",
+{
+"in": {
+"type": "whip",
+"dir": -1
+}
+}
+],
+[
+"s25",
+"lay",
+"A wet cloth settles over the top",
+{}
+],
+[
+"s26",
+"then",
+"Sky turns grey and hazy; label HUMID WEEK",
+{
+"in": {
+"type": "dip",
+"dur": 0.35
+}
+}
+],
+[
+"s27",
+"barely",
+"Wisps fade to nothing; coral label BARELY WORKS",
+{}
+],
+[
+"s28",
+"wet",
+"The air full of tiny droplets; meter AIR: FULL",
+{}
+],
+[
+"s29",
+"that's",
+"Bright noon again; big words HOT + DRY",
+{
+"in": {
+"type": "whip",
+"dir": 1
+}
+}
+],
+[
+"s30",
+"but",
+"Cloth off: fresh tomatoes inside; tick label COOLER THAN THE AIR",
+{}
+],
+[
+"s31",
+"lasts",
+"Pot tomatoes fresh, table tomatoes wrinkled; label DAYS LONGER",
+{}
+],
+[
+"s32",
+"no",
+"Pot under the tree; words NO PLUG / NO BILL / NO MOTOR",
+{
+"in": {
+"type": "whip",
+"dir": -1
+}
+}
+],
+[
+"s33",
+"just",
+"Girl waters the pot with a can; label ONE CATCH",
+{}
+],
+[
+"s34",
+"plants",
+"A wilted plant beside it; the goat eats it",
+{}
+]
+]
