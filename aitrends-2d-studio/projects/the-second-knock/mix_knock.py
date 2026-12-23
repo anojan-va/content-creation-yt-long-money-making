@@ -1,5 +1,5 @@
 """Sound for "The Second Knock": voice + synth drone + Dark Fog (Kevin MacLeod, CC BY 4.0) + SFX.
-Music drops out completely right before "Don't open it" and returns softly at dawn; one low hit on "children".
+Music drops out completely right before Mrs. Ortiz picks up (one ring, on the word "ring"), silence through "Don't open it", back softly at dawn; one low hit on "children".
 Writes build/mix_knock.wav (-14 LUFS) and out/The_Second_Knock.mp4 (muxed with build/video_silent.mp4)."""
 import numpy as np, soundfile as sf, librosa, subprocess, pyloudnorm as pyln
 from scipy.signal import butter, sosfilt
@@ -30,7 +30,7 @@ drone *= 0.75 + 0.25 * np.sin(2 * np.pi * 0.07 * t)
 fog = np.zeros(N); f = load(P + '/tutorial-studio/projects/whatif-3d-shorts/assets/music/dark_fog.mp3'); fog[:min(N, len(f))] = f[:N]
 music = drone + fog * 0.6
 # music curve: in from black, swell into the knocks, DROP before "Don't open it" (45.3), back softly at dawn, out on "children"
-music *= env([(0, -40), (1.5, -24), (10.0, -24), (11.4, -20), (23.6, -19), (31.0, -17), (44.6, -18), (45.3, -70), (51.5, -70), (53.5, -28), (64.8, -28), (65.15, -70), (69.5, -70)])
+music *= env([(0, -40), (1.5, -24), (10.0, -24), (11.4, -20), (23.6, -19), (31.0, -17), (39.6, -18), (40.25, -70), (51.5, -70), (53.5, -28), (64.8, -28), (65.15, -70), (69.5, -70)])
 
 sfx = np.zeros(N)
 kn = load(SND + 'knock.mp3'); one = kn[int(.17 * SR):int(.50 * SR)]
@@ -41,8 +41,8 @@ hit = load(SND + 'hit.mp3'); clank = hp(hit, 900) * 1.4
 put(sfx, room(clank, 0.4, 0.06), 5.06, -8); put(sfx, room(clank, 0.4, 0.06), 5.50, -13)
 hb = load(SND + 'heartbeat.mp3')
 for k in range(2): put(sfx, lp(hb, 200), 31.0 + k * 0.95, -10)
-ring = load(SND + 'phonering.mp3'); put(sfx, ring[: int(0.55 * SR)] * np.linspace(1, 0, int(0.55 * SR)) ** 0.3, 40.9, -16)   # one ring, cut
-tv = lp(hp(rng.standard_normal(N), 1500), 6000) * 0.02 * env([(0, -90), (35.2, -90), (35.8, -18), (40.2, -18), (40.4, -90), (69.5, -90)])
+ring = load(SND + 'phonering.mp3'); put(sfx, ring[: int(0.55 * SR)] * np.linspace(1, 0, int(0.55 * SR)) ** 0.3, 41.55, -12)   # one ring, on the word 'ring', cut
+tv = lp(hp(rng.standard_normal(N), 1500), 6000) * 0.02 * env([(0, -90), (35.2, -90), (35.8, -18), (40.0, -18), (40.25, -90), (69.5, -90)])
 wind = load(SND + 'wind.mp3'); amb = np.zeros(N)
 for st, en in [(0, 3.9), (47.3, 52.1)]:
     seg = np.tile(wind, 3)[: int((en - st) * SR)]; seg *= np.minimum(1, np.minimum(np.arange(len(seg)), len(seg) - np.arange(len(seg))) / (0.4 * SR)); put(amb, seg, st, -20)
