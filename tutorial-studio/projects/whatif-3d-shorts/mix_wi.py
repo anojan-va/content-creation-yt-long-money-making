@@ -41,7 +41,8 @@ MUSIC = [  # track, in, out, source offset, gain dB, fade in, fade out
     ("frozen_star.mp3", S("missing") - 0.3, tThree - 0.3, 4.0, 0, 0.6, 0.6),
     ("lasting_hope.mp3", tThree - 0.4, D["duration"], 18.0, -1, 0.8, 2.5),
 ]
-SFXS = [("riser", S("reel") - 1.6, -6), ("impact", S("reel"), -8),
+SFXS = [("whoosh", cue("viral") - 0.12, -6), ("punch", cue("free") + 0.05, -8),
+        ("riser", S("reel") - 1.6, -6), ("impact", S("reel"), -8),
         ("swish", cue("blender", S("made")) + 0.25, -2), ("swish", cue("generator", S("made")) + 0.25, -2),
         ("impact", cue("problem", S("made")), -8),
         ("glitch", cue("wrong", S("trap")), -4), ("whoosh", tDiff - 0.1, -6),

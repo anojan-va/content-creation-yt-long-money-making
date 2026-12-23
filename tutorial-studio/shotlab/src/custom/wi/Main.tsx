@@ -3,7 +3,7 @@ import React from 'react';
 import { AbsoluteFill, Sequence, useCurrentFrame } from 'remotion';
 import wordsData from '../wi_words.json';
 import { FPS, FontFaces, cue, CUR } from './wi';
-import { H1, Reel, M1, M2, M3, M4, M5, T1, T2, T3, T4, T5, T6 } from './A';
+import { H1, H2, H3, Reel, M1, M2, M3, M4, M5, T1, T2, T3, T4, T5, T6 } from './A';
 import type { ShotP } from './A';
 import { N1, N2, I1, I2, I3, S1, S2, S3, S4, S5 } from './B';
 import { V1, V2, SH1, SH2, SH3, B1, B2, B3, B4 } from './C';
@@ -16,7 +16,7 @@ const DURATION = (wordsData as unknown as { duration?: number }).duration;
 // spec: [section start] or [first word, lead seconds]
 type Spec = { sec: string } | { w: string; lead?: number };
 const PLAN: [Spec, React.FC<ShotP>][] = [
-  [{ sec: 'hook' }, H1], [{ sec: 'reel' }, Reel],
+  [{ sec: 'hook' }, H1], [{ w: 'shorts', lead: 0.25 }, H2], [{ w: 'by', lead: 0.3 }, H3], [{ sec: 'reel' }, Reel],
   [{ sec: 'made' }, M1], [{ w: "didn't", lead: 0.35 }, M2], [{ w: 'kind', lead: 0.5 }, M3], [{ w: 'most', lead: 0.35 }, M4], [{ w: 'video', lead: 0.55 }, M5],
   [{ sec: 'trap' }, T1], [{ w: 'most', lead: 0.15 }, T2], [{ w: 'thing', lead: 0.3 }, T3], [{ w: 'viewers', lead: 0.3 }, T4], [{ w: 'going', lead: 0.5 }, T5], [{ w: 'way', lead: 0.3 }, T6],
   [{ sec: 'need' }, N1], [{ w: "don't", lead: 0.35 }, N2],

@@ -6,24 +6,89 @@ import { C, F, FPS, EASE, ramp, mix, cue, useShot, Space, Cam, Reveal, Kicker, C
 export type ShotP = { t0: number; t1: number };
 const a = (s: string) => `wi/a/${s}`;
 
-// ── HOOK: the question over a live 3D Earth
+// ── HOOK (new, 0–13 s): "Watch this science short." / "going viral … with Claude, for free." / "By the end … Here it is."
+const FEED = ['s01_1.53.png', 's02_5.96.png', 's03_10.77.png', 's04_14.96.png', 's05_18.77.png', 's06_21.86.png', 's07_25.25.png', 's08_29.02.png', 's09_32.95.png'];
 export const H1: React.FC<ShotP> = ({ t0, t1 }) => {
-  const { p, f } = useShot(t0);
-  const tW = cue('what', t0 - 0.3), tSp = cue('spinning', t0), tOne = cue('one', tSp), tFind = cue('find', tSp);
-  const zoom = p(tFind, 0.9, EASE.smooth);
+  const { p } = useShot(t0);
+  const tW = cue('watch', t0 - 0.5), tSc = cue('science', tW), tSh = cue('short', tW);
   return (
-    <Space gx={68} gy={50}>
-      <Cam dur={t1 - t0} push={0.05}>
-        <div style={{ position: 'absolute', right: 230, top: 90, transform: `scale(${mix(1, 1.18, zoom)})`, transformOrigin: '50% 50%' }}>
-          <Framed src={a('raw3d.mp4')} video w={506} h={900} p={p(t0 + 0.05, 0.6)} label="LIVE 3D · NO AI VIDEO" color={C.cyan} />
+    <Space gx={68} gy={50} glow={C.amber}>
+      <Cam dur={t1 - t0} push={0.07}>
+        <div style={{ position: 'absolute', left: 1180, top: 90 }}>
+          <Framed src={a('raw3d.mp4')} video w={506} h={900} p={p(t0 + 0.05, 0.5)} label="3D · MADE IN CODE" color={C.amber} />
         </div>
-        <div style={{ position: 'absolute', left: 130, top: 250, width: 980 }}>
-          <Kicker style={{ opacity: p(tW, 0.4), marginBottom: 20 }}>A WHAT-IF SHORT</Kicker>
-          <Reveal text="What if the / Earth *stopped* / spinning?" t0={t0} times={[tW, cue('if', tW), cue('the', tW), cue('earth', tW), cue('stopped', tW), tSp]} size={138} style={{ justifyContent: 'flex-start' }} />
-          <div style={{ marginTop: 40 }}><Chip color={C.amber} p={p(tOne, 0.4)}>⏱ FOR JUST ONE SECOND</Chip></div>
+        <div style={{ position: 'absolute', left: 130, top: 240, width: 1000 }}>
+          <Reveal text="Watch / *this*" t0={t0} times={[tW + 0.15, tW + 0.55]} size={230} accent={{ this: C.amber }} style={{ justifyContent: 'flex-start' }} gap={0.12} />
+          <div style={{ marginTop: 36, display: 'flex', gap: 18 }}>
+            <Chip color={C.cyan} p={p(tSc, 0.3)}>🔬 SCIENCE</Chip>
+            <Chip color={C.cyan} p={p(tSh, 0.3)}>📱 SHORT · 9:16</Chip>
+          </div>
         </div>
       </Cam>
-      <AbsoluteFill style={{ background: '#000', opacity: p(t1 - 0.25, 0.25) }} />
+    </Space>
+  );
+};
+export const H2: React.FC<ShotP> = ({ t0, t1 }) => {
+  const { p, f } = useShot(t0);
+  const tV = cue('viral', t0), tM = cue('made', t0), tC = cue('claude', t0), tF = cue('free', t0);
+  const stamp = p(tF, 0.22, EASE.snappy), shake = stamp > 0 && stamp < 1 ? Math.sin(f * 3) * 6 * (1 - stamp) : 0;
+  return (
+    <Space gx={40} gy={30} glow={C.red}>
+      <Cam dur={t1 - t0} push={0.04}>
+        {FEED.map((src, i) => {
+          const col = i % 5, row = Math.floor(i / 5), q = p(t0 + 0.05 + i * 0.09, 0.35);
+          const dim = p(tM - 0.2, 0.5);
+          return (
+            <div key={src} style={{ position: 'absolute', left: 90 + col * 360 + (row ? 180 : 0), top: 70 + row * 500 - (1 - q) * 80, opacity: q * mix(1, 0.28, dim) }}>
+              <Framed src={a(src)} w={300} h={470} color={C.dim} />
+            </div>
+          );
+        })}
+        <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', transform: `translateX(${shake}px)` }}>
+          <div style={{ opacity: p(tV - 0.1, 0.25) * (1 - p(tM - 0.2, 0.3)), position: 'absolute', display: 'flex', alignItems: 'center', gap: 30 }}>
+            <div style={{ fontFamily: F.head, fontSize: 210, color: C.ink, lineHeight: 1, textShadow: '0 10px 50px rgba(0,0,0,.9)' }}>GOING <span style={{ color: C.red }}>VIRAL</span></div>
+            <div style={{ fontSize: 150, color: C.red, transform: `translateY(${mix(40, 0, p(tV, 0.4))}px)` }}>↗</div>
+          </div>
+          <div style={{ position: 'absolute', opacity: p(tM - 0.1, 0.3), display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34 }}>
+            <div style={{ fontFamily: F.head, fontSize: 120, color: C.ink, textShadow: '0 10px 50px rgba(0,0,0,.9)' }}>MADE WITH</div>
+            <div style={{ display: 'flex', gap: 30, alignItems: 'center' }}>
+              <div style={{ padding: '18px 54px', borderRadius: 80, background: '#fff', color: '#111', fontFamily: F.ui, fontWeight: 700, fontSize: 110, opacity: p(tC - 0.15, 0.25), transform: `scale(${mix(0.7, 1, p(tC - 0.15, 0.3))})` }}>Claude</div>
+              <div style={{ padding: '18px 44px', borderRadius: 18, border: `8px solid ${C.mint}`, color: C.mint, fontFamily: F.head, fontSize: 120, opacity: stamp, transform: `rotate(-8deg) scale(${mix(2.2, 1, stamp)})` }}>FREE</div>
+            </div>
+          </div>
+        </AbsoluteFill>
+      </Cam>
+    </Space>
+  );
+};
+export const H3: React.FC<ShotP> = ({ t0, t1 }) => {
+  const { p } = useShot(t0);
+  const tE = cue('end', t0), tY = cue('yourself', t0), tH = cue('here', t0);
+  const push = p(tH, 1.0, EASE.smooth);
+  return (
+    <Space gx={60} gy={40} glow={C.cyan}>
+      <div style={{ position: 'absolute', top: 120, width: '100%', textAlign: 'center', opacity: 1 - push }}>
+        <Kicker style={{ opacity: p(tE - 0.2, 0.3) }}>BY THE END OF THIS VIDEO</Kicker>
+        <Reveal text="You'll make *one*" t0={t0} times={[cue("you'll", tE), cue('make', tE), cue('one', tE)]} size={140} style={{ marginTop: 16 }} />
+      </div>
+      <div style={{ position: 'absolute', top: 560, left: 140, right: 140, display: 'flex', gap: 22, opacity: 1 - push }}>
+        {STEPS.map((s, i) => {
+          const q = p(tE + 0.5 + i * 0.22, 0.25);
+          return (
+            <div key={s} style={{ flex: 1, height: 170, borderRadius: 16, border: `2px solid ${C.cyan}`, background: C.panel, padding: 22, opacity: q, transform: `translateY(${mix(40, 0, q)}px)` }}>
+              <div style={{ fontFamily: F.mono, fontSize: 24, color: C.amber, fontWeight: 700 }}>0{i + 1}</div>
+              <div style={{ fontFamily: F.head, fontSize: 50, color: C.ink, marginTop: 34 }}>{s}</div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ position: 'absolute', top: 800, width: '100%', textAlign: 'center', fontFamily: F.mono, fontSize: 30, color: C.mint, opacity: p(tY - 0.2, 0.3) * (1 - push) }}>✓ ON YOUR OWN COMPUTER · ALL FREE TOOLS</div>
+      <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: p(tH - 0.1, 0.2) }}>
+        <div style={{ width: 230, height: 230, borderRadius: 115, background: C.amber, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${mix(0.6, 1, p(tH - 0.1, 0.3)) * mix(1, 9, push)})`, boxShadow: `0 0 80px ${C.amber}` }}>
+          <div style={{ width: 0, height: 0, borderTop: '58px solid transparent', borderBottom: '58px solid transparent', borderLeft: `96px solid #000`, marginLeft: 22, opacity: 1 - push }} />
+        </div>
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: '#000', opacity: p(t1 - 0.3, 0.3) }} />
     </Space>
   );
 };

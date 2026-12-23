@@ -5,8 +5,9 @@
      Sources: 1.2M views = aiGoretksa 'How I Make ANY Style of Viral 3D Shorts with Antigravity' (research/2026-12-22_report.md);
      equator speed ~1,670 km/h = Earth circumference 40,075 km / 23.93 h; Shorts revenue sharing pool + 'inauthentic (mass-produced or repetitive) content' = YouTube Help. -->
 
-## hook | Hook: what if the Earth stopped?
-So, what would happen if the Earth stopped spinning, for just one second? Let's find out.
+## hook | Hook: watch this science short
+
+Watch this science short. Shorts like this are going viral right now, and I made this one with Claude, for free. By the end of this video, you'll know exactly how to make one yourself. Here it is.
 
 ## made | Made with Claude for free
 Okay, so everything you just saw was made by Claude. The planet, the oceans, the wind, and every camera move.

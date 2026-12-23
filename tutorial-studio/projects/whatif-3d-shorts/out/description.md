@@ -22,27 +22,27 @@ In this video I show the whole system step by step: install the skill, ask one q
 🛠 Tools (all free): Claude Code · Three.js · Kokoro voice · HyperFrames · Node.js · FFmpeg
 
 ⏱ Chapters
-0:00 What if the Earth stopped spinning?
-0:06 The finished 3D Short
-0:41 Made by Claude: no Blender, no AI video
-1:18 Why most 3D Shorts look fake
-2:11 What you need
-2:37 Step 1: Install the skill
-3:04 Step 2: Ask one question (the What If formula)
-3:58 Step 3: The voice
-4:21 Step 4: The shot plan
-4:56 Step 5: Claude builds the world (contact sheet check)
-5:41 Step 6: Render & finish
-6:10 The result
-6:28 Shorts monetization: what keeps a What If channel paid
-7:40 Recap
+0:00 Watch this viral science short
+0:13 The finished 3D Short
+0:48 Made by Claude: no Blender, no AI video
+1:25 Why most 3D Shorts look fake
+2:18 What you need
+2:43 Step 1: Install the skill
+3:11 Step 2: Ask one question (the What If formula)
+4:05 Step 3: The voice
+4:28 Step 4: The shot plan
+5:03 Step 5: Claude builds the world (contact sheet check)
+5:48 Step 6: Render & finish
+6:17 The result
+6:35 Shorts monetization: what keeps a What If channel paid
+7:47 Recap
 
 📚 Sources
 - YouTube Shorts monetization policies (Creator Pool threshold from 1 February 2027): https://support.google.com/youtube/answer/12504220
 - YouTube channel monetization policies ("inauthentic content", mass-produced or repetitive): https://support.google.com/youtube/answer/1311392
 - Equator ground speed: 40,075 km circumference ÷ 23.93 h sidereal day ≈ 1,670 km/h (NASA Earth fact sheet)
-- The 3D-shorts tutorial shown at 0:52: "How I Make ANY Style of Viral 3D Shorts with Antigravity for Free" by Goretska AI
-- The three "AI Earth" images at 1:25 were generated for this video: one image model, one prompt, three seeds.
+- The 3D-shorts tutorial shown at 0:58: "How I Make ANY Style of Viral 3D Shorts with Antigravity for Free" by Goretska AI
+- The three "AI Earth" images at 1:31 were generated for this video: one image model, one prompt, three seeds.
 
 🎵 Music: "Earth Prelude", "Lasting Hope", "Frozen Star" (Wonders), "Orion 300XB", "New Direction", "Dark Fog", "Finding the Balance", "Modern Vibes" (Ethereal), "Thinking Out Loud", "Intuit" (Medium Electronic) by Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/
 

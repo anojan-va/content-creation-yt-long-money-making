@@ -1,7 +1,7 @@
 # Joins the approved VoiceStudio takes (voice/vs2/C/<section>.mp3) into one master voice track with the showcase reel's
 # slot after the hook, then writes word timings for the Remotion edit.
 #   python build_voice.py            -> build/voice_master.wav, build/sections.json, shotlab/src/custom/wi_words.json
-import json, subprocess, pathlib, numpy as np, soundfile as sf
+import json, subprocess, pathlib, numpy as np, soundfile as sf, librosa
 from faster_whisper import WhisperModel
 
 HERE = pathlib.Path(__file__).parent
@@ -41,8 +41,15 @@ json.dump({"sections": secs, "duration": round(len(master) / SR, 3), "reel": str
 print("master", round(len(master) / SR, 2), "s")
 
 m = WhisperModel("small.en", compute_type="int8")
-segs, _ = m.transcribe(str(build / "voice_master.wav"), word_timestamps=True, beam_size=5)
-words = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for sg in segs for w in sg.words]
+# transcribe section by section (one long pass sometimes drops the words at a segment's end)
+words = []
+for sc in secs:
+    if sc["id"] == "reel": continue
+    a0 = max(0.0, sc["start"] - 0.15); a1 = min(len(master) / SR, sc["end"] + 0.15)
+    clip = master[int(a0 * SR): int(a1 * SR)]
+    clip = librosa.resample((clip if clip.ndim == 1 else clip.mean(1)).astype(np.float32), orig_sr=SR, target_sr=16000)
+    segs, _ = m.transcribe(clip, word_timestamps=True, beam_size=5, condition_on_previous_text=False)
+    words += [{"w": w.word.strip(), "s": round(w.start + a0, 3), "e": round(w.end + a0, 3)} for sg in segs for w in sg.words]
 out = HERE.parents[1] / "shotlab/src/custom/wi_words.json"
 json.dump({"words": words, "sections": secs, "duration": round(len(master) / SR, 3)}, open(out, "w"))
 print(len(words), "words ->", out)
