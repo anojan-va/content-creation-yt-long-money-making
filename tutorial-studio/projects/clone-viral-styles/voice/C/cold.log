@@ -1,0 +1,15 @@
+p0: server starting (503), waiting...
+p0 seed 7: chunks 6 kept 5 diffs []
+== p0 using seed 7 (diffs [])
+p1 seed 7: chunks 4 kept 3 diffs []
+== p1 using seed 7 (diffs [])
+p2 seed 7: chunks 6 kept 6 diffs [('replace', ['forty'], ['four', 'point'])]
+p2 seed 11: chunks 7 kept 7 diffs [('replace', ['forty'], ['four', 'point'])]
+p2 seed 23: chunks 7 kept 7 diffs [('replace', ['forty'], ['four', 'point'])]
+p2 seed 42: chunks 7 kept 7 diffs [('replace', ['forty'], ['four', 'point'])]
+p2 seed 99: chunks 6 kept 6 diffs [('replace', ['forty'], ['four', 'point'])]
+== p2 using seed 7 (diffs [('replace', ['forty'], ['four', 'point'])])
+!! p2 still differs after all seeds: [('replace', ['forty'], ['four', 'point'])]
+p3 seed 7: chunks 6 kept 6 diffs []
+== p3 using seed 7 (diffs [])
+done 47.9 s

@@ -1,0 +1,1 @@
+So I asked a different question. Not, write me this, but, how is this made? Claude takes the video file itself, finds every cut, transcribes every word, and writes up what I call a style card.

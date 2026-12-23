@@ -1,0 +1,14 @@
+p0 seed 7: chunks 7 kept 7 diffs []
+== p0 using seed 7 (diffs [])
+p1 seed 7: chunks 7 kept 7 diffs [('replace', ['forty'], ['four', 'point']), ('replace', ['but'], ['butt'])]
+p1 seed 11: chunks 9 kept 8 diffs [('replace', ['forty'], ['four', 'point']), ('replace', ['but'], ['butt']), ('replace', ['so'], ['sew']), ('replace', ['except'], ['accept'])]
+p1 seed 23: chunks 10 kept 9 diffs [('replace', ['forty'], ['four', 'point']), ('replace', ['but'], ['butt']), ('replace', ['except'], ['accept'])]
+p1 seed 42: chunks 8 kept 8 diffs [('replace', ['forty'], ['four', 'point']), ('replace', ['but'], ['butt']), ('replace', ['so'], ['sew']), ('replace', ['except'], ['accept'])]
+p1 seed 99: chunks 7 kept 7 diffs [('replace', ['forty'], ['four', 'point']), ('replace', ['except'], ['accept'])]
+== p1 using seed 7 (diffs [('replace', ['forty'], ['four', 'point']), ('replace', ['but'], ['butt'])])
+!! p1 still differs after all seeds: [('replace', ['forty'], ['four', 'point']), ('replace', ['but'], ['butt'])]
+p2 seed 7: chunks 11 kept 11 diffs []
+== p2 using seed 7 (diffs [])
+p3 seed 7: chunks 4 kept 3 diffs []
+== p3 using seed 7 (diffs [])
+done 47.9 s

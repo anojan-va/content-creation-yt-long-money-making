@@ -1,0 +1,12 @@
+p0 seed 7: chunks 5 kept 5 diffs []
+== p0 using seed 7 (diffs [])
+p1 seed 7: chunks 7 kept 6 diffs []
+== p1 using seed 7 (diffs [])
+p2 seed 7: chunks 7 kept 7 diffs []
+== p2 using seed 7 (diffs [])
+p3 seed 7: chunks 7 kept 7 diffs []
+== p3 using seed 7 (diffs [])
+p4 seed 7: chunks 4 kept 3 diffs [('replace', ['nouns'], ['noun'])]
+p4 seed 11: chunks 4 kept 3 diffs []
+== p4 using seed 11 (diffs [])
+done 56.7 s
