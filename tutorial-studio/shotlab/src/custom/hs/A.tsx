@@ -130,7 +130,7 @@ export const C8: React.FC<ShotP> = ({ t0, t1 }) => {
 // C9: the door opens: the slit widens into the story's first frame
 export const C9: React.FC<ShotP> = ({ t0, t1 }) => {
   const { p } = useShot(t0);
-  const o = p(t0 + 0.3, t1 - t0 - 0.3, EASE.smooth);
+  const o = p(t0 + 0.15, Math.min(1.6, t1 - t0 - 0.3), EASE.smooth);
   return (
     <AbsoluteFill style={{ background: '#000' }}>
       <AbsoluteFill style={{ clipPath: `inset(0 ${50 - 50 * o}% 0 ${50 - 50 * o}%)` }}><Img src={staticFile(sk('2.0'))} style={{ width: 1920, height: 1080, transform: `scale(${mix(1.25, 1, o)})` }} /></AbsoluteFill>
@@ -206,8 +206,9 @@ export const T5: React.FC<ShotP> = ({ t0 }) => {
 // T6: the audience: two real view counts on typed index cards
 const Count: React.FC<{ t0: number; at: number; to: number; dur?: number }> = ({ t0, at, to, dur = 1.1 }) => {
   const { p } = useShot(t0);
-  const v = Math.round(to * p(at, dur, EASE.out));
-  return <>{v.toLocaleString('en-US')}</>;
+  const k = p(at, dur, EASE.out);
+  if (k <= 0) return <span style={{ opacity: 0.35 }}>— — —</span>;
+  return <>{Math.round(to * k).toLocaleString('en-US')}</>;
 };
 export const T6: React.FC<ShotP> = ({ t0 }) => {
   const s7 = cue('7', t0), an = cue('another', t0);

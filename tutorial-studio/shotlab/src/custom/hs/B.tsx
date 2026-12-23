@@ -64,9 +64,18 @@ export const SU4: React.FC<ShotP> = ({ t0 }) => {
 export const SU5: React.FC<ShotP> = ({ t0 }) => {
   const { p } = useShot(t0);
   const items = [['drawing', cue('drawing', t0)], ['animation app', cue('app', t0)], ['code to write', cue('code', t0)]] as [string, number][];
+  const nd = cue('node', t0), ff = cue('ffmpeg', t0), dr = cue('drawing', t0);
+  const away = p(dr - 0.6, 0.4);
   return (
     <Board>
-      <div style={{ position: 'absolute', left: 300, top: 160, fontFamily: F.type, fontSize: 40, color: 'rgba(243,236,221,.7)' }}>you will never need:</div>
+      <div style={{ position: 'absolute', left: 300, top: 300, opacity: 1 - away }}>
+        <div style={{ fontFamily: F.type, fontSize: 40, color: 'rgba(243,236,221,.7)', opacity: p(t0 + 0.2, 0.4) }}>in the background (free):</div>
+        {[['Node.js', nd], ['FFmpeg', ff]].map(([t, at], i) => (
+          <div key={t as string} style={{ display: 'inline-block', marginTop: 40, marginRight: 30, padding: '22px 40px', border: `3px solid ${C.amber}`, borderRadius: 14, fontFamily: F.mono, fontSize: 64, color: C.amber, opacity: p((at as number) - 0.15, 0.3), transform: `translateY(${mix(30, 0, p((at as number) - 0.15, 0.3))}px)` }}>{t as string}</div>
+        ))}
+        <Scrawl text="…you never touch them" x={0} y={330} at={cue('touch', t0) - 0.4} t0={t0} size={66} col={C.bone} />
+      </div>
+      <div style={{ position: 'absolute', left: 300, top: 160, fontFamily: F.type, fontSize: 40, color: 'rgba(243,236,221,.7)', opacity: away }}>you will never need:</div>
       {items.map(([t, at], i) => (
         <div key={t} style={{ position: 'absolute', left: 300, top: 270 + i * 200, fontFamily: F.serif, fontSize: 130, color: C.bone, opacity: p(at - 0.3, 0.3) }}>
           {t}
@@ -265,7 +274,7 @@ export const R4: React.FC<ShotP> = ({ t0 }) => {
   return (
     <Board warm={0.5}>
       <div style={{ position: 'absolute', left: 160, right: 160, top: 470, height: 4, background: 'rgba(243,236,221,.35)' }} />
-      {words.map((w, i) => { const q = p(m - 0.3 + i * 0.09, 0.3); return (
+      {words.map((w, i) => { const q = p(Math.min(m - 0.3, t0 + 0.15) + i * 0.09, 0.3); return (
         <div key={i} style={{ position: 'absolute', left: X(w.s), top: 170 + (i % 3) * 95, opacity: q, transform: `translateY(${mix(-20, 0, q)}px)` }}>
           <div style={{ fontFamily: F.type, fontSize: 30, color: C.bone, whiteSpace: 'nowrap' }}>{w.w}</div>
           <div style={{ fontFamily: F.mono, fontSize: 18, color: C.amber }}>{w.s.toFixed(2)}</div>

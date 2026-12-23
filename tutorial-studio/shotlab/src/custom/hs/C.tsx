@@ -149,7 +149,7 @@ export const D5: React.FC<ShotP> = ({ t0 }) => {
   const s = cue('seconds', t0), wh = cue('whole', t0);
   return (
     <Board>
-      <Paper x={180} y={220} w={720} h={520} rot={-3} at={s - 0.6} t0={t0} pin style={{ padding: '50px 56px' }}>
+      <Paper x={180} y={220} w={720} h={520} rot={-3} at={Math.min(s - 0.6, t0 + 0.2)} t0={t0} pin style={{ padding: '50px 56px' }}>
         <div style={{ fontFamily: F.type, fontSize: 32, color: 'rgba(28,24,19,.6)' }}>FIX ON A STILL</div>
         <div style={{ fontFamily: F.serif, fontSize: 150, color: C.ink, lineHeight: 1.1 }}>1 frame</div>
         <div style={{ fontFamily: F.hand, fontSize: 60, color: C.rust }}>seconds</div>
