@@ -1,7 +1,7 @@
 // "Night File" design system for video 4 (horror story animations). Deliberately unlike video 1 (HyperFrames layouts),
 // video 2 (Night Shift: letterbox, Bebas/Playfair, crimson) and video 3 (Orbit Lab: blueprint grid, cyan/amber, step rail):
 // a case board in the dark. Bone-paper evidence cards with tape, rust string between pins, a hand-held flashlight pool,
-// typewriter (Special Elite) + DM Serif + Caveat handwriting, an amber-phosphor CRT, a REC timecode, and the "door crack"
+// typewriter (Special Elite) + DM Serif + Caveat handwriting, an amber-phosphor CRT, a chapter label, and the "door crack"
 // transition (a slit of warm light opening the next chapter), taken from the showcase story itself.
 import React from 'react';
 import { AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame } from 'remotion';
@@ -204,19 +204,12 @@ export const DoorCrack: React.FC<{ t0: number; dur?: number }> = ({ t0, dur = 0.
   );
 };
 
-// ── REC HUD: dot, a 4:40 a.m. timecode running with the video, and the current case label
-export const Hud: React.FC<{ label: string }> = ({ label }) => {
-  const f = useCurrentFrame();
-  const s = Math.floor(f / FPS), tc = `04:${String(40 + Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-  return (
-    <AbsoluteFill style={{ pointerEvents: 'none' }}>
-      <div style={{ position: 'absolute', left: 54, top: 40, display: 'flex', alignItems: 'center', gap: 14, fontFamily: F.mono, fontSize: 24, color: 'rgba(243,236,221,.75)', letterSpacing: 3 }}>
-        <div style={{ width: 16, height: 16, borderRadius: 8, background: '#e0442e', opacity: Math.floor(f / 18) % 2 ? 1 : 0.25 }} />REC {tc}
-      </div>
-      <div style={{ position: 'absolute', right: 54, top: 40, fontFamily: F.type, fontSize: 24, color: 'rgba(243,236,221,.6)', letterSpacing: 4 }}>{label}</div>
-    </AbsoluteFill>
-  );
-};
+// ── HUD: the current case label, top right (the REC dot + timecode were removed at the user's request)
+export const Hud: React.FC<{ label: string }> = ({ label }) => (
+  <AbsoluteFill style={{ pointerEvents: 'none' }}>
+    <div style={{ position: 'absolute', right: 54, top: 40, fontFamily: F.type, fontSize: 24, color: 'rgba(243,236,221,.6)', letterSpacing: 4 }}>{label}</div>
+  </AbsoluteFill>
+);
 
 // ── typed quote on paper (for exact policy / story lines)
 export const Quote: React.FC<{ t0: number; at: number; x: number; y: number; w: number; text: string; src?: string; rot?: number; size?: number; mark?: number }> = ({ t0, at, x, y, w, text, src, rot = -1, size = 46, mark }) => (

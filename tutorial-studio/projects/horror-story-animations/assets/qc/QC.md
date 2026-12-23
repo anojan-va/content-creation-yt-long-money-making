@@ -8,7 +8,7 @@ Bebas/Playfair, crimson). This video uses a different look: a case board in the 
 - **Board:** dark cork with grain, a drifting flashlight pool and a vignette.
 - **Paper evidence:** bone paper with tape or pins, polaroids, manila FILE folders for chapters, and rust string between pins.
 - **Type:** Special Elite typewriter, DM Serif and Caveat handwriting.
-- **Motion:** rubber-stamp slams, highlighter sweeps, an amber CRT terminal and a REC timecode.
+- **Motion:** rubber-stamp slams, highlighter sweeps and an amber CRT terminal. A small chapter label sits top right (the REC dot and timecode were removed after review).
 - **Transition:** the "door crack" (a slit of warm light), taken from the story itself.
 
 There are 68 shots (`shotlab/src/custom/hs/`). Each one starts on its first spoken word, through `cue()` over `hs_words.json`.
