@@ -1,0 +1,1832 @@
+{
+ "source": "tts:kokoro:kokoro-82m",
+ "words": [
+  {
+   "word": "Say",
+   "start": 0.34,
+   "end": 0.487,
+   "speaker": "NARRATOR",
+   "line": 0
+  },
+  {
+   "word": "the",
+   "start": 0.536,
+   "end": 0.684,
+   "speaker": "NARRATOR",
+   "line": 0
+  },
+  {
+   "word": "power's",
+   "start": 0.733,
+   "end": 1.066,
+   "speaker": "NARRATOR",
+   "line": 0
+  },
+  {
+   "word": "out,",
+   "start": 1.126,
+   "end": 1.459,
+   "speaker": "NARRATOR",
+   "line": 0
+  },
+  {
+   "word": "it's",
+   "start": 1.519,
+   "end": 1.666,
+   "speaker": "NARRATOR",
+   "line": 0
+  },
+  {
+   "word": "thirty-five",
+   "start": 1.715,
+   "end": 2.31,
+   "speaker": "NARRATOR",
+   "line": 0
+  },
+  {
+   "word": "degrees,",
+   "start": 2.37,
+   "end": 2.965,
+   "speaker": "NARRATOR",
+   "line": 0
+  },
+  {
+   "word": "and",
+   "start": 3.025,
+   "end": 3.173,
+   "speaker": "NARRATOR",
+   "line": 0
+  },
+  {
+   "word": "your",
+   "start": 3.222,
+   "end": 3.424,
+   "speaker": "NARRATOR",
+   "line": 0
+  },
+  {
+   "word": "tomatoes",
+   "start": 3.484,
+   "end": 3.948,
+   "speaker": "NARRATOR",
+   "line": 0
+  },
+  {
+   "word": "are",
+   "start": 4.008,
+   "end": 4.155,
+   "speaker": "NARRATOR",
+   "line": 0
+  },
+  {
+   "word": "going",
+   "start": 4.204,
+   "end": 4.472,
+   "speaker": "NARRATOR",
+   "line": 0
+  },
+  {
+   "word": "soft.",
+   "start": 4.532,
+   "end": 4.93,
+   "speaker": "NARRATOR",
+   "line": 0
+  },
+  {
+   "word": "Your",
+   "start": 5.633,
+   "end": 5.832,
+   "speaker": "NARRATOR",
+   "line": 1
+  },
+  {
+   "word": "first",
+   "start": 5.892,
+   "end": 6.156,
+   "speaker": "NARRATOR",
+   "line": 1
+  },
+  {
+   "word": "idea",
+   "start": 6.216,
+   "end": 6.415,
+   "speaker": "NARRATOR",
+   "line": 1
+  },
+  {
+   "word": "is",
+   "start": 6.475,
+   "end": 6.573,
+   "speaker": "NARRATOR",
+   "line": 1
+  },
+  {
+   "word": "probably",
+   "start": 6.605,
+   "end": 7.063,
+   "speaker": "NARRATOR",
+   "line": 1
+  },
+  {
+   "word": "to",
+   "start": 7.123,
+   "end": 7.22,
+   "speaker": "NARRATOR",
+   "line": 1
+  },
+  {
+   "word": "bury",
+   "start": 7.253,
+   "end": 7.452,
+   "speaker": "NARRATOR",
+   "line": 1
+  },
+  {
+   "word": "them",
+   "start": 7.512,
+   "end": 7.711,
+   "speaker": "NARRATOR",
+   "line": 1
+  },
+  {
+   "word": "in",
+   "start": 7.771,
+   "end": 7.868,
+   "speaker": "NARRATOR",
+   "line": 1
+  },
+  {
+   "word": "a",
+   "start": 7.9,
+   "end": 7.998,
+   "speaker": "NARRATOR",
+   "line": 1
+  },
+  {
+   "word": "hole.",
+   "start": 8.03,
+   "end": 8.423,
+   "speaker": "NARRATOR",
+   "line": 1
+  },
+  {
+   "word": "Not",
+   "start": 9.127,
+   "end": 9.274,
+   "speaker": "NARRATOR",
+   "line": 2
+  },
+  {
+   "word": "a",
+   "start": 9.323,
+   "end": 9.421,
+   "speaker": "NARRATOR",
+   "line": 2
+  },
+  {
+   "word": "bad",
+   "start": 9.453,
+   "end": 9.6,
+   "speaker": "NARRATOR",
+   "line": 2
+  },
+  {
+   "word": "instinct.",
+   "start": 9.649,
+   "end": 10.307,
+   "speaker": "NARRATOR",
+   "line": 2
+  },
+  {
+   "word": "The",
+   "start": 10.367,
+   "end": 10.514,
+   "speaker": "NARRATOR",
+   "line": 2
+  },
+  {
+   "word": "ground",
+   "start": 10.563,
+   "end": 10.895,
+   "speaker": "NARRATOR",
+   "line": 2
+  },
+  {
+   "word": "is",
+   "start": 10.955,
+   "end": 11.053,
+   "speaker": "NARRATOR",
+   "line": 2
+  },
+  {
+   "word": "cooler",
+   "start": 11.086,
+   "end": 11.418,
+   "speaker": "NARRATOR",
+   "line": 2
+  },
+  {
+   "word": "than",
+   "start": 11.478,
+   "end": 11.679,
+   "speaker": "NARRATOR",
+   "line": 2
+  },
+  {
+   "word": "the",
+   "start": 11.739,
+   "end": 11.886,
+   "speaker": "NARRATOR",
+   "line": 2
+  },
+  {
+   "word": "air.",
+   "start": 11.935,
+   "end": 12.267,
+   "speaker": "NARRATOR",
+   "line": 2
+  },
+  {
+   "word": "The",
+   "start": 12.98,
+   "end": 13.126,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "trouble",
+   "start": 13.174,
+   "end": 13.568,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "is,",
+   "start": 13.628,
+   "end": 13.892,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "a",
+   "start": 13.952,
+   "end": 14.05,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "hole",
+   "start": 14.082,
+   "end": 14.281,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "is",
+   "start": 14.341,
+   "end": 14.439,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "only",
+   "start": 14.471,
+   "end": 14.67,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "a",
+   "start": 14.73,
+   "end": 14.827,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "little",
+   "start": 14.86,
+   "end": 15.189,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "cooler,",
+   "start": 15.249,
+   "end": 15.772,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "and",
+   "start": 15.832,
+   "end": 15.978,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "damp,",
+   "start": 16.027,
+   "end": 16.42,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "so",
+   "start": 16.48,
+   "end": 16.578,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "things",
+   "start": 16.61,
+   "end": 16.939,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "rot",
+   "start": 16.999,
+   "end": 17.145,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "in",
+   "start": 17.194,
+   "end": 17.291,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "there",
+   "start": 17.323,
+   "end": 17.587,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "even",
+   "start": 17.647,
+   "end": 17.847,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "faster.",
+   "start": 17.907,
+   "end": 18.43,
+   "speaker": "NARRATOR",
+   "line": 3
+  },
+  {
+   "word": "What",
+   "start": 19.123,
+   "end": 19.312,
+   "speaker": "NARRATOR",
+   "line": 4
+  },
+  {
+   "word": "you",
+   "start": 19.372,
+   "end": 19.512,
+   "speaker": "NARRATOR",
+   "line": 4
+  },
+  {
+   "word": "really",
+   "start": 19.558,
+   "end": 19.871,
+   "speaker": "NARRATOR",
+   "line": 4
+  },
+  {
+   "word": "want",
+   "start": 19.931,
+   "end": 20.12,
+   "speaker": "NARRATOR",
+   "line": 4
+  },
+  {
+   "word": "is",
+   "start": 20.18,
+   "end": 20.273,
+   "speaker": "NARRATOR",
+   "line": 4
+  },
+  {
+   "word": "something",
+   "start": 20.304,
+   "end": 20.803,
+   "speaker": "NARRATOR",
+   "line": 4
+  },
+  {
+   "word": "that",
+   "start": 20.863,
+   "end": 21.051,
+   "speaker": "NARRATOR",
+   "line": 4
+  },
+  {
+   "word": "pulls",
+   "start": 21.111,
+   "end": 21.362,
+   "speaker": "NARRATOR",
+   "line": 4
+  },
+  {
+   "word": "heat",
+   "start": 21.422,
+   "end": 21.611,
+   "speaker": "NARRATOR",
+   "line": 4
+  },
+  {
+   "word": "out.",
+   "start": 21.671,
+   "end": 21.983,
+   "speaker": "NARRATOR",
+   "line": 4
+  },
+  {
+   "word": "So",
+   "start": 22.687,
+   "end": 22.784,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "you",
+   "start": 22.817,
+   "end": 22.964,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "take",
+   "start": 23.013,
+   "end": 23.213,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "two",
+   "start": 23.273,
+   "end": 23.42,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "clay",
+   "start": 23.469,
+   "end": 23.67,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "pots,",
+   "start": 23.73,
+   "end": 24.126,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "one",
+   "start": 24.186,
+   "end": 24.332,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "small",
+   "start": 24.381,
+   "end": 24.647,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "enough",
+   "start": 24.707,
+   "end": 25.038,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "to",
+   "start": 25.098,
+   "end": 25.196,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "sit",
+   "start": 25.229,
+   "end": 25.375,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "inside",
+   "start": 25.424,
+   "end": 25.755,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "the",
+   "start": 25.815,
+   "end": 25.962,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "other,",
+   "start": 26.011,
+   "end": 26.472,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "and",
+   "start": 26.532,
+   "end": 26.679,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "fill",
+   "start": 26.728,
+   "end": 26.929,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "the",
+   "start": 26.989,
+   "end": 27.135,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "gap",
+   "start": 27.184,
+   "end": 27.331,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "with",
+   "start": 27.38,
+   "end": 27.58,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "sand.",
+   "start": 27.64,
+   "end": 28.037,
+   "speaker": "NARRATOR",
+   "line": 5
+  },
+  {
+   "word": "Then",
+   "start": 28.73,
+   "end": 28.938,
+   "speaker": "NARRATOR",
+   "line": 6
+  },
+  {
+   "word": "you",
+   "start": 28.998,
+   "end": 29.149,
+   "speaker": "NARRATOR",
+   "line": 6
+  },
+  {
+   "word": "soak",
+   "start": 29.199,
+   "end": 29.407,
+   "speaker": "NARRATOR",
+   "line": 6
+  },
+  {
+   "word": "the",
+   "start": 29.467,
+   "end": 29.618,
+   "speaker": "NARRATOR",
+   "line": 6
+  },
+  {
+   "word": "sand",
+   "start": 29.668,
+   "end": 29.876,
+   "speaker": "NARRATOR",
+   "line": 6
+  },
+  {
+   "word": "with",
+   "start": 29.936,
+   "end": 30.144,
+   "speaker": "NARRATOR",
+   "line": 6
+  },
+  {
+   "word": "water.",
+   "start": 30.204,
+   "end": 30.68,
+   "speaker": "NARRATOR",
+   "line": 6
+  },
+  {
+   "word": "Clay",
+   "start": 31.373,
+   "end": 31.585,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "is",
+   "start": 31.645,
+   "end": 31.747,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "full",
+   "start": 31.781,
+   "end": 31.993,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "of",
+   "start": 32.053,
+   "end": 32.154,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "tiny",
+   "start": 32.188,
+   "end": 32.4,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "pores,",
+   "start": 32.46,
+   "end": 32.944,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "so",
+   "start": 33.004,
+   "end": 33.105,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "the",
+   "start": 33.139,
+   "end": 33.292,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "water",
+   "start": 33.343,
+   "end": 33.623,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "creeps",
+   "start": 33.683,
+   "end": 34.03,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "outward",
+   "start": 34.09,
+   "end": 34.506,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "and",
+   "start": 34.566,
+   "end": 34.719,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "dries",
+   "start": 34.77,
+   "end": 35.049,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "off",
+   "start": 35.109,
+   "end": 35.262,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "the",
+   "start": 35.313,
+   "end": 35.466,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "outside",
+   "start": 35.517,
+   "end": 35.932,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "of",
+   "start": 35.992,
+   "end": 36.094,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "the",
+   "start": 36.128,
+   "end": 36.281,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "big",
+   "start": 36.332,
+   "end": 36.485,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "pot.",
+   "start": 36.536,
+   "end": 36.883,
+   "speaker": "NARRATOR",
+   "line": 7
+  },
+  {
+   "word": "And",
+   "start": 37.577,
+   "end": 37.727,
+   "speaker": "NARRATOR",
+   "line": 8
+  },
+  {
+   "word": "drying",
+   "start": 37.777,
+   "end": 38.117,
+   "speaker": "NARRATOR",
+   "line": 8
+  },
+  {
+   "word": "takes",
+   "start": 38.177,
+   "end": 38.45,
+   "speaker": "NARRATOR",
+   "line": 8
+  },
+  {
+   "word": "heat",
+   "start": 38.51,
+   "end": 38.717,
+   "speaker": "NARRATOR",
+   "line": 8
+  },
+  {
+   "word": "with",
+   "start": 38.777,
+   "end": 38.983,
+   "speaker": "NARRATOR",
+   "line": 8
+  },
+  {
+   "word": "it.",
+   "start": 39.043,
+   "end": 39.317,
+   "speaker": "NARRATOR",
+   "line": 8
+  },
+  {
+   "word": "Heat",
+   "start": 39.377,
+   "end": 39.583,
+   "speaker": "NARRATOR",
+   "line": 8
+  },
+  {
+   "word": "from",
+   "start": 39.643,
+   "end": 39.85,
+   "speaker": "NARRATOR",
+   "line": 8
+  },
+  {
+   "word": "the",
+   "start": 39.91,
+   "end": 40.06,
+   "speaker": "NARRATOR",
+   "line": 8
+  },
+  {
+   "word": "pot,",
+   "start": 40.11,
+   "end": 40.45,
+   "speaker": "NARRATOR",
+   "line": 8
+  },
+  {
+   "word": "and",
+   "start": 40.51,
+   "end": 40.66,
+   "speaker": "NARRATOR",
+   "line": 8
+  },
+  {
+   "word": "from",
+   "start": 40.71,
+   "end": 40.917,
+   "speaker": "NARRATOR",
+   "line": 8
+  },
+  {
+   "word": "your",
+   "start": 40.977,
+   "end": 41.183,
+   "speaker": "NARRATOR",
+   "line": 8
+  },
+  {
+   "word": "tomatoes.",
+   "start": 41.243,
+   "end": 41.917,
+   "speaker": "NARRATOR",
+   "line": 8
+  },
+  {
+   "word": "Nice.",
+   "start": 42.61,
+   "end": 43.002,
+   "speaker": "NARRATOR",
+   "line": 9
+  },
+  {
+   "word": "Except",
+   "start": 43.062,
+   "end": 43.388,
+   "speaker": "NARRATOR",
+   "line": 9
+  },
+  {
+   "word": "the",
+   "start": 43.448,
+   "end": 43.594,
+   "speaker": "NARRATOR",
+   "line": 9
+  },
+  {
+   "word": "sun",
+   "start": 43.642,
+   "end": 43.787,
+   "speaker": "NARRATOR",
+   "line": 9
+  },
+  {
+   "word": "heats",
+   "start": 43.836,
+   "end": 44.098,
+   "speaker": "NARRATOR",
+   "line": 9
+  },
+  {
+   "word": "the",
+   "start": 44.158,
+   "end": 44.303,
+   "speaker": "NARRATOR",
+   "line": 9
+  },
+  {
+   "word": "pot",
+   "start": 44.352,
+   "end": 44.497,
+   "speaker": "NARRATOR",
+   "line": 9
+  },
+  {
+   "word": "faster",
+   "start": 44.545,
+   "end": 44.872,
+   "speaker": "NARRATOR",
+   "line": 9
+  },
+  {
+   "word": "than",
+   "start": 44.932,
+   "end": 45.13,
+   "speaker": "NARRATOR",
+   "line": 9
+  },
+  {
+   "word": "the",
+   "start": 45.19,
+   "end": 45.335,
+   "speaker": "NARRATOR",
+   "line": 9
+  },
+  {
+   "word": "water",
+   "start": 45.384,
+   "end": 45.646,
+   "speaker": "NARRATOR",
+   "line": 9
+  },
+  {
+   "word": "can",
+   "start": 45.706,
+   "end": 45.851,
+   "speaker": "NARRATOR",
+   "line": 9
+  },
+  {
+   "word": "cool",
+   "start": 45.9,
+   "end": 46.098,
+   "speaker": "NARRATOR",
+   "line": 9
+  },
+  {
+   "word": "it.",
+   "start": 46.158,
+   "end": 46.42,
+   "speaker": "NARRATOR",
+   "line": 9
+  },
+  {
+   "word": "So",
+   "start": 47.113,
+   "end": 47.207,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "you",
+   "start": 47.239,
+   "end": 47.379,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "move",
+   "start": 47.426,
+   "end": 47.617,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "it",
+   "start": 47.677,
+   "end": 47.77,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "into",
+   "start": 47.802,
+   "end": 47.992,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "the",
+   "start": 48.052,
+   "end": 48.193,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "shade,",
+   "start": 48.24,
+   "end": 48.681,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "where",
+   "start": 48.741,
+   "end": 48.993,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "a",
+   "start": 49.053,
+   "end": 49.147,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "breeze",
+   "start": 49.179,
+   "end": 49.494,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "can",
+   "start": 49.554,
+   "end": 49.695,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "reach",
+   "start": 49.742,
+   "end": 49.995,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "it,",
+   "start": 50.055,
+   "end": 50.308,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "because",
+   "start": 50.368,
+   "end": 50.746,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "moving",
+   "start": 50.806,
+   "end": 51.121,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "air",
+   "start": 51.181,
+   "end": 51.322,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "dries",
+   "start": 51.369,
+   "end": 51.622,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "the",
+   "start": 51.682,
+   "end": 51.823,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "clay",
+   "start": 51.87,
+   "end": 52.06,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "faster.",
+   "start": 52.12,
+   "end": 52.623,
+   "speaker": "NARRATOR",
+   "line": 10
+  },
+  {
+   "word": "Now",
+   "start": 53.317,
+   "end": 53.477,
+   "speaker": "NARRATOR",
+   "line": 11
+  },
+  {
+   "word": "it",
+   "start": 53.53,
+   "end": 53.636,
+   "speaker": "NARRATOR",
+   "line": 11
+  },
+  {
+   "word": "works.",
+   "start": 53.672,
+   "end": 54.18,
+   "speaker": "NARRATOR",
+   "line": 11
+  },
+  {
+   "word": "Until",
+   "start": 54.24,
+   "end": 54.536,
+   "speaker": "NARRATOR",
+   "line": 11
+  },
+  {
+   "word": "the",
+   "start": 54.596,
+   "end": 54.756,
+   "speaker": "NARRATOR",
+   "line": 11
+  },
+  {
+   "word": "sand",
+   "start": 54.809,
+   "end": 55.033,
+   "speaker": "NARRATOR",
+   "line": 11
+  },
+  {
+   "word": "is",
+   "start": 55.093,
+   "end": 55.2,
+   "speaker": "NARRATOR",
+   "line": 11
+  },
+  {
+   "word": "dry",
+   "start": 55.235,
+   "end": 55.395,
+   "speaker": "NARRATOR",
+   "line": 11
+  },
+  {
+   "word": "by",
+   "start": 55.449,
+   "end": 55.555,
+   "speaker": "NARRATOR",
+   "line": 11
+  },
+  {
+   "word": "the",
+   "start": 55.591,
+   "end": 55.751,
+   "speaker": "NARRATOR",
+   "line": 11
+  },
+  {
+   "word": "afternoon.",
+   "start": 55.804,
+   "end": 56.597,
+   "speaker": "NARRATOR",
+   "line": 11
+  },
+  {
+   "word": "So",
+   "start": 57.29,
+   "end": 57.376,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "you",
+   "start": 57.404,
+   "end": 57.532,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "top",
+   "start": 57.575,
+   "end": 57.704,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "it",
+   "start": 57.746,
+   "end": 57.832,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "up",
+   "start": 57.86,
+   "end": 57.946,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "morning",
+   "start": 57.975,
+   "end": 58.314,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "and",
+   "start": 58.374,
+   "end": 58.502,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "evening,",
+   "start": 58.545,
+   "end": 59.056,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "and",
+   "start": 59.116,
+   "end": 59.244,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "lay",
+   "start": 59.287,
+   "end": 59.415,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "a",
+   "start": 59.458,
+   "end": 59.543,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "wet",
+   "start": 59.572,
+   "end": 59.7,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "cloth",
+   "start": 59.743,
+   "end": 59.968,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "over",
+   "start": 60.028,
+   "end": 60.2,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "the",
+   "start": 60.257,
+   "end": 60.385,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "top.",
+   "start": 60.428,
+   "end": 60.71,
+   "speaker": "NARRATOR",
+   "line": 12
+  },
+  {
+   "word": "Then",
+   "start": 61.403,
+   "end": 61.612,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "a",
+   "start": 61.672,
+   "end": 61.773,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "sticky,",
+   "start": 61.807,
+   "end": 62.351,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "humid",
+   "start": 62.411,
+   "end": 62.687,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "week",
+   "start": 62.747,
+   "end": 62.956,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "arrives,",
+   "start": 63.016,
+   "end": 63.628,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "and",
+   "start": 63.688,
+   "end": 63.84,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "it",
+   "start": 63.89,
+   "end": 63.991,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "barely",
+   "start": 64.024,
+   "end": 64.368,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "works",
+   "start": 64.428,
+   "end": 64.704,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "at",
+   "start": 64.764,
+   "end": 64.865,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "all.",
+   "start": 64.898,
+   "end": 65.241,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "Wet",
+   "start": 65.301,
+   "end": 65.453,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "air",
+   "start": 65.503,
+   "end": 65.654,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "can't",
+   "start": 65.705,
+   "end": 65.913,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "take",
+   "start": 65.973,
+   "end": 66.182,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "much",
+   "start": 66.242,
+   "end": 66.451,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "more",
+   "start": 66.511,
+   "end": 66.72,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "water,",
+   "start": 66.78,
+   "end": 67.258,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "so",
+   "start": 67.318,
+   "end": 67.418,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "the",
+   "start": 67.452,
+   "end": 67.603,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "clay",
+   "start": 67.654,
+   "end": 67.862,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "stops",
+   "start": 67.922,
+   "end": 68.198,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "drying.",
+   "start": 68.258,
+   "end": 68.803,
+   "speaker": "NARRATOR",
+   "line": 13
+  },
+  {
+   "word": "That's",
+   "start": 69.497,
+   "end": 69.772,
+   "speaker": "NARRATOR",
+   "line": 14
+  },
+  {
+   "word": "the",
+   "start": 69.832,
+   "end": 69.983,
+   "speaker": "NARRATOR",
+   "line": 14
+  },
+  {
+   "word": "real",
+   "start": 70.034,
+   "end": 70.242,
+   "speaker": "NARRATOR",
+   "line": 14
+  },
+  {
+   "word": "rule.",
+   "start": 70.302,
+   "end": 70.712,
+   "speaker": "NARRATOR",
+   "line": 14
+  },
+  {
+   "word": "This",
+   "start": 70.772,
+   "end": 70.98,
+   "speaker": "NARRATOR",
+   "line": 14
+  },
+  {
+   "word": "fridge",
+   "start": 71.04,
+   "end": 71.383,
+   "speaker": "NARRATOR",
+   "line": 14
+  },
+  {
+   "word": "loves",
+   "start": 71.443,
+   "end": 71.719,
+   "speaker": "NARRATOR",
+   "line": 14
+  },
+  {
+   "word": "hot,",
+   "start": 71.779,
+   "end": 72.121,
+   "speaker": "NARRATOR",
+   "line": 14
+  },
+  {
+   "word": "dry",
+   "start": 72.181,
+   "end": 72.332,
+   "speaker": "NARRATOR",
+   "line": 14
+  },
+  {
+   "word": "places.",
+   "start": 72.383,
+   "end": 72.927,
+   "speaker": "NARRATOR",
+   "line": 14
+  },
+  {
+   "word": "But",
+   "start": 73.63,
+   "end": 73.76,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "in",
+   "start": 73.804,
+   "end": 73.891,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "the",
+   "start": 73.92,
+   "end": 74.05,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "right",
+   "start": 74.094,
+   "end": 74.323,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "weather,",
+   "start": 74.383,
+   "end": 74.903,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "your",
+   "start": 74.963,
+   "end": 75.136,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "food",
+   "start": 75.194,
+   "end": 75.368,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "stays",
+   "start": 75.426,
+   "end": 75.656,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "cooler",
+   "start": 75.716,
+   "end": 76.003,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "than",
+   "start": 76.063,
+   "end": 76.237,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "the",
+   "start": 76.295,
+   "end": 76.426,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "air,",
+   "start": 76.469,
+   "end": 76.757,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "and",
+   "start": 76.817,
+   "end": 76.947,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "lasts",
+   "start": 76.99,
+   "end": 77.22,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "days",
+   "start": 77.28,
+   "end": 77.454,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "longer",
+   "start": 77.512,
+   "end": 77.799,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "than",
+   "start": 77.859,
+   "end": 78.033,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "it",
+   "start": 78.091,
+   "end": 78.178,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "would",
+   "start": 78.207,
+   "end": 78.437,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "on",
+   "start": 78.497,
+   "end": 78.584,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "the",
+   "start": 78.613,
+   "end": 78.743,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "table.",
+   "start": 78.786,
+   "end": 79.19,
+   "speaker": "NARRATOR",
+   "line": 15
+  },
+  {
+   "word": "No",
+   "start": 79.883,
+   "end": 79.993,
+   "speaker": "NARRATOR",
+   "line": 16
+  },
+  {
+   "word": "plug,",
+   "start": 80.03,
+   "end": 80.482,
+   "speaker": "NARRATOR",
+   "line": 16
+  },
+  {
+   "word": "no",
+   "start": 80.542,
+   "end": 80.652,
+   "speaker": "NARRATOR",
+   "line": 16
+  },
+  {
+   "word": "bill,",
+   "start": 80.689,
+   "end": 81.141,
+   "speaker": "NARRATOR",
+   "line": 16
+  },
+  {
+   "word": "no",
+   "start": 81.201,
+   "end": 81.311,
+   "speaker": "NARRATOR",
+   "line": 16
+  },
+  {
+   "word": "motor.",
+   "start": 81.348,
+   "end": 81.873,
+   "speaker": "NARRATOR",
+   "line": 16
+  },
+  {
+   "word": "Just",
+   "start": 82.557,
+   "end": 82.749,
+   "speaker": "NARRATOR",
+   "line": 17
+  },
+  {
+   "word": "one",
+   "start": 82.809,
+   "end": 82.952,
+   "speaker": "NARRATOR",
+   "line": 17
+  },
+  {
+   "word": "catch.",
+   "start": 82.999,
+   "end": 83.444,
+   "speaker": "NARRATOR",
+   "line": 17
+  },
+  {
+   "word": "This",
+   "start": 83.504,
+   "end": 83.697,
+   "speaker": "NARRATOR",
+   "line": 17
+  },
+  {
+   "word": "fridge",
+   "start": 83.757,
+   "end": 84.076,
+   "speaker": "NARRATOR",
+   "line": 17
+  },
+  {
+   "word": "needs",
+   "start": 84.136,
+   "end": 84.392,
+   "speaker": "NARRATOR",
+   "line": 17
+  },
+  {
+   "word": "watering",
+   "start": 84.452,
+   "end": 84.898,
+   "speaker": "NARRATOR",
+   "line": 17
+  },
+  {
+   "word": "more",
+   "start": 84.958,
+   "end": 85.15,
+   "speaker": "NARRATOR",
+   "line": 17
+  },
+  {
+   "word": "often",
+   "start": 85.21,
+   "end": 85.466,
+   "speaker": "NARRATOR",
+   "line": 17
+  },
+  {
+   "word": "than",
+   "start": 85.526,
+   "end": 85.719,
+   "speaker": "NARRATOR",
+   "line": 17
+  },
+  {
+   "word": "your",
+   "start": 85.779,
+   "end": 85.972,
+   "speaker": "NARRATOR",
+   "line": 17
+  },
+  {
+   "word": "plants",
+   "start": 86.032,
+   "end": 86.351,
+   "speaker": "NARRATOR",
+   "line": 17
+  },
+  {
+   "word": "do.",
+   "start": 86.411,
+   "end": 86.667,
+   "speaker": "NARRATOR",
+   "line": 17
+  }
+ ]
+}
