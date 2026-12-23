@@ -38,3 +38,15 @@
 - Narration 391 words, 173 wpm. Music bed about 9 dB under the voice.
 - Story engine: naive idea → "technically, you're onto something" → problem → "So, you…" → win ("Perfect!", "Great!") → next problem ×7 → payoff → joke ending.
 - Labels: black typewriter pill on the key noun (FLOWING RIVER, TURBINE), check-mark pill for a win, orange pill for a problem; arrows for flow, a measure line for elevation; blurred whip transitions.
+
+## Hook research (23 Dec 2026, used for hook v2)
+- YouTube's "Intro" metric is the share of viewers still watching after 30 s. vidIQ's target is about 60%+ past 0:30.
+  The biggest drop is in the first 30 s: their example falls from 95% to about 65%. https://vidiq.com/blog/post/increase-audience-retention-youtube/
+- The opening must confirm the title/thumbnail promise, and viewers who can't tell what they'll get within ~15 s leave.
+  No logo or "welcome back" preamble. Use a hook → payoff → new hook cycle, not a single hook (same vidIQ source).
+- MrBeast-style first 20 s, from a secondary breakdown: context, stakes/payoff, curiosity gap; title promise delivered in the first ~5 s.
+  https://medium.com/@konradschmitz/i-built-the-perfect-youtube-intro-using-mrbeast-data-6262d0be827f (secondhand; weight lightly)
+- Paddy Galloway, from summaries of his interview: obsess over the first lines and open with a strong statement or question.
+  https://recapio.com/digest/meet-mrbeast-s-secret-youtube-consultant-paddy-galloway-interview-by-jon-youshaei
+- Our own storytelling rules (Eagle Business Club skill): line 1 states the plot with its visual planned; stakes, promise
+  and one open loop within 15–30 s; but/therefore between beats.

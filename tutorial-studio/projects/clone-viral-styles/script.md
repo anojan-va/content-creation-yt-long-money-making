@@ -11,27 +11,42 @@ Reference: @buildtangle river-turbine Short, credited on screen every time it ap
 for long. [[…]] = fill in from the real build. No phrases reused from videos 1–4.
 -->
 
-## cold | Two channels, one title
-<!-- VISUAL: two search results side by side, the same title highlighted word by word (channel names shown small, no accusation).
-     Then the reference Short small in a phone frame, credited "@buildtangle". -->
-Right now, two different channels have a video with exactly the same title. Word for word.
-And the title is, how I clone any viral video style.
-Even the tutorials about cloning are getting cloned.
-So today I'll clone a style properly. This one.
-A two minute Short about a guy building a river turbine, by buildtangle.
-And I'll show you the one line YouTube draws, and why most clones land on the wrong side of it.
+## cold | Same style. Not one copied sentence.
+<!-- HOOK v2 (first minute), built on the hook research in research.md:
+     0–5 s deliver the title's promise on screen; 5–20 s stakes + curiosity gap; 20–40 s the promise of what they'll get;
+     then an open loop for the end and a re-hook every ~15 s. No intro, no logo, no "in this video" preamble before 0:20.
+VISUAL 0:00: split screen, two phones. Left: the @buildtangle Short (credited, small). Right: our Short. They play in sync and
+     their cuts land on the same beats (a white flash on each shared cut). 0:06: a counter "copied sentences: 0".
+VISUAL 0:09: the lazy clone script, copied phrases lighting up red against the original transcript; counter "1 in 6 words".
+VISUAL 0:17: two of the three outputs side by side, the same first line highlighted in both.
+VISUAL 0:30: the style card assembling itself (47 ticks on a timeline). 0:42: the checker turning lines red then green.
+VISUAL 0:50: two search results, the same title, word for word. -->
+On the left, a viral Short.
+On the right, my clone of it.
+Same pace. Same beats. Same kind of story.
+And not one sentence copied.
+That last part matters.
+When I first asked Claude to clone it the lazy way, one word in six came straight out of the original.
+That's the kind of copy YouTube stops paying for.
+And it gets worse. Two of my three tries came back with the same video. Same topic. Same first line.
+Clone like everyone else, and you look like every other copy.
+So, Claude takes this Short apart, all forty-seven cuts, and rebuilds the style into something new.
+For free. You get the skill, plus a checker that catches copied lines before YouTube does.
+And watch this video closely. There's something about it you won't notice until the end.
 
 ## lazy | Just paste it in and say clone it
-<!-- VISUAL: the real prompt in a terminal; three outputs; copied phrases light up in the same colour as the original transcript. -->
+<!-- VISUAL 0:58: two search results, the same title, word for word (channel names small, no accusation). Then the real prompt in a terminal; three outputs; copied phrases light up in the same colour as the original transcript.
+     The reference is "a two minute Short about a guy building a river turbine, by buildtangle" — say it here, credited on screen. -->
+Even the tutorials about cloning are getting cloned. Two channels, one title, word for word.
+So let's do it properly. Here's the Short. Two minutes, a guy building a river turbine, by buildtangle.
 If you want to clone a viral video, you might think you could just paste its transcript into Claude and say, clone it.
 And technically, you're onto something.
-I did exactly that. Three times.
-Every time, Claude changed the topic. Seawater, seawater again, and rainwater.
+That's exactly what I did, in three fresh sessions.
+Every time, Claude moved it to a new topic. Seawater, seawater again, and rainwater.
 But there's a problem.
 It kept the sentences.
-About one word in six came straight out of the original. One run copied thirteen words in a row.
-And two of the three opened with the exact same line, about living next to the ocean.
-So that's not a style. That's their video, in a new coat. And it already looks like everyone else's copy.
+One run copied thirteen words in a row. And both seawater runs opened on the same line, about living next to the ocean.
+That's not a style. That's their video, in a new coat.
 
 ## card | Ask for the grammar, not the words
 <!-- VISUAL: the style card building itself: cut timeline with 47 ticks, a histogram of shot lengths, the beat chain, label samples. -->
