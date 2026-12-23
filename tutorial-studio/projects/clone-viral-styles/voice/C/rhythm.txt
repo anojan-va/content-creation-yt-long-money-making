@@ -1,0 +1,5 @@
+But here's the catch. IF TRUE IN THE BUILD: My first cut felt off, even though it had the right number of shots, because I'd cut every two and a half seconds like a metronome.
+
+Their cuts follow the voice. The moment it says but, the picture changes. So Claude moved every cut onto its turn word, using the word timings from the voiceover.
+
+Our median shot is now X seconds, against their two point four. Close enough to feel familiar, without being the same.

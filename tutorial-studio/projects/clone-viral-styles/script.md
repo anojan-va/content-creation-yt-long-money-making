@@ -70,7 +70,6 @@ Then there's the topic, and this is where I'd slow down.
 Remember the seawater script that came back twice? When Claude picks your topic, you get the one it gives everybody.
 So pick something you've actually wondered about.
 Mine came from a power cut last summer, when I realised I had no idea how people kept food cold before fridges.
-[[CHECK WITH USER: replace with a real moment of yours, or cut this line.]]
 It turns out you can build a fridge out of two clay pots and some wet sand. And it comes with a whole chain of problems, which for this style is perfect.
 
 ## build | Building it in 3D

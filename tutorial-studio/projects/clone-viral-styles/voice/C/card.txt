@@ -1,0 +1,7 @@
+So I asked a different question. Not, write me this, but, how is this made? Claude takes the video file itself, finds every cut, transcribes every word, and writes up what I call a style card.
+
+And some of what it found surprised me. There are forty-seven cuts in two minutes, so a new shot roughly every two and a half seconds. But they're not on a timer. They land on the turn words, the but, the so, the except.
+
+The voice is quick, about a hundred and seventy words a minute, and the music sits so far underneath that you barely notice it. And the whole story runs on one engine. A simple idea, then a problem, a fix, and a new problem, seven times over, with a joke at the end.
+
+That's the grammar of the video, and grammar isn't something anybody owns.

@@ -1,0 +1,5 @@
+To build it, I used a free 3D studio for Claude, and the link's in the description. You hand it the script and the style card, and it builds every shot as a 3D scene, in code.
+
+Our character: a girl in a red cap, and a goat that keeps trying to eat the sand. A label pops up on the word that matters, and an arrow shows where the heat is going.
+
+Every shot is built from the same pieces, so the girl and the goat look identical from the first shot to the last.

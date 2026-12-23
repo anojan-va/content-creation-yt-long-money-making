@@ -1,0 +1,5 @@
+Except, there's another problem. The card describes their world too. The worker in the orange hard hat, the dog, the river, those black label tags, even their catchphrase.
+
+None of that is grammar. That's their fingerprint, and it's the stuff people recognise. So I had Claude split the card into two columns. The keep column is the rhythm, a label on the word that matters, one character with a sidekick, the problem chain, and the joke at the end.
+
+The change column is the person, the animal, the place, the colours, and every sentence, without exception.
