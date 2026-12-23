@@ -1,0 +1,9 @@
+Quick setup first, so we can get to the good part.
+It runs in Claude Code.
+The skill is a free 2D animation studio. The link's in the description.
+
+Add it as a plugin, then just tell Claude, install the 2D studio.
+It copies everything into your folder, checks your computer, and fixes anything that's missing.
+In the background it uses free tools like Node and FFmpeg, but you never touch them.
+
+No drawing, no animation app, no code to write.

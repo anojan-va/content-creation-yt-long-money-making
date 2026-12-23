@@ -1,0 +1,12 @@
+p0 seed 7: chunks 6 kept 5 diffs []
+== p0 using seed 7 (diffs [])
+p1 seed 7: chunks 6 kept 6 diffs []
+== p1 using seed 7 (diffs [])
+p2 seed 7: chunks 3 kept 3 diffs [('replace', ["you'd"], ['you'])]
+p2 seed 11: chunks 4 kept 3 diffs [('replace', ["you'd"], ['you'])]
+p2 seed 23: chunks 3 kept 3 diffs [('replace', ["you'd"], ['you'])]
+p2 seed 42: chunks 3 kept 3 diffs [('replace', ["you'd"], ['you'])]
+p2 seed 99: chunks 3 kept 3 diffs [('replace', ["you'd"], ['you'])]
+== p2 using seed 7 (diffs [('replace', ["you'd"], ['you'])])
+!! p2 still differs after all seeds: [('replace', ["you'd"], ['you'])]
+done 32.9 s

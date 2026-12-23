@@ -1,0 +1,3 @@
+Add it as a plugin, then just tell Claude, install the 2D studio.
+It copies everything into your folder, checks your computer, and fixes anything that's missing.
+In the background it uses free tools like Node and FFmpeg, but you never touch them.

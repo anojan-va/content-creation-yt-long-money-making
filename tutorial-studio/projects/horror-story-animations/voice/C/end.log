@@ -1,0 +1,5 @@
+p0 seed 7: chunks 6 kept 6 diffs []
+== p0 using seed 7 (diffs [])
+p1 seed 7: chunks 2 kept 2 diffs []
+== p1 using seed 7 (diffs [])
+done 18.8 s

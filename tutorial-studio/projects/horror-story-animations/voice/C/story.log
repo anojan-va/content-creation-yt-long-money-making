@@ -1,0 +1,21 @@
+p0 seed 7: chunks 7 kept 6 diffs []
+== p0 using seed 7 (diffs [])
+p1 seed 7: chunks 6 kept 6 diffs [('replace', ['looked'], ['look'])]
+p1 seed 11: chunks 6 kept 6 diffs []
+== p1 using seed 11 (diffs [])
+p2 seed 7: chunks 4 kept 3 diffs []
+== p2 using seed 7 (diffs [])
+p3 seed 7: chunks 5 kept 5 diffs []
+== p3 using seed 7 (diffs [])
+p4 seed 7: chunks 6 kept 6 diffs []
+== p4 using seed 7 (diffs [])
+p5 seed 7: chunks 4 kept 3 diffs [('replace', ['opened'], ['open'])]
+p5 seed 11: chunks 5 kept 4 diffs [('replace', ['opened'], ['open']), ('replace', ['except'], ['accept'])]
+p5 seed 23: chunks 3 kept 3 diffs [('replace', ['opened'], ['open'])]
+p5 seed 42: chunks 4 kept 3 diffs [('replace', ['opened'], ['open'])]
+p5 seed 99: chunks 3 kept 3 diffs [('replace', ['opened'], ['open'])]
+== p5 using seed 7 (diffs [('replace', ['opened'], ['open'])])
+!! p5 still differs after all seeds: [('replace', ['opened'], ['open'])]
+p6 seed 7: chunks 3 kept 3 diffs []
+== p6 using seed 7 (diffs [])
+done 65.7 s

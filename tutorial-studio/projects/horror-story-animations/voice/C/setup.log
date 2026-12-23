@@ -1,0 +1,12 @@
+p0 seed 7: chunks 4 kept 4 diffs [('replace', ['claude'], ['clod'])]
+p0 seed 11: chunks 5 kept 4 diffs [('replace', ['claude'], ['clod'])]
+p0 seed 23: chunks 5 kept 5 diffs [('replace', ['claude'], ['clawed']), ('replace', ["link's"], ['links'])]
+p0 seed 42: chunks 5 kept 5 diffs [('replace', ['claude'], ['clod']), ('replace', ["link's"], ['links'])]
+p0 seed 99: chunks 6 kept 5 diffs [('replace', ['claude'], ['clod'])]
+== p0 using seed 7 (diffs [('replace', ['claude'], ['clod'])])
+!! p0 still differs after all seeds: [('replace', ['claude'], ['clod'])]
+p1 seed 7: chunks 9 kept 9 diffs []
+== p1 using seed 7 (diffs [])
+p2 seed 7: chunks 2 kept 1 diffs []
+== p2 using seed 7 (diffs [])
+done 31.1 s

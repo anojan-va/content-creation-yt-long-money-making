@@ -153,7 +153,7 @@ Then there's the other problem. Those four baby monitors.
 YouTube's monetization rules call this out by name: mass-produced, repetitive content.
 And a channel full of stories that anyone could get from the same prompt is exactly that.
 The same goes for reading out someone else's story from Reddit. That story is theirs, not yours.
-Write your own. Put your own small details in it. And don't call it true if it isn't.
+So, write your own story. Put your own small details in it. And don't call it true if it isn't.
 
 ## end | One closet, not four baby monitors
 So that's the whole thing.
