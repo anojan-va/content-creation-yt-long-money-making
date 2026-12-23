@@ -27,3 +27,14 @@
 ## Decisions (user, 23 Dec)
 - Title: "How to Clone Any Viral Video Style with Claude for FREE (Without Getting Demonetized)"
 - Reference: a viral Short the user downloads and sends; shown only as small credited frames during the breakdown.
+
+## Policy (verified live, 23 Dec 2026), https://support.google.com/youtube/answer/1311392
+- Reused content: "channels that repurpose content that's already on YouTube or another online source without adding significant original commentary, substantive modifications, or educational or entertainment value."
+- Inauthentic content includes: "AI-generated content made with generic or unoriginal templates giving the impression of mass production without adding the creator's original, authentic insights or perspective."
+
+## Reference breakdown (measured, `assets/ref/`)
+- @buildtangle, 2:15 (135.3 s), 720x1280, low-poly 3D: one worker + dog, a house by a river, building a micro-hydro plant.
+- 47 cuts: mean shot 2.8 s, median 2.4 s (0.6–9.8). Cuts land on the turn words ("But there's a problem" 10.4, "you need" 16.6, "So" 21.1, "Except" 46.0, "Great" 68.4).
+- Narration 391 words, 173 wpm. Music bed about 9 dB under the voice.
+- Story engine: naive idea → "technically, you're onto something" → problem → "So, you…" → win ("Perfect!", "Great!") → next problem ×7 → payoff → joke ending.
+- Labels: black typewriter pill on the key noun (FLOWING RIVER, TURBINE), check-mark pill for a win, orange pill for a problem; arrows for flow, a measure line for elevation; blurred whip transitions.

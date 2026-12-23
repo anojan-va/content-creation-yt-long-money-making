@@ -1,0 +1,33 @@
+I kept the format and moved it to a new topic, so it won't read as a re-upload: **turning seawater into drinking water at home**.
+
+## Script
+
+If you live next to the ocean, you might think you could just drop a pump in the water, connect it to your house, and get free drinking water for life. And technically, you're onto something. But there's a problem. Just because you're surrounded by water doesn't mean you can drink it. Seawater is about three and a half percent salt, and drinking it actually dehydrates you.
+
+So, you need a filter that can remove salt. Perfect! Except, dissolved salt slips straight through a normal filter. So, you install a special membrane with openings so tiny that water can squeeze through, while almost all of the salt gets left behind. This is called reverse osmosis.
+
+But now, there's another problem. Water doesn't want to go through that membrane. You have to force it. So, you install a high-pressure pump that pushes the seawater at around sixty times normal atmospheric pressure.
+
+Great! But here's the catch. The ocean isn't just salt and water. It carries sand, algae, and tiny living things, and if those reach your membrane, they'll clog it. So, you draw your water from a well dug into the beach, where the sand works as a natural filter, and add finer filters before the pump.
+
+Now, fresh water is finally flowing into your house. Until the electricity bill arrives. That pump is hungry, and a lot of its energy leaves with the salty water you didn't use. So, you add an energy recovery device that captures that pressure and uses it to help push in the next batch of seawater.
+
+Problem solved, right? Not quite. Because more than half the water you pumped in is now extra-salty brine, and dumping it in one spot can harm marine life. So, you dilute it and spread it out, where the waves can mix it back into the ocean.
+
+And your fresh water? It's now so pure that it tastes flat and can slowly corrode your pipes. So, you pass it through crushed limestone to put some minerals back, disinfect it, and store it in a clean tank for days when a storm shuts everything down.
+
+Now, you've got a small desalination plant capable of supplying drinking water to your home, as long as you maintain it and your local permits allow it. And the best part? You'll never have to worry about a drought. You just have to hope the ocean doesn't decide to deliver the water itself.
+
+## What I matched
+- **Length:** about the same word count as the original, so it should run about the same time at the same pace.
+- **Hook:** "If you live next to X, you might think you could just..." followed by "technically, you're onto something."
+- **Loop:** each problem leads to a "So, you..." fix, which creates the next problem.
+- **Turns:** "Perfect!", "Great! But here's the catch", "Until ___ arrives", and "Problem solved, right? Not quite."
+- **Ending:** "Now, you've got a small...", then "And the best part?" and a joke that brings the hook back.
+
+## Title options
+1. Can You Drink the Ocean for Free?
+2. How to Turn Seawater Into Drinking Water at Home
+3. Why You Can't Just Filter Seawater
+
+The same format would also work for heating your house with a hot spring, powering it from a backyard windmill, or running your stove on food waste. Want me to write one of those, or turn this one into a shot-by-shot video plan?

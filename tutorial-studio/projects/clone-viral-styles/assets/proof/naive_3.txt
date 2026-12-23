@@ -1,0 +1,31 @@
+I kept the structure (simple idea → "but there's a problem" → fix → next problem → joke ending) but moved it to a new topic, so it won't read as a re-upload of the original.
+
+## Script: Can You Run Your House on Rain?
+
+If you live somewhere with a lot of rain, you might think you could just put a barrel under your roof, connect it to your kitchen tap, and drink free water forever. And technically, you're onto something. But there's a problem. Just because water is falling from the sky doesn't mean you can collect enough to supply your home. You need a large enough roof, and ideally, rain spread throughout the year.
+
+So, you do the math. One millimeter of rain on one square meter of roof is about one liter of water. That means a single good storm could give you over a thousand liters. Perfect!
+
+But now, you need to get that water into a tank. So, you install gutters along the roof edge that carry the rain into a downpipe. Except, there's another problem. Roofs collect leaves, dust, insects, and bird droppings, and the first few minutes of rain wash all of it straight toward your tank. So, you add a mesh screen to stop the debris, and a device called a first flush diverter, which traps the dirtiest water before the clean water flows through.
+
+Now, your tank is full. Great! But here's the catch. The water is just sitting there, and your shower needs pressure. So, you install a pump that pushes water through the pipes whenever you open a tap.
+
+Now, your house is running on rain. Until you take a sip. Because clear water can still carry bacteria and parasites. So, you add a sediment filter to catch fine particles, a carbon filter to improve the taste, and an ultraviolet light to neutralize the germs. Then you test the water regularly.
+
+Problem solved, right? Not quite. Because when the dry season arrives, the rain stops, and your tank slowly runs empty. So, you build a bigger tank, and keep a backup connection to the city supply, with a valve that stops rainwater from flowing back into the public pipes.
+
+And then, the storms return. Your tank fills to the top, and the extra water has nowhere to go except toward your foundation. So, you install an overflow pipe that sends it safely into your garden.
+
+Now, you've got a small private water station capable of supplying your home when conditions are right. And the best part? The clouds never send you a bill. They just don't answer when you call customer service.
+
+## Before you record
+- **Length:** It's close to the original's word count, so it should run about the same time at the same pace.
+- **Visuals:** Start with a bare house and a barrel, then add one part per problem. Keep the whole system on screen so viewers watch it grow.
+- **On-screen note:** Add "Rules on rainwater use vary by location", since some places restrict collecting or drinking it.
+
+**Title options:**
+- Can You Run Your House on Rain?
+- Why You Can't Just Drink Rainwater
+- I Turned a Roof Into a Water Station (only if you show a build)
+
+The same formula would also work for heating your house with underground heat, powering it with a backyard wind turbine, or cooling it without AC. Want me to write one of those next?

@@ -1,0 +1,21 @@
+# If You Live Next to the Ocean...
+
+If you live next to the ocean, you might think you could just drop a pump in the water, connect it to your house, and get free drinking water. And technically, you're onto something. But there's a problem. Seawater is about three and a half percent salt, and drinking it actually dehydrates you, because your body needs even more water to flush that salt out. So, you grab a filter. Except, an ordinary filter won't work. The salt is dissolved into particles so tiny, they slip straight through. So, you use a special membrane that lets water pass while blocking almost all of the salt. Perfect! But now, the water doesn't want to go through it. Naturally, water moves the opposite way, from the fresh side to the salty side. That's called osmosis. So, you install a high-pressure pump that forces the water in reverse, at around sixty times normal air pressure. And that's called reverse osmosis. Except, there's another problem. The ocean carries sand, algae, seaweed, and some very confused little fish, and if those reach your membrane, they'll clog it. So, you install an intake screen to keep out the big stuff, and fine filters to catch the rest. Now, clean water passes through the membrane, and fresh water comes out the other side. Great! But here's the catch. All that pressure takes a lot of electricity, and the leftover salty water is leaving your system still highly pressurized. So, you install an energy recovery device that captures that pressure and uses it to help push in new seawater. Now, your house is running on ocean water. Until you look at what's left behind. More than half of the water you pumped in is now brine, almost twice as salty as the sea, and dumping it all in one spot can harm marine life. So, you release it through a diffuser that spreads it out and mixes it back into the ocean. Problem solved, right? Not quite. Because now, your water is actually too pure. The membrane removed most of the minerals too, so it tastes flat and can slowly corrode your pipes. So, you add a few minerals back in and disinfect it before it reaches your tap. Now, you've got a small desalination plant capable of turning the ocean into drinking water. And the best part? You'll never run out of seawater. You just have to hope nobody shows you the price of tap water.
+
+---
+
+**Length:** about the same as the original, so it should run about the same time at the same pace.
+
+**What I matched:** the "If you live next to..." hook, the problem → "So, you..." → new problem loop, the named-term reveals (penstock → reverse osmosis), the "Until..." twist, the "Problem solved, right? Not quite." beat, and the joke ending. The topic and wording are new, so it won't come across as a reupload.
+
+**Title options:**
+- Why You Can't Just Drink the Ocean
+- Could You Turn Seawater Into Free Water?
+- How to Build a Desalination Plant at Home
+
+**Other topics that fit this format:**
+- Heating your house with a volcano or hot spring
+- Powering your home with lightning
+- Digging your own well
+
+I can write any of those next, or turn this one into a shot list or full video.
