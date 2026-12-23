@@ -1,6 +1,6 @@
 # Next topics (22 Dec 2026)
 
-Made: "YouTube Is Demonetizing Faceless AI Channels in 2027", "AI Micro-Dramas Are Blowing Up: I Made One for $0 with Claude".
+Made: "YouTube Is Demonetizing Faceless AI Channels in 2027", "AI Micro-Dramas Are Blowing Up: I Made One for $0 with Claude", "How I Make Viral 3D What If Shorts with Claude for FREE" (#1, 23 Dec).
 Data: `2026-12-22_report.md` (reference channels, score = views / channel median) and `2026-12-22_week.md` (whole niche, this week).
 Growth = view gain since the 19 Dec scan.
 
@@ -18,4 +18,4 @@ Growth = view gain since the 19 Dec scan.
 Watch, don't make yet: anime (MIRFAN anime edit +29.6K, "Full anime in 20 min" 26x) only with our own art (reused-content risk);
 "selling AI to cafes" (Aryan 47.8x, 925K) needs a real experiment, no invented results.
 
-Recommended order: 1 → 2 → 6 → 3 → 4 → 5 → 7 → 8.
+Recommended order: ~~1~~ (done) → 2 → 6 → 3 → 4 → 5 → 7 → 8.

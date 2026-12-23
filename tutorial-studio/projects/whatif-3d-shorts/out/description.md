@@ -50,5 +50,5 @@ In this video I show the whole system step by step: install the skill, ask one q
 claude, claude code, ai shorts, 3d shorts, what if shorts, what if video, viral shorts, faceless youtube, youtube shorts automation, three.js, ai video tutorial, make money with ai, free ai tools, claude skill, kokoro tts
 
 ## Before upload: open items
-- **<LINK>**: the video says the skill is "linked in the description". The What If 3D Studio plugin lists aiTrends as its author, so decide what to link: the original plugin page, or your own repackaged skill if its licence allows that.
+- **<LINK>**: upload `whatif-3d-studio-skill.zip` (in this folder) to Google Drive / Dropbox / Gumroad / GitHub with public access and paste the link. It is your own plugin (My Uploads), packaged with INSTALL.txt; the 13 real-recorded sounds of unknown source were left out, only synthesised SFX are included. The plugin's author field says "aiTrends": change it in .claude-plugin/plugin.json if you want your channel name.
 - **Goretska view count**: the video says "over a million views" (about 1.2M when checked). Re-check before upload.
