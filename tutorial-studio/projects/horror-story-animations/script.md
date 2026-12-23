@@ -146,7 +146,7 @@ So, does YouTube actually pay for this?
 Yes. But it's strict about a few things.
 Its advertiser guidelines say dramatized violence can still get full ads.
 But a video that focuses on blood and gore can get no ads at all.
-And graphic violence in your thumbnail, or in the first seven seconds, can cost you the ads too.
+And those rules cover your thumbnail and title too, not just the video.
 Notice something?
 The rule that keeps your ads is the same rule that makes the story scary.
 Then there's the other problem. Those four baby monitors.

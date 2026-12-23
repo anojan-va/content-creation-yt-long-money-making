@@ -26,7 +26,8 @@ Our lens, which the others don't cover: original stories plus "the scare you don
 - YouTube advertiser-friendly content guidelines, https://support.google.com/youtube/answer/6162278 (Violence section):
   - Full ads: "Dramatized content depicting non-graphic violence or graphic violence."
   - Limited ads: "Bloody or gory scenes where bones are visibly broken."
-  - No ads: "Focus on blood, guts, gore, bodily fluids … with little to no context." and "Graphic game violence in the thumbnail or in the first seven seconds of the video."
+  - No ads: "Focus on blood, guts, gore, bodily fluids … with little to no context." (The "first seven seconds" rule is under Gaming only, so the script doesn't use it.)
+  - Scope: "Our policies apply to all portions of your content (video, Short, or live stream, thumbnail, title, description, and tags)."
   - Context: "If you're showing violent content in a news, educational, artistic, or documentary context, that additional context is important."
   - Shocking content (paraphrased from the page): no ads for content "where the whole purpose of the video is to shock viewers".
 - YouTube channel monetization policies, "inauthentic content" (mass-produced or repetitive) and reused content: https://support.google.com/youtube/answer/1311392 (captured for video 3: `whatif-3d-shorts/assets/pages/pol_mass.png`, `pol_rename.png`).
