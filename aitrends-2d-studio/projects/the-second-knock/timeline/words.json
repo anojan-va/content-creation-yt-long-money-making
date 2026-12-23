@@ -1,0 +1,895 @@
+{
+ "source": "whisper:small.en+script",
+ "words": [
+  {
+   "word": "I",
+   "start": 0.14,
+   "end": 0.6
+  },
+  {
+   "word": "live",
+   "start": 0.6,
+   "end": 0.76
+  },
+  {
+   "word": "alone,",
+   "start": 0.76,
+   "end": 1.08
+  },
+  {
+   "word": "on",
+   "start": 1.5,
+   "end": 1.6
+  },
+  {
+   "word": "the",
+   "start": 1.6,
+   "end": 1.72
+  },
+  {
+   "word": "fourth",
+   "start": 1.72,
+   "end": 1.96
+  },
+  {
+   "word": "floor",
+   "start": 1.96,
+   "end": 2.32
+  },
+  {
+   "word": "of",
+   "start": 2.32,
+   "end": 2.56
+  },
+  {
+   "word": "an",
+   "start": 2.56,
+   "end": 2.66
+  },
+  {
+   "word": "old",
+   "start": 2.66,
+   "end": 2.88
+  },
+  {
+   "word": "building.",
+   "start": 2.88,
+   "end": 3.26
+  },
+  {
+   "word": "The",
+   "start": 3.96,
+   "end": 4.1
+  },
+  {
+   "word": "kind",
+   "start": 4.1,
+   "end": 4.4
+  },
+  {
+   "word": "where",
+   "start": 4.4,
+   "end": 4.62
+  },
+  {
+   "word": "the",
+   "start": 4.62,
+   "end": 4.76
+  },
+  {
+   "word": "heating",
+   "start": 4.76,
+   "end": 5.08
+  },
+  {
+   "word": "clanks",
+   "start": 5.08,
+   "end": 5.5
+  },
+  {
+   "word": "all",
+   "start": 5.5,
+   "end": 5.7
+  },
+  {
+   "word": "night.",
+   "start": 5.7,
+   "end": 5.98
+  },
+  {
+   "word": "Last",
+   "start": 7.3,
+   "end": 7.52
+  },
+  {
+   "word": "winter,",
+   "start": 7.52,
+   "end": 7.86
+  },
+  {
+   "word": "at",
+   "start": 8.14,
+   "end": 8.24
+  },
+  {
+   "word": "twenty",
+   "start": 8.24,
+   "end": 8.48
+  },
+  {
+   "word": "to",
+   "start": 8.48,
+   "end": 8.64
+  },
+  {
+   "word": "five",
+   "start": 8.64,
+   "end": 8.88
+  },
+  {
+   "word": "in",
+   "start": 8.88,
+   "end": 9.04
+  },
+  {
+   "word": "the",
+   "start": 9.04,
+   "end": 9.16
+  },
+  {
+   "word": "morning,",
+   "start": 9.16,
+   "end": 9.42
+  },
+  {
+   "word": "someone",
+   "start": 10.0,
+   "end": 10.2
+  },
+  {
+   "word": "knocked",
+   "start": 10.2,
+   "end": 10.42
+  },
+  {
+   "word": "on",
+   "start": 10.42,
+   "end": 10.62
+  },
+  {
+   "word": "my",
+   "start": 10.62,
+   "end": 10.76
+  },
+  {
+   "word": "door.",
+   "start": 10.76,
+   "end": 11.02
+  },
+  {
+   "word": "Three",
+   "start": 11.54,
+   "end": 11.72
+  },
+  {
+   "word": "slow",
+   "start": 11.72,
+   "end": 12.02
+  },
+  {
+   "word": "knocks.",
+   "start": 12.02,
+   "end": 12.32
+  },
+  {
+   "word": "I",
+   "start": 13.02,
+   "end": 13.38
+  },
+  {
+   "word": "looked",
+   "start": 13.38,
+   "end": 13.58
+  },
+  {
+   "word": "through",
+   "start": 13.58,
+   "end": 13.88
+  },
+  {
+   "word": "the",
+   "start": 13.88,
+   "end": 14.02
+  },
+  {
+   "word": "peephole.",
+   "start": 14.02,
+   "end": 14.42
+  },
+  {
+   "word": "The",
+   "start": 15.16,
+   "end": 15.32
+  },
+  {
+   "word": "hallway",
+   "start": 15.32,
+   "end": 15.6
+  },
+  {
+   "word": "light",
+   "start": 15.6,
+   "end": 15.9
+  },
+  {
+   "word": "was",
+   "start": 15.9,
+   "end": 16.08
+  },
+  {
+   "word": "on.",
+   "start": 16.08,
+   "end": 16.34
+  },
+  {
+   "word": "Nobody",
+   "start": 17.18,
+   "end": 17.48
+  },
+  {
+   "word": "was",
+   "start": 17.48,
+   "end": 17.8
+  },
+  {
+   "word": "there.",
+   "start": 17.8,
+   "end": 18.06
+  },
+  {
+   "word": "I",
+   "start": 18.6,
+   "end": 18.78
+  },
+  {
+   "word": "told",
+   "start": 18.78,
+   "end": 18.94
+  },
+  {
+   "word": "myself",
+   "start": 18.94,
+   "end": 19.26
+  },
+  {
+   "word": "it",
+   "start": 19.26,
+   "end": 19.44
+  },
+  {
+   "word": "was",
+   "start": 19.44,
+   "end": 19.54
+  },
+  {
+   "word": "the",
+   "start": 19.54,
+   "end": 19.68
+  },
+  {
+   "word": "pipes.",
+   "start": 19.68,
+   "end": 19.94
+  },
+  {
+   "word": "I",
+   "start": 20.56,
+   "end": 20.72
+  },
+  {
+   "word": "went",
+   "start": 20.72,
+   "end": 20.86
+  },
+  {
+   "word": "back",
+   "start": 20.86,
+   "end": 21.08
+  },
+  {
+   "word": "to",
+   "start": 21.08,
+   "end": 21.26
+  },
+  {
+   "word": "bed.",
+   "start": 21.26,
+   "end": 21.46
+  },
+  {
+   "word": "Then",
+   "start": 22.1,
+   "end": 22.24
+  },
+  {
+   "word": "it",
+   "start": 22.24,
+   "end": 22.36
+  },
+  {
+   "word": "happened",
+   "start": 22.36,
+   "end": 22.6
+  },
+  {
+   "word": "again.",
+   "start": 22.6,
+   "end": 22.94
+  },
+  {
+   "word": "Three",
+   "start": 23.84,
+   "end": 24.12
+  },
+  {
+   "word": "slow",
+   "start": 24.12,
+   "end": 24.42
+  },
+  {
+   "word": "knocks.",
+   "start": 24.42,
+   "end": 24.82
+  },
+  {
+   "word": "But",
+   "start": 25.04,
+   "end": 25.18
+  },
+  {
+   "word": "not",
+   "start": 25.18,
+   "end": 25.36
+  },
+  {
+   "word": "from",
+   "start": 25.36,
+   "end": 25.56
+  },
+  {
+   "word": "the",
+   "start": 25.56,
+   "end": 25.72
+  },
+  {
+   "word": "front",
+   "start": 25.72,
+   "end": 25.86
+  },
+  {
+   "word": "door.",
+   "start": 25.86,
+   "end": 26.14
+  },
+  {
+   "word": "From",
+   "start": 26.38,
+   "end": 26.54
+  },
+  {
+   "word": "inside",
+   "start": 26.54,
+   "end": 26.94
+  },
+  {
+   "word": "my",
+   "start": 26.94,
+   "end": 27.18
+  },
+  {
+   "word": "closet.",
+   "start": 27.18,
+   "end": 27.54
+  },
+  {
+   "word": "The",
+   "start": 28.56,
+   "end": 29.0
+  },
+  {
+   "word": "one",
+   "start": 29.0,
+   "end": 29.18
+  },
+  {
+   "word": "that",
+   "start": 29.18,
+   "end": 29.34
+  },
+  {
+   "word": "never",
+   "start": 29.34,
+   "end": 29.62
+  },
+  {
+   "word": "quite",
+   "start": 29.62,
+   "end": 29.92
+  },
+  {
+   "word": "shuts.",
+   "start": 29.92,
+   "end": 30.32
+  },
+  {
+   "word": "I",
+   "start": 31.28,
+   "end": 31.3
+  },
+  {
+   "word": "didn't",
+   "start": 31.3,
+   "end": 31.52
+  },
+  {
+   "word": "move.",
+   "start": 31.52,
+   "end": 31.8
+  },
+  {
+   "word": "I",
+   "start": 32.72,
+   "end": 32.74
+  },
+  {
+   "word": "called",
+   "start": 32.74,
+   "end": 32.94
+  },
+  {
+   "word": "the",
+   "start": 32.94,
+   "end": 33.1
+  },
+  {
+   "word": "woman",
+   "start": 33.1,
+   "end": 33.24
+  },
+  {
+   "word": "who",
+   "start": 33.24,
+   "end": 33.44
+  },
+  {
+   "word": "lives",
+   "start": 33.44,
+   "end": 33.6
+  },
+  {
+   "word": "below",
+   "start": 33.6,
+   "end": 33.88
+  },
+  {
+   "word": "me,",
+   "start": 33.88,
+   "end": 34.1
+  },
+  {
+   "word": "Mrs.",
+   "start": 34.14,
+   "end": 34.32
+  },
+  {
+   "word": "Ortiz.",
+   "start": 34.64,
+   "end": 34.64
+  },
+  {
+   "word": "She's",
+   "start": 35.42,
+   "end": 35.64
+  },
+  {
+   "word": "always",
+   "start": 35.64,
+   "end": 35.86
+  },
+  {
+   "word": "awake.",
+   "start": 35.86,
+   "end": 36.18
+  },
+  {
+   "word": "I",
+   "start": 37.6,
+   "end": 37.76
+  },
+  {
+   "word": "can",
+   "start": 37.76,
+   "end": 37.9
+  },
+  {
+   "word": "hear",
+   "start": 37.9,
+   "end": 38.06
+  },
+  {
+   "word": "her",
+   "start": 38.06,
+   "end": 38.24
+  },
+  {
+   "word": "television",
+   "start": 38.24,
+   "end": 38.64
+  },
+  {
+   "word": "through",
+   "start": 38.64,
+   "end": 38.98
+  },
+  {
+   "word": "the",
+   "start": 38.98,
+   "end": 39.14
+  },
+  {
+   "word": "floor.",
+   "start": 39.14,
+   "end": 39.38
+  },
+  {
+   "word": "She",
+   "start": 40.42,
+   "end": 40.64
+  },
+  {
+   "word": "picked",
+   "start": 40.64,
+   "end": 40.86
+  },
+  {
+   "word": "up",
+   "start": 40.86,
+   "end": 41.08
+  },
+  {
+   "word": "on",
+   "start": 41.08,
+   "end": 41.3
+  },
+  {
+   "word": "the",
+   "start": 41.3,
+   "end": 41.4
+  },
+  {
+   "word": "first",
+   "start": 41.4,
+   "end": 41.6
+  },
+  {
+   "word": "ring.",
+   "start": 41.6,
+   "end": 41.94
+  },
+  {
+   "word": "And",
+   "start": 42.84,
+   "end": 43.0
+  },
+  {
+   "word": "before",
+   "start": 43.0,
+   "end": 43.28
+  },
+  {
+   "word": "I",
+   "start": 43.28,
+   "end": 43.44
+  },
+  {
+   "word": "could",
+   "start": 43.44,
+   "end": 43.56
+  },
+  {
+   "word": "say",
+   "start": 43.56,
+   "end": 43.74
+  },
+  {
+   "word": "a",
+   "start": 43.74,
+   "end": 43.88
+  },
+  {
+   "word": "word,",
+   "start": 43.88,
+   "end": 44.18
+  },
+  {
+   "word": "she",
+   "start": 44.44,
+   "end": 44.62
+  },
+  {
+   "word": "whispered:",
+   "start": 44.62,
+   "end": 44.94
+  },
+  {
+   "word": "\"Don't",
+   "start": 45.68,
+   "end": 45.88
+  },
+  {
+   "word": "open",
+   "start": 45.88,
+   "end": 46.08
+  },
+  {
+   "word": "it.\"",
+   "start": 46.08,
+   "end": 46.42
+  },
+  {
+   "word": "\"It",
+   "start": 47.52,
+   "end": 47.78
+  },
+  {
+   "word": "knocked",
+   "start": 47.78,
+   "end": 47.96
+  },
+  {
+   "word": "on",
+   "start": 47.96,
+   "end": 48.14
+  },
+  {
+   "word": "my",
+   "start": 48.14,
+   "end": 48.28
+  },
+  {
+   "word": "closet",
+   "start": 48.28,
+   "end": 48.58
+  },
+  {
+   "word": "too.",
+   "start": 48.58,
+   "end": 48.88
+  },
+  {
+   "word": "The",
+   "start": 49.4,
+   "end": 49.48
+  },
+  {
+   "word": "night",
+   "start": 49.48,
+   "end": 49.64
+  },
+  {
+   "word": "before",
+   "start": 49.64,
+   "end": 49.98
+  },
+  {
+   "word": "my",
+   "start": 49.98,
+   "end": 50.18
+  },
+  {
+   "word": "husband",
+   "start": 50.18,
+   "end": 50.46
+  },
+  {
+   "word": "went",
+   "start": 50.46,
+   "end": 50.78
+  },
+  {
+   "word": "missing.\"",
+   "start": 50.78,
+   "end": 51.16
+  },
+  {
+   "word": "I",
+   "start": 52.24,
+   "end": 52.36
+  },
+  {
+   "word": "sat",
+   "start": 52.36,
+   "end": 52.56
+  },
+  {
+   "word": "against",
+   "start": 52.56,
+   "end": 52.78
+  },
+  {
+   "word": "the",
+   "start": 52.78,
+   "end": 53.0
+  },
+  {
+   "word": "wall",
+   "start": 53.0,
+   "end": 53.3
+  },
+  {
+   "word": "until",
+   "start": 53.3,
+   "end": 53.76
+  },
+  {
+   "word": "the",
+   "start": 53.76,
+   "end": 53.92
+  },
+  {
+   "word": "sun",
+   "start": 53.92,
+   "end": 54.1
+  },
+  {
+   "word": "came",
+   "start": 54.1,
+   "end": 54.34
+  },
+  {
+   "word": "up.",
+   "start": 54.34,
+   "end": 54.68
+  },
+  {
+   "word": "Then",
+   "start": 55.46,
+   "end": 55.66
+  },
+  {
+   "word": "I",
+   "start": 55.66,
+   "end": 55.8
+  },
+  {
+   "word": "opened",
+   "start": 55.8,
+   "end": 55.98
+  },
+  {
+   "word": "the",
+   "start": 55.98,
+   "end": 56.16
+  },
+  {
+   "word": "closet.",
+   "start": 56.16,
+   "end": 56.5
+  },
+  {
+   "word": "It",
+   "start": 56.5,
+   "end": 56.76
+  },
+  {
+   "word": "was",
+   "start": 56.76,
+   "end": 57.22
+  },
+  {
+   "word": "empty.",
+   "start": 57.22,
+   "end": 57.56
+  },
+  {
+   "word": "Except",
+   "start": 58.48,
+   "end": 58.76
+  },
+  {
+   "word": "for",
+   "start": 58.76,
+   "end": 59.12
+  },
+  {
+   "word": "the",
+   "start": 59.12,
+   "end": 59.22
+  },
+  {
+   "word": "inside",
+   "start": 59.22,
+   "end": 59.5
+  },
+  {
+   "word": "of",
+   "start": 59.5,
+   "end": 59.74
+  },
+  {
+   "word": "the",
+   "start": 59.74,
+   "end": 59.84
+  },
+  {
+   "word": "door.",
+   "start": 59.84,
+   "end": 60.06
+  },
+  {
+   "word": "Three",
+   "start": 60.92,
+   "end": 61.04
+  },
+  {
+   "word": "small",
+   "start": 61.04,
+   "end": 61.34
+  },
+  {
+   "word": "handprints.",
+   "start": 61.34,
+   "end": 61.88
+  },
+  {
+   "word": "At",
+   "start": 63.02,
+   "end": 63.14
+  },
+  {
+   "word": "the",
+   "start": 63.14,
+   "end": 63.24
+  },
+  {
+   "word": "height",
+   "start": 63.24,
+   "end": 63.38
+  },
+  {
+   "word": "of",
+   "start": 63.38,
+   "end": 63.5
+  },
+  {
+   "word": "a",
+   "start": 63.5,
+   "end": 63.6
+  },
+  {
+   "word": "child.",
+   "start": 63.6,
+   "end": 63.92
+  },
+  {
+   "word": "I",
+   "start": 64.72,
+   "end": 64.84
+  },
+  {
+   "word": "don't",
+   "start": 64.84,
+   "end": 65.06
+  },
+  {
+   "word": "have",
+   "start": 65.06,
+   "end": 65.2
+  },
+  {
+   "word": "children.",
+   "start": 65.2,
+   "end": 65.42
+  }
+ ]
+}

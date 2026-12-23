@@ -127,7 +127,7 @@ Here's the catch with hiding things.
 Your frames get dark.
 And on a phone screen at night, a dark frame can just turn into a black rectangle.
 So before anything renders, Claude lays out a still from every shot on one sheet, and checks them.
-[[REAL FIX from the contact sheet of "The Second Knock", e.g. "On this story, the hallway was so dark the door disappeared, so it added a thin line of light under it."]]
+On this story, the closet door disappeared into the wall, so it added a thin line of moonlight across it, and a pale edge on the frame.
 Fixing that on a still takes seconds.
 Finding it after a full render costs you the whole render.
 

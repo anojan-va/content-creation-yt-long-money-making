@@ -1,0 +1,352 @@
+{
+ "title": "The Second Knock",
+ "duration": 69.5,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "end": 3.75,
+   "line": "I live alone, on the fourth floor of an old building.",
+   "scene": "exterior push to our lit 4th-floor window, snow",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s02",
+   "start": 3.75,
+   "end": 7.1,
+   "line": "The kind where the heating clanks all night.",
+   "scene": "radiator insert, it clanks on 'clanks'",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s03",
+   "start": 7.1,
+   "end": 11.35,
+   "line": "Last winter, at twenty to five in the morning, someone knocked on my door.",
+   "scene": "bedroom wide, me asleep, clock 4:40, push",
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s04",
+   "start": 11.35,
+   "end": 12.85,
+   "line": "Three slow knocks.",
+   "scene": "front door from inside, shakes on each knock",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s05",
+   "start": 12.85,
+   "end": 15.0,
+   "line": "I looked through the peephole.",
+   "scene": "me at the door, leaning to the peephole",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s06",
+   "start": 15.0,
+   "end": 18.45,
+   "line": "The hallway light was on. Nobody was there.",
+   "scene": "peephole POV: empty corridor, light on",
+   "in": {
+    "type": "flash",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {},
+   "bars": "scope"
+  },
+  {
+   "id": "s07",
+   "start": 18.45,
+   "end": 20.4,
+   "line": "I told myself it was the pipes.",
+   "scene": "big face, thinking: the pipes",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s08",
+   "start": 20.4,
+   "end": 21.95,
+   "line": "I went back to bed.",
+   "scene": "back in bed, slow pull-out",
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s09",
+   "start": 21.95,
+   "end": 23.7,
+   "line": "Then it happened again.",
+   "scene": "big face on the pillow, eyes snap open",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s10",
+   "start": 23.7,
+   "end": 26.25,
+   "line": "Three slow knocks. But not from the front door.",
+   "scene": "front door, knocks heard, door does NOT move",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s11",
+   "start": 26.25,
+   "end": 28.4,
+   "line": "From inside my closet.",
+   "scene": "slow push on the closet door",
+   "in": {
+    "type": "whip",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s12",
+   "start": 28.4,
+   "end": 31.1,
+   "line": "The one that never quite shuts.",
+   "scene": "macro on the closet gap, it drifts",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s13",
+   "start": 31.1,
+   "end": 32.6,
+   "line": "I didn't move.",
+   "scene": "big face, frozen, scared",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {},
+   "bars": "scope"
+  },
+  {
+   "id": "s14",
+   "start": 32.6,
+   "end": 35.3,
+   "line": "I called the woman who lives below me, Mrs. Ortiz.",
+   "scene": "phone: calling Mrs. Ortiz",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s15",
+   "start": 35.3,
+   "end": 40.3,
+   "line": "She's always awake. I can hear her television through the floor.",
+   "scene": "cross-section: her TV flicker below",
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s16",
+   "start": 40.3,
+   "end": 42.7,
+   "line": "She picked up on the first ring.",
+   "scene": "phone: connected 00:01 instantly",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s17",
+   "start": 42.7,
+   "end": 47.4,
+   "line": "And before I could say a word, she whispered: \"Don't open it.\"",
+   "scene": "big face with phone, whisper rings",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {},
+   "bars": "scope"
+  },
+  {
+   "id": "s18",
+   "start": 47.4,
+   "end": 52.0,
+   "line": "\"It knocked on my closet too. The night before my husband went missing.\"",
+   "scene": "exterior: her 3rd-floor TV window, push",
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s19",
+   "start": 52.0,
+   "end": 55.3,
+   "line": "I sat against the wall until the sun came up.",
+   "scene": "sitting against the wall till dawn",
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s20",
+   "start": 55.3,
+   "end": 56.5,
+   "line": "Then I opened the closet.",
+   "scene": "the closet door opens",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s21",
+   "start": 56.5,
+   "end": 58.4,
+   "line": "It was empty.",
+   "scene": "inside the closet: empty, hangers",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s22",
+   "start": 58.4,
+   "end": 60.8,
+   "line": "Except for the inside of the door.",
+   "scene": "tilt across the inside of the door",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s23",
+   "start": 60.8,
+   "end": 62.9,
+   "line": "Three small handprints.",
+   "scene": "three small handprints",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {},
+   "bars": "scope"
+  },
+  {
+   "id": "s24",
+   "start": 62.9,
+   "end": 64.6,
+   "line": "At the height of a child.",
+   "scene": "me beside the door: prints at knee height",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {}
+  },
+  {
+   "id": "s25",
+   "start": 64.6,
+   "end": 66.6,
+   "line": "I don't have children.",
+   "scene": "big face at dawn, eyes wide",
+   "in": {
+    "type": "cut",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {},
+   "bars": "scope"
+  },
+  {
+   "id": "s26",
+   "start": 66.6,
+   "end": 69.5,
+   "line": "",
+   "scene": "title THE SECOND KNOCK",
+   "in": {
+    "type": "dip",
+    "dur": 0.35
+   },
+   "sfx": [],
+   "params": {},
+   "bars": "scope"
+  }
+ ],
+ "music": [],
+ "sfx": []
+}
