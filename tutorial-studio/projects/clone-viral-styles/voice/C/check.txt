@@ -1,3 +1,3 @@
 Problem solved, right? Not quite. When you write in somebody else's rhythm, their words have a way of sneaking back in without you noticing. So the skill checks your script against the original and flags any phrase of four words or more that matches.
 
-My first draft had N of them, including that catchphrase. I rewrote those lines, ran it again, and it came back clean.
+The lazy clone from earlier had 12 of them. Our Short's script came back clean. Zero.

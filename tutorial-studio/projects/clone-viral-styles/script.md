@@ -10,7 +10,7 @@ Human moments (real, reproducible): two channels with the identical title (resea
 LAST LINE (written first): a joke in the reference's grammar: "…You just have to hope nobody clones your title."
 OPEN LOOPS: (1) "why the copy is the dangerous part" → rules; (2) the checker score on our own script → check; (3) "this video has a secret" → end.
 Reference: @buildtangle river-turbine Short, credited on screen every time it appears, shown small, never with its audio under our voice
-for long. [[…]] = fill in from the real build. No phrases reused from videos 1–4.
+for long. Build numbers filled in from the real build (34 shots, median 2.7 s; checker 0 phrases vs 12 for naive_1). No phrases reused from videos 1–4.
 -->
 
 ## cold | Same style. Nothing copied
@@ -76,25 +76,25 @@ It turns out you can build a fridge out of two clay pots and some wet sand. And 
 <!-- VISUAL: the 3D studio, the scene pieces appearing: our character, the goat, the clay pots, the sun; contact sheet. -->
 To build it, I used a free 3D studio for Claude, and the link's in the description.
 You hand it the script and the style card, and it builds every shot as a 3D scene, in code.
-[[Our character: a girl in a red cap, and a goat that keeps trying to eat the sand.]]
+Our characters: a girl in a red cap, and a goat with its eye on her plant.
 A label pops up on the word that matters, and an arrow shows where the heat is going.
 Every shot is built from the same pieces, so the girl and the goat look identical from the first shot to the last.
 
 ## rhythm | Cut on the words, not the clock
 <!-- VISUAL: two timelines, ours vs theirs, ticks aligned; our median vs theirs. -->
 But here's the catch.
-[[IF TRUE IN THE BUILD: My first cut felt off, even though it had the right number of shots, because I'd cut every two and a half seconds like a metronome.]]
+The number of cuts isn't the secret. Cut every two and a half seconds like a metronome and it feels off.
 Their cuts follow the voice. The moment it says but, the picture changes.
-So Claude moved every cut onto its turn word, using the word timings from the voiceover.
-[[Our median shot is now X seconds, against their two point four.]] Close enough to feel familiar, without being the same.
+So Claude puts every cut on its turn word, using the word timings from the voiceover.
+Our median shot is 2.7 seconds, against their 2.4. Close enough to feel familiar, without being the same.
 
 ## check | The copy checker
 Problem solved, right?
 Not quite.
 When you write in somebody else's rhythm, their words have a way of sneaking back in without you noticing.
 So the skill checks your script against the original and flags any phrase of four words or more that matches.
-[[My first draft had N of them, including that catchphrase.]]
-I rewrote those lines, ran it again, and [[it came back clean]].
+The lazy clone from earlier had 12 of them.
+Our Short's script came back clean. Zero.
 
 ## showcase | The result
 <!-- SHOWCASE: our Short, full screen in a phone frame, ~60 s, its own voice and music. No tutorial voice over it. -->

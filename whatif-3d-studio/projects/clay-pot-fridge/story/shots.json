@@ -39,7 +39,8 @@
    "amb": {
     "name": "wind",
     "gain": -22
-   }
+   },
+   "captions": false
   },
   {
    "id": "s02",
@@ -54,7 +55,8 @@
      "gain": -16,
      "at": 0.9
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s03",
@@ -83,7 +85,8 @@
      "gain": -14,
      "at": 1.5
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s04",
@@ -98,7 +101,8 @@
      "gain": -14,
      "at": 0.6
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s05",
@@ -110,7 +114,8 @@
    "in": {
     "type": "whip",
     "dir": -1
-   }
+   },
+   "captions": false
   },
   {
    "id": "s06",
@@ -125,7 +130,8 @@
      "gain": -14,
      "at": 0.4
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s07",
@@ -137,7 +143,8 @@
    "in": {
     "type": "whip",
     "dir": 1
-   }
+   },
+   "captions": false
   },
   {
    "id": "s08",
@@ -152,7 +159,8 @@
      "gain": -12,
      "at": 0.3
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s09",
@@ -167,7 +175,8 @@
      "gain": -10,
      "at": 1.2
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s10",
@@ -182,7 +191,8 @@
      "gain": -20,
      "at": 0.2
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s11",
@@ -201,7 +211,8 @@
      "gain": -12,
      "at": 0.5
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s12",
@@ -219,7 +230,8 @@
      "gain": -14,
      "at": 0
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s13",
@@ -227,7 +239,8 @@
    "end": 34.65,
    "line": "creeps outward and",
    "scene": "Section view: water arrows creep outward through the wall",
-   "capY": 0.78
+   "capY": 0.78,
+   "captions": false
   },
   {
    "id": "s14",
@@ -242,7 +255,8 @@
      "gain": -18,
      "at": 0.3
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s15",
@@ -250,7 +264,8 @@
    "end": 41.12,
    "line": "And drying takes heat with it. Heat from the pot, and from your",
    "scene": "Wider: wisps rise, heat arrows leave the pot; label HEAT GOES WITH IT",
-   "capY": 0.78
+   "capY": 0.78,
+   "captions": false
   },
   {
    "id": "s16",
@@ -265,7 +280,8 @@
      "gain": -14,
      "at": 0.2
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s17",
@@ -284,7 +300,8 @@
      "gain": -12,
      "at": 0.05
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s18",
@@ -299,7 +316,8 @@
      "gain": -14,
      "at": 0
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s19",
@@ -328,7 +346,8 @@
      "gain": -14,
      "at": 1.4
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s20",
@@ -341,7 +360,8 @@
    "amb": {
     "name": "wind",
     "gain": -18
-   }
+   },
+   "captions": false
   },
   {
    "id": "s21",
@@ -349,7 +369,8 @@
    "end": 53.2,
    "line": "because moving air dries the clay faster.",
    "scene": "Wisps stream sideways faster; label MOVING AIR = FASTER",
-   "capY": 0.78
+   "capY": 0.78,
+   "captions": false
   },
   {
    "id": "s22",
@@ -368,7 +389,8 @@
      "gain": -14,
      "at": 0.1
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s23",
@@ -383,7 +405,8 @@
      "gain": -12,
      "at": 0.1
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s24",
@@ -395,7 +418,8 @@
    "in": {
     "type": "whip",
     "dir": -1
-   }
+   },
+   "captions": false
   },
   {
    "id": "s25",
@@ -410,7 +434,8 @@
      "gain": -14,
      "at": 0.5
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s26",
@@ -429,7 +454,8 @@
      "gain": -16,
      "at": 0
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s27",
@@ -437,7 +463,8 @@
    "end": 65.18,
    "line": "it barely works at all.",
    "scene": "Wisps fade to nothing; coral label BARELY WORKS",
-   "capY": 0.78
+   "capY": 0.78,
+   "captions": false
   },
   {
    "id": "s28",
@@ -445,7 +472,8 @@
    "end": 69.38,
    "line": "Wet air can't take much more water, so the clay stops drying.",
    "scene": "The air full of tiny droplets; meter AIR: FULL",
-   "capY": 0.78
+   "capY": 0.78,
+   "captions": false
   },
   {
    "id": "s29",
@@ -464,7 +492,8 @@
      "gain": -12,
      "at": 2.2
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s30",
@@ -472,7 +501,8 @@
    "end": 76.87,
    "line": "But in the right weather, your food stays cooler than the air, and",
    "scene": "Cloth off: fresh tomatoes inside; tick label COOLER THAN THE AIR",
-   "capY": 0.78
+   "capY": 0.78,
+   "captions": false
   },
   {
    "id": "s31",
@@ -480,7 +510,8 @@
    "end": 79.76,
    "line": "lasts days longer than it would on the table.",
    "scene": "Pot tomatoes fresh, table tomatoes wrinkled; label DAYS LONGER",
-   "capY": 0.78
+   "capY": 0.78,
+   "captions": false
   },
   {
    "id": "s32",
@@ -509,7 +540,8 @@
      "gain": -14,
      "at": 1.7
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s33",
@@ -524,7 +556,8 @@
      "gain": -14,
      "at": 0.4
     }
-   ]
+   ],
+   "captions": false
   },
   {
    "id": "s34",
@@ -539,7 +572,8 @@
      "gain": -12,
      "at": 1.1
     }
-   ]
+   ],
+   "captions": false
   }
  ]
 }
