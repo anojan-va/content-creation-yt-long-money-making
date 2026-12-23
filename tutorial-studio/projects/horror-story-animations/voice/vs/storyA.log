@@ -1,0 +1,44 @@
+p0 seed 7: chunks 4 kept 3 diffs []
+== p0 using seed 7 (diffs [])
+p1 seed 7: chunks 3 kept 3 diffs [('replace', ['winter'], ['winner'])]
+p1 seed 11: chunks 3 kept 3 diffs []
+== p1 using seed 11 (diffs [])
+p2 seed 7: chunks 2 kept 1 diffs []
+== p2 using seed 7 (diffs [])
+p3 seed 7: chunks 4 kept 3 diffs []
+== p3 using seed 7 (diffs [])
+p4 seed 7: chunks 3 kept 2 diffs []
+== p4 using seed 7 (diffs [])
+p5 seed 7: chunks 2 kept 1 diffs []
+== p5 using seed 7 (diffs [])
+p6 seed 7: chunks 2 kept 1 diffs []
+== p6 using seed 7 (diffs [])
+p7 seed 7: chunks 2 kept 1 diffs []
+== p7 using seed 7 (diffs [])
+p8 seed 7: chunks 2 kept 2 diffs []
+== p8 using seed 7 (diffs [])
+p9 seed 7: chunks 2 kept 1 diffs []
+== p9 using seed 7 (diffs [])
+p10 seed 7: chunks 4 kept 4 diffs []
+== p10 using seed 7 (diffs [])
+p11 seed 7: chunks 1 kept 1 diffs []
+== p11 using seed 7 (diffs [])
+p12 seed 7: chunks 3 kept 2 diffs []
+== p12 using seed 7 (diffs [])
+p13 seed 7: chunks 2 kept 2 diffs []
+== p13 using seed 7 (diffs [])
+p14 seed 7: chunks 3 kept 2 diffs []
+== p14 using seed 7 (diffs [])
+p15 seed 7: chunks 2 kept 1 diffs [('replace', ['opened'], ['open'])]
+p15 seed 11: chunks 2 kept 1 diffs [('replace', ['opened'], ['open'])]
+p15 seed 23: chunks 3 kept 2 diffs []
+== p15 using seed 23 (diffs [])
+p16 seed 7: chunks 2 kept 1 diffs []
+== p16 using seed 7 (diffs [])
+p17 seed 7: chunks 2 kept 1 diffs []
+== p17 using seed 7 (diffs [])
+p18 seed 7: chunks 2 kept 2 diffs []
+== p18 using seed 7 (diffs [])
+p19 seed 7: chunks 2 kept 1 diffs []
+== p19 using seed 7 (diffs [])
+done 82.9 s
