@@ -9,8 +9,12 @@ How to Clone Any Viral Video Style with Claude for FREE (Without Getting Demonet
 3. Same Style, Zero Copied Lines: Remake Any Viral Short with Claude for FREE
 
 ## Thumbnails
-- `thumb_A.png`: see the notes next to the files (made after the render).
-- `thumb_B.png`: see the notes next to the files.
+Bold set (recommended; all frames are from our own Short, rendered at 2x):
+- `thumb_C.png`: "STEAL THE STYLE / not the video" with the goat about to steal the plant (start with this one)
+- `thumb_D.png`: "COPY ✗ vs CLONE ✓": the lazy clone's transcript full of copied (pink) lines vs our Short's "cooler" pot
+- `thumb_E.png`: "ANY VIRAL STYLE / 0% COPIED" on yellow, with the big red tomatoes
+Earlier, quieter set: `thumb_A.png` (CLONE ANY VIRAL STYLE, 0 COPIED stamp), `thumb_B.png` (1 IN 6 WORDS COPIED).
+A/B test: C vs D first (YouTube "Test & compare" takes up to 3).
 
 ## Description
 
