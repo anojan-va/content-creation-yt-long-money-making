@@ -1,0 +1,1 @@
+Problem solved, right? Not quite. When you write in somebody else's rhythm, their words have a way of sneaking back in without you noticing. So the skill checks your script against the original and flags any phrase of four words or more that matches.
