@@ -1,0 +1,12 @@
+p0 seed 7: chunks 5 kept 4 diffs []
+== p0 using seed 7 (diffs [])
+p1 seed 7: chunks 12 kept 11 diffs [('replace', ['rulebounde'], ['rule', 'bound'])]
+p1 seed 11: chunks 9 kept 9 diffs [('replace', ['rulebounde'], ['rule', 'bound'])]
+p1 seed 23: chunks 10 kept 9 diffs [('replace', ['rulebounde'], ['rulebound']), ('insert', [], ['the', 'trick', 'is', 'the', 'format'])]
+p1 seed 42: chunks 9 kept 9 diffs [('replace', ['rulebounde'], ['rulebound']), ('delete', ['grandma', 'left', 'me', 'six', 'rules', 'for', 'christmas', 'eve'], [])]
+p1 seed 99: chunks 8 kept 8 diffs [('replace', ['rulebounde'], ['rule', 'bound'])]
+== p1 using seed 7 (diffs [('replace', ['rulebounde'], ['rule', 'bound'])])
+!! p1 still differs after all seeds: [('replace', ['rulebounde'], ['rule', 'bound'])]
+p2 seed 7: chunks 5 kept 5 diffs []
+== p2 using seed 7 (diffs [])
+done 45.4 s

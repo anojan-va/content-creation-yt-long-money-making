@@ -1,0 +1,1 @@
+And you don't need Blender for this. The same Three JS studio we used for the What If Shorts can build a street, a car and a camera move from a script.

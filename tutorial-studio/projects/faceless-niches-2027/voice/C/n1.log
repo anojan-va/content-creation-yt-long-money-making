@@ -1,0 +1,12 @@
+p0 seed 7: chunks 4 kept 4 diffs []
+== p0 using seed 7 (diffs [])
+p1 seed 7: chunks 7 kept 6 diffs [('replace', ['growgullak'], ['grow', 'gulak']), ('replace', ['one'], ['fifteen'])]
+p1 seed 11: chunks 7 kept 6 diffs [('replace', ['growgullak'], ['growgulak']), ('replace', ['one'], ['fifteen'])]
+p1 seed 23: chunks 7 kept 7 diffs [('replace', ['growgullak'], ['growgullick']), ('replace', ['one'], ['fifteen'])]
+p1 seed 42: chunks 8 kept 7 diffs [('replace', ['growgullak'], ['grogolak']), ('replace', ['one'], ['fifteen']), ('replace', ['passed'], ['past'])]
+p1 seed 99: chunks 6 kept 5 diffs [('replace', ['growgullak'], ['grogolok']), ('replace', ['one'], ['five'])]
+== p1 using seed 11 (diffs [('replace', ['growgullak'], ['growgulak']), ('replace', ['one'], ['fifteen'])])
+!! p1 still differs after all seeds: [('replace', ['growgullak'], ['growgulak']), ('replace', ['one'], ['fifteen'])]
+p2 seed 7: chunks 8 kept 8 diffs []
+== p2 using seed 7 (diffs [])
+done 44.9 s
