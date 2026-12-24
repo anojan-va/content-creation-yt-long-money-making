@@ -123,7 +123,7 @@ export const K6: React.FC<ShotP> = ({ t0 }) => {
 };
 export const K7: React.FC<ShotP> = ({ t0 }) => {
   const { w, p } = useShot(t0);
-  const a = w('pulls'), b = w('47'), flip = w('rebuild');
+  const a = t0 + 0.15, b = w('47'), flip = w('rebuild');
   return (
     <Sheet>
       <div style={{ position: 'absolute', left: 120, top: 70, display: 'flex', alignItems: 'baseline', gap: 26 }}>
