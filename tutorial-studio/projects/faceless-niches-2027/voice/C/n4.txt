@@ -1,0 +1,5 @@
+Number four is maps. Why is this country shaped like that? Why does this city flood every year?
+
+Urban Planner Explained gets around 45,000 views on a normal video. A new one, "Every Worst Designed Country Explained", hit 33,000 in two days. That's a steady niche, not a lucky one.
+
+And it's naturally policy-safe, because every video is a different place with a different answer. You can't template a coastline. Claude can pull the real map data and animate the borders. Your job is the "why".
