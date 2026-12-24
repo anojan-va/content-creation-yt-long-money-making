@@ -41,7 +41,7 @@ If you want to clone a viral video, you might think you could just paste its tra
 And technically, you're onto something.
 That was my first try, and to be fair, Claude did move it to a new topic. Turning seawater into drinking water.
 But there's a problem.
-It kept their sentences. One stretch was thirteen words in a row, straight out of the original.
+It kept their sentences. One stretch was eleven words in a row, straight out of the original.
 I ran it again in a fresh chat to see if that was bad luck. Seawater again, and the same opening line, about living next to the ocean.
 So it wasn't my style at all. It was their video with the nouns swapped, and probably the same one a hundred other people are getting.
 
