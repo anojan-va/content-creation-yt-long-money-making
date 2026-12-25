@@ -207,7 +207,7 @@ export const Hud: React.FC<{ n: number; dark?: boolean }> = ({ n, dark }) => {
           return <div key={i} style={{ width: 16, height: 10 + i * 2.4, background: on && kk > 0.5 ? ladderCol(i) : 'rgba(255,255,255,.16)', transform: cur ? `scaleY(${0.6 + 0.4 * kk})` : 'none', transformOrigin: 'bottom' }} />;
         })}
       </div>
-      <div style={{ fontFamily: F.mono, fontSize: 15, color: C.dim, width: 120, lineHeight: 1.1 }}>{n < 4 ? "ONE VIDEO'S ADS" : n < 8 ? 'EVERY VIDEO LIKE IT' : 'THE WHOLE CHANNEL'}</div>
+      <div style={{ fontFamily: F.mono, fontSize: 15, color: C.dim, width: 120, lineHeight: 1.1 }}>{n < 3 ? "ONE VIDEO'S ADS" : n < 10 ? 'BIGGER RISK' : 'THE WHOLE CHANNEL'}</div>
     </div>
   );
 };

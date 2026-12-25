@@ -53,17 +53,20 @@ const Sweep: React.FC<{ on: boolean; children: React.ReactNode }> = ({ on, child
   );
 };
 // in-section cut: a 5-frame settle so cuts land with weight
-const Settle: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const f = useCurrentFrame(); const k = ramp(f, 0, 6, EASE.out);
-  return <AbsoluteFill style={{ transform: `scale(${1.025 - 0.025 * k})` }}>{children}</AbsoluteFill>;
+// plus a slow push-in across the whole shot, so a frame never sits still once its animations finish
+const Settle: React.FC<{ children: React.ReactNode; dur: number; cut?: boolean }> = ({ children, dur, cut = true }) => {
+  const f = useCurrentFrame(); const k = cut ? ramp(f, 0, 6, EASE.out) : 1;
+  const drift = 0.035 * Math.min(1, f / Math.max(1, dur));
+  return <AbsoluteFill style={{ transform: `scale(${1.025 - 0.025 * k + drift})`, transformOrigin: '50% 45%' }}>{children}</AbsoluteFill>;
 };
 const Shot: React.FC<{ i: number }> = ({ i }) => {
   const [t, Comp, sec, isFirst] = TM_SHOTS[i];
   const t1 = i + 1 < TM_SHOTS.length ? TM_SHOTS[i + 1][0] : TM_END;
   CUR.t0 = t; CUR.t1 = t1; CUR.name = `#${i} ${sec}`;
   const m = /^m(\d+)$/.exec(sec);
-  const body = <AbsoluteFill><Comp t0={t} t1={t1} />{m && !isFirst && <Hud n={+m[1]} />}</AbsoluteFill>;
-  return isFirst ? <Sweep on>{body}</Sweep> : i === 0 ? body : <Settle>{body}</Settle>;
+  const dur = Math.round((t1 - t) * FPS);
+  const comp = <AbsoluteFill><Settle dur={dur} cut={!isFirst && i > 0}><Comp t0={t} t1={t1} /></Settle>{m && !isFirst && <Hud n={+m[1]} />}</AbsoluteFill>;
+  return isFirst ? <Sweep on>{comp}</Sweep> : comp;
 };
 export const TM: React.FC = () => (
   <AbsoluteFill style={{ background: C.ground }}>

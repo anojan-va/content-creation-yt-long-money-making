@@ -194,7 +194,7 @@ export const J4: React.FC<ShotP> = ({ t0 }) => {
       <Ch x={150} at={t0} label="YOUR CHANNEL" red={term} />
       <Ch x={520} at={nw - 0.1} label="NEW CHANNEL" red={term + 0.1} />
       <Ch x={890} at={nw + 0.3} label="BACKUP CHANNEL" red={term + 0.2} />
-      <Pop at={term - 0.1} t0={t0} rot={-4} style={{ position: 'absolute', left: 1240, top: 620 }}><div style={{ background: C.red, color: C.white, padding: '22px 34px', ...X(48, 900), width: 520 }}>ALL CHANNELS TERMINATED</div></Pop>
+      <Pop at={term - 0.1} t0={t0} rot={-4} style={{ position: 'absolute', left: 1240, top: 620 }}><div style={{ background: C.red, color: C.white, padding: '22px 34px', width: 560 }}><div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 26, letterSpacing: 2 }}>CAN LEAD TO</div><div style={{ ...X(48, 900) }}>ALL CHANNELS TERMINATED</div></div></Pop>
     </Ground>
   );
 };
@@ -250,15 +250,15 @@ export const Z2: React.FC<ShotP> = ({ t0 }) => {
     </Ground>
   );
 };
-// the real output of upload_check.py on a deliberately bad demo script (see skill/upload-check test)
+// the real output of upload_check.py on a deliberately bad demo script, title "WTF this shit is insane", thumbnail "SHE DIED"
 const REPORT: [number, string, 'warn' | 'ok' | 'q' | 'no', string][] = [
   [1, 'Swearing up front / title / thumbnail', 'warn', 'moderate profanity in the title'],
   [2, 'Gore as the hook', 'warn', 'the hook opens on violence'],
-  [3, "Reading someone else's words", 'warn', 'looks like a read-out of a forum post'],
+  [3, "Reading someone else's words", 'warn', "looks like a read-out of someone else's text"],
   [4, "Other people's clips or songs", 'ok', 'none found'],
   [5, 'Slideshow / scrolling text', 'q', 'asks you: does every visual match the line?'],
   [6, 'Random AI clips, fake real events', 'warn', 'title sounds like a real event'],
-  [7, 'AI persona giving expert advice', 'no', '"as your financial advisor", "investment tips"'],
+  [7, 'AI persona giving expert advice', 'no', '"as your financial advisor", "buy these stocks"'],
   [8, 'AI disclosure', 'q', 'asks you: does anything look real but isn\'t?'],
   [9, 'Same template as past videos', 'q', 'pass your old scripts to measure it'],
   [10, 'Channel-wide risk', 'no', '1 red flag: fix before uploading'],
