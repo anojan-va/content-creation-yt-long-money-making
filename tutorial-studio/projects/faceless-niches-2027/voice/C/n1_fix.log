@@ -1,0 +1,10 @@
+== p0 reused saved take
+p1 seed 7: chunks 8 kept 7 diffs [('replace', ['growgullak'], ['growgullick']), ('replace', ['fourteen'], ['one', 'thousand', 'four']), ('replace', ['passed'], ['past'])]
+p1 seed 11: chunks 6 kept 6 diffs [('replace', ['fourteen'], ['one', 'thousand', 'four'])]
+p1 seed 23: chunks 6 kept 6 diffs [('replace', ['growgullak'], ['growgulak']), ('replace', ['fourteen'], ['one', 'thousand', 'four']), ('replace', ['passed'], ['past'])]
+p1 seed 42: chunks 7 kept 6 diffs [('replace', ['growgullak'], ['growgalack']), ('replace', ['fourteen'], ['one', 'thousand', 'four'])]
+p1 seed 99: chunks 7 kept 6 diffs [('replace', ['growgullak'], ['grogolak']), ('replace', ['fourteen'], ['one', 'thousand', 'four'])]
+== p1 using seed 11 (diffs [('replace', ['fourteen'], ['one', 'thousand', 'four'])])
+!! p1 still differs after all seeds: [('replace', ['fourteen'], ['one', 'thousand', 'four'])]
+== p2 reused saved take
+done 45.4 s
