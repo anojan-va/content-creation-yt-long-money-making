@@ -1,0 +1,10 @@
+p0 seed 7: chunks 7 kept 7 diffs []
+== p0 using seed 7 (diffs [])
+p1 seed 7: chunks 8 kept 8 diffs [('replace', ['key', 'word'], ['keyword'])]
+p1 seed 11: chunks 9 kept 9 diffs [('replace', ['key', 'word'], ['keyword'])]
+p1 seed 23: chunks 7 kept 7 diffs [('replace', ['key', 'word'], ['keyword'])]
+p1 seed 42: chunks 8 kept 7 diffs [('replace', ['key', 'word'], ['keyword'])]
+p1 seed 99: chunks 8 kept 8 diffs [('replace', ['key', 'word'], ['keyword'])]
+== p1 using seed 7 (diffs [('replace', ['key', 'word'], ['keyword'])])
+!! p1 still differs after all seeds: [('replace', ['key', 'word'], ['keyword'])]
+done 32.8 s

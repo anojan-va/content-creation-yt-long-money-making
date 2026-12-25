@@ -1,0 +1,6 @@
+p0 seed 7: chunks 11 kept 11 diffs [('replace', ['gore', 'in'], ['goren'])]
+p0 seed 11: chunks 11 kept 11 diffs []
+== p0 using seed 11 (diffs [])
+p1 seed 7: chunks 4 kept 4 diffs []
+== p1 using seed 7 (diffs [])
+done 32.3 s

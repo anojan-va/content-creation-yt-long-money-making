@@ -1,0 +1,8 @@
+p0: server starting (503), waiting...
+p0 seed 7: chunks 7 kept 6 diffs []
+== p0 using seed 7 (diffs [])
+p1 seed 7: chunks 2 kept 2 diffs []
+== p1 using seed 7 (diffs [])
+p2 seed 7: chunks 8 kept 8 diffs []
+== p2 using seed 7 (diffs [])
+done 45.8 s

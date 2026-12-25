@@ -1,0 +1,8 @@
+p0 seed 7: chunks 7 kept 7 diffs []
+== p0 using seed 7 (diffs [])
+p1 seed 7: chunks 8 kept 8 diffs [('replace', ['then'], ['than']), ('replace', ['then'], ['than'])]
+p1 seed 11: chunks 6 kept 6 diffs [('replace', ['then'], ['than']), ('replace', ['then'], ['than'])]
+p1 seed 23: chunks 8 kept 8 diffs [('replace', ['then'], ['than']), ('replace', ['then'], ['than'])]
+p1 seed 42: chunks 8 kept 8 diffs []
+== p1 using seed 42 (diffs [])
+done 32.5 s

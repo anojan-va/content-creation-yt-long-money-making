@@ -1,0 +1,7 @@
+p0 seed 7: chunks 8 kept 8 diffs []
+== p0 using seed 7 (diffs [])
+p1 seed 7: chunks 6 kept 6 diffs [('replace', ['songs'], ['song'])]
+p1 seed 11: chunks 7 kept 7 diffs [('replace', ['songs'], ['song'])]
+p1 seed 23: chunks 6 kept 5 diffs []
+== p1 using seed 23 (diffs [])
+done 33.3 s

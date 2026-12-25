@@ -1,0 +1,1 @@
+So here's what I made for this. A free Claude skill called upload check. You paste in your script, your title and your thumbnail text, and it runs these ten checks. Swearing up front, gore in the hook, read-out text, AI personas giving advice, a missing AI disclosure, all of it. Each warning comes with the exact policy line, so you can see why.
