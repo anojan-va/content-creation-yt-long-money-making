@@ -23,7 +23,7 @@
 
 ## cold | One Line Prompts
 <!-- [VIS: a chat box. "Write me a YouTube script about faceless channels." is typed and sent; five identical-looking script cards fan out, each opening "In today's video…". Then the seven thumbnails of this channel's videos slide in as a row.] -->
-"Write me a YouTube script about" whatever. That's the prompt most faceless channels start with. And it gives you the same script it gives everyone else who typed it.
+"Write me a YouTube script about", and then the topic. That's the prompt most faceless channels start with. And it gives you the same script it gives everyone else who typed it.
 
 Every video on this channel went through seven prompts instead. Not one. Seven, in order, from finding the topic to the last check before upload.
 
@@ -66,7 +66,7 @@ That matters more than it sounds. YouTube's rules talk about content that feels 
 <!-- [VIS: prompt card 5; a script paragraph where every number gets a tag: "source + date" in green, one gets "CUT" in red; then the on-screen source list from video 6] -->
 Prompt five is short. For every number, name and claim in this script, give me the source and the date. If there isn't one, mark it so I can cut it.
 
-AI is very good at sounding sure. So this one runs on everything. It's why the niches video says "I can't see anybody's bank account" instead of guessing what those channels earn. Views were public, so we showed views, with the date we checked them.
+AI is very good at sounding sure. So this one runs on everything. It's why, in an earlier video, I said "I can't see anybody's bank account" instead of guessing what those channels earn. Views were public, so we showed views, with the date we checked them.
 
 Wrong numbers don't just look bad. People remember them.
 

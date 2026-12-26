@@ -1,0 +1,5 @@
+It starts with the topic. But most people ask for trending topics, and trending means everybody already has the same list.
+
+So the first prompt asks for something else. Take every upload in my niche from the last seven days, compare each one to its own channel's normal views, and show me the ones doing more than three times their normal.
+
+That's how I found a faceless Bonnie and Clyde video doing about two hundred fifty-two times its channel's usual views. Not a big channel. A small one that hit a nerve. That's the kind of topic you want, because it proves people care, not just big channels.

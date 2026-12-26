@@ -1,0 +1,6 @@
+== p0 reused saved take
+p1 seed 7: chunks 7 kept 7 diffs [('replace', ['checked'], ['check'])]
+p1 seed 11: chunks 6 kept 6 diffs []
+== p1 using seed 11 (diffs [])
+== p2 reused saved take
+done 29.4 s

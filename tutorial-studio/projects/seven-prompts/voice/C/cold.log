@@ -1,0 +1,5 @@
+p0 seed 7: chunks 6 kept 5 diffs []
+== p0 using seed 7 (diffs [])
+== p1 reused saved take
+== p2 reused saved take
+done 38.3 s

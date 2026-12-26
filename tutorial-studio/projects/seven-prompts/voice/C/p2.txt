@@ -1,0 +1,5 @@
+Now you have a topic. But ask for a story about it, and you'll get the most average version of that story.
+
+So prompt two gives Claude a job and a limit. Six beats, and one detail that only I would know. A real habit, a real sound, a real place. Then it has to build the story around that detail, not around the topic.
+
+For the horror video, the details were a closet that never quite shuts, and a neighbour whose TV you can hear through the floor. Small, boring, real. That's what made "The Second Knock" believable. Claude can write the beats. It can't invent your detail. That part is yours.

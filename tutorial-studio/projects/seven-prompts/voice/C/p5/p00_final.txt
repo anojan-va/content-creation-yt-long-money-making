@@ -1,0 +1,1 @@
+Prompt five is short. For every number, name and claim in this script, give me the source and the date. If there isn't one, mark it so I can cut it.
