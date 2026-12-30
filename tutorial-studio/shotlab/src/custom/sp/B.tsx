@@ -268,10 +268,11 @@ export const E4: React.FC<ShotP> = ({ t0 }) => {
   return (
     <Ground tone="cream">
       <Fade at={t0} t0={t0} style={{ position: 'absolute', left: 160, top: 120 }}><Mono size={28}>video 6 · 7 Faceless Niches That Still Get Paid</Mono></Fade>
-      <div style={{ position: 'absolute', left: 160, top: 220, width: 1600 }}>
+      <div style={{ position: 'absolute', left: 160, top: 190 }}><Say text="It's why, in an earlier video, I said:" t0={t0} size={60} col={C.ink2} weight={500} /></div>
+      <div style={{ position: 'absolute', left: 160, top: 300, width: 1600 }}>
         <Say text={'"I can\'t see anybody\'s bank account."'} t0={t0} from={bk - 1.2} size={104} col={C.ink} hot={['bank']} hotCol={C.berry} />
       </div>
-      <div style={{ position: 'absolute', left: 170, top: 620, display: 'flex', flexDirection: 'column', gap: 30 }}>
+      <div style={{ position: 'absolute', left: 170, top: 680, display: 'flex', flexDirection: 'column', gap: 30 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 26, opacity: p(gs - 0.3) }}><Tick at={gs} t0={t0} size={70} cross /><div style={{ ...D(66, 650), color: C.ink }}>earnings: not guessed</div></div>
       </div>
     </Ground>

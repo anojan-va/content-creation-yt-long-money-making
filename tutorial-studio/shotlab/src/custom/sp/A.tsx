@@ -299,7 +299,8 @@ export const A6: React.FC<ShotP> = ({ t0 }) => {
   const pv = w('proves'), nt = w('not');
   return (
     <Ground tone="cream">
-      <div style={{ position: 'absolute', left: 180, top: 300, width: 1560 }}>
+      <div style={{ position: 'absolute', left: 185, top: 170 }}><Say text="That's the kind of topic you want," t0={t0} size={60} col={C.ink2} weight={500} /></div>
+      <div style={{ position: 'absolute', left: 180, top: 330, width: 1560 }}>
         <Say text="It proves people care," t0={t0} from={pv - 0.3} size={120} col={C.ink} hot={['care']} hotCol={C.mintD} />
         <div style={{ height: 30 }} />
         <Say text="not just big channels." t0={t0} from={nt - 0.3} size={120} col={C.ink2} weight={500} italic />
